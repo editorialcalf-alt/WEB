@@ -5,99 +5,195 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CALF | Editorial de Puzles de Ajedrez</title>
     <style>
+        /* Definimos los colores del logo como variables para usarlos fácilmente */
+        :root {
+            --logo-bg-color: #C09B60; /* El color ocre del logo */
+            --logo-text-color: #1A1A1A; /* El color negro del texto del logo */
+            --accent-color: #3498db; /* Un color azul de acento */
+            --main-bg-color: #f9f9f9;
+            --sidebar-width: 280px; /* Ancho fijo para la barra lateral */
+        }
+
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             line-height: 1.6;
             margin: 0;
             padding: 0;
             color: #333;
-            background-color: #f9f9f9;
+            background-color: var(--main-bg-color);
+            display: flex; /* Usamos flex para la estructura principal */
+            min-height: 100vh;
         }
-        header {
-            background-color: #2c3e50;
-            color: #ecf0f1;
-            padding: 3rem 1rem;
+
+        /* --- Barra Lateral Izquierda --- */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--logo-bg-color);
+            color: var(--logo-text-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 3rem 1rem 1rem 1rem;
+            position: fixed; /* La barra lateral se queda fija al hacer scroll */
+            height: 100vh;
+            left: 0;
+            top: 0;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+        }
+
+        /* Contenedor para el logo */
+        .logo-container {
+            margin-bottom: 3rem;
             text-align: center;
         }
-        header h1 {
-            margin: 0;
-            font-size: 3rem;
+
+        .logo-container img {
+            max-width: 80%; /* Controlamos el tamaño del logo */
+            height: auto;
+            display: block;
+            margin: 0 auto;
         }
-        header p {
-            font-size: 1.2rem;
-            font-style: italic;
+
+        /* Estilos de la navegación vertical */
+        .nav-tabs {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
         }
-        .container {
-            max-width: 800px;
-            margin: 2rem auto;
-            padding: 0 1rem;
-            background: white;
+
+        .tab-btn {
+            background-color: transparent;
+            color: var(--logo-text-color);
+            border: 2px solid transparent;
+            padding: 0.8rem 1.5rem;
+            font-size: 1.1rem;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.3s;
+            text-align: left; /* Alineamos el texto a la izquierda */
+            width: 100%;
+        }
+
+        .tab-btn:hover {
+            background-color: rgba(0, 0, 0, 0.05);
+        }
+
+        /* Botón activo: cambiamos el borde lateral y el color */
+        .tab-btn.active {
+            border-left: 4px solid var(--accent-color);
+            font-weight: bold;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* --- Contenido Principal Derecho --- */
+        .main-content {
+            flex: 1; /* Ocupa el resto del espacio */
+            margin-left: var(--sidebar-width); /* Dejamos hueco para la barra lateral fija */
             padding: 2rem;
-            border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
         }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
         h2 {
             color: #2c3e50;
-            border-bottom: 2px solid #3498db;
+            border-bottom: 2px solid var(--accent-color);
             padding-bottom: 0.5rem;
+            margin-top: 0;
         }
+
         .highlight {
             font-weight: bold;
             color: #e74c3c;
         }
+
         footer {
             text-align: center;
-            padding: 1rem;
+            padding: 1.5rem;
             background: #2c3e50;
             color: white;
-            margin-top: 2rem;
+            margin-top: 3rem;
+            border-radius: 8px;
+        }
+
+        /* Ocultar pantallas por defecto */
+        .screen {
+            display: none;
+        }
+
+        /* Mostrar solo la pantalla activa */
+        .screen.active {
+            display: block;
         }
     </style>
 </head>
 <body>
 
-    <header>
-        <h1>♟️ CALF</h1>
-        <p>Domina el tablero, comprende la apertura.</p>
-    </header>
+    <!-- Barra Lateral -->
+    <aside class="sidebar">
+        <div class="logo-container">
+            <!-- Asumimos que la imagen se llama logo_calf.png en la misma carpeta -->
+            <img src="logo_calf.png" alt="Logotipo vertical de CALF">
+        </div>
+        
+        <nav class="nav-tabs">
+            <button class="tab-btn active" onclick="cambiarPantalla('inicio', this)">Inicio</button>
+            <button class="tab-btn" onclick="cambiarPantalla('catalogo', this)">Catálogo</button>
+        </nav>
+    </aside>
 
-    <div class="container">
-        <h2>¿Quiénes somos?</h2>
-        <p>Somos <strong>CALF</strong>, un proyecto editorial nacido de una profunda pasión por las 64 casillas. Somos ajedrecistas que entienden que el ajedrez no se trata de memorizar jugadas robóticas, sino de comprender los patrones que surgen en cada posición.</p>
-        <p>Sabemos lo frustrante que es estudiar teoría para luego perderse por no ver un recurso táctico. Por eso, creamos la herramienta que nos habría gustado tener al empezar.</p>
+    <!-- Contenido Principal -->
+    <div class="main-content">
+        <!-- PANTALLA 1: INICIO -->
+        <main id="inicio" class="screen active">
+            <div class="container">
+                <h2>¿Quiénes somos?</h2>
+                <p>Somos <strong>CALF</strong>, un proyecto editorial nacido de una profunda pasión por las 64 casillas. Somos ajedrecistas que entienden que el ajedrez no se trata de memorizar jugadas robóticas, sino de comprender los patrones que surgen en cada posición.</p>
+                <p>Sabemos lo frustrante que es estudiar teoría para luego perderse por no ver un recurso táctico. Por eso, creamos la herramienta que nos habría gustado tener al empezar.</p>
 
-        <h2>¿Qué hacemos?</h2>
-        <p>En CALF no publicamos problemas aleatorios. Nos dedicamos a recopilar, analizar y editar colecciones de puzles tácticos <span class="highlight">estrictamente clasificados por apertura y nivel de dificultad</span>.</p>
-        <ul>
-            <li><strong>Si juegas la Siciliana</strong>, entrenarás con los patrones que aparecen en tus partidas reales.</li>
-            <li><strong>Progresión a medida:</strong> Desde mates sencillos hasta complejas redes de mate.</li>
-            <li><strong>Solo lo esencial:</strong> Posiciones, soluciones, el tema táctico de cada problema y el nombre de la variante.</li>
-        </ul>
-        <p>Tanto si acabas de empezar como si buscas mejorar tu ELO, aquí encontrarás el desafío exacto para tu cerebro.</p>
+                <h2>¿Qué hacemos?</h2>
+                <p>En CALF no publicamos problemas aleatorios. Nos dedicamos a recopilar, analizar y editar colecciones de puzles tácticos <span class="highlight">estrictamente clasificados por apertura y nivel de dificultad</span>.</p>
+                <ul>
+                    <li><strong>Si juegas la Siciliana</strong>, entrenarás con los patrones que aparecen en tus partidas reales.</li>
+                    <li><strong>Progresión a medida:</strong> Desde mates sencillos hasta complejas redes de mate.</li>
+                    <li><strong>Solo lo esencial:</strong> Posiciones, soluciones, el tema táctico de cada problema y el nombre de la variante.</li>
+                </ul>
+                <p>Tanto si acabas de empezar como si buscas mejorar tu ELO, aquí encontrarás el desafío exacto para tu cerebro.</p>
+            </div>
+        </main>
+
+        <!-- PANTALLA 2: CATÁLOGO -->
+        <main id="catalogo" class="screen">
+            <div class="container">
+                <h2>Catálogo de Puzles</h2>
+                <p><em>(Aquí irá toda la sección de búsqueda y el catálogo de posiciones que haremos más adelante...)</em></p>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Editorial CALF. Todos los derechos reservados.</p>
+        </footer>
     </div>
 
-    <footer>
-        <p>&copy; 2026 Editorial CALF. Todos los derechos reservados.</p>
-    </footer>
-
     <script>
-        // Lógica de persistencia de usuario
-        function initUserSession() {
-            // Comprueba si el usuario ya era VIP en sesiones anteriores leyendo el almacenamiento local
-            let isVipUser = localStorage.getItem('isVipUser') === 'true';
-            
-            if (isVipUser) {
-                console.log("Bienvenido de nuevo, lector VIP. Acceso desbloqueado a variantes complejas.");
-                // Aquí podrías inyectar HTML para mostrar puzles exclusivos
-            } else {
-                console.log("Bienvenido a CALF. Disfruta de nuestros puzles gratuitos.");
-                // Nota: para hacer a un usuario VIP solo tendrías que ejecutar:
-                // localStorage.setItem('isVipUser', 'true');
-            }
-        }
+        // Función para cambiar de pantalla - No necesita cambios
+        function cambiarPantalla(idPantalla, botonPulsado) {
+            const pantallas = document.querySelectorAll('.screen');
+            pantallas.forEach(pantalla => pantalla.classList.remove('active'));
 
-        // Ejecutar al cargar la página
-        window.onload = initUserSession;
+            const botones = document.querySelectorAll('.tab-btn');
+            botones.forEach(boton => boton.classList.remove('active'));
+
+            document.getElementById(idPantalla).classList.add('active');
+            botonPulsado.classList.add('active');
+        }
     </script>
 </body>
 </html>
