@@ -173,7 +173,10 @@
         <main id="catalogo" class="screen">
             <div class="container">
                 <h2>Catálogo de Puzles</h2>
-                <p><em>(Aquí irá toda la sección de búsqueda y el catálogo de posiciones que haremos más adelante...)</em></p>
+                <p>Explora nuestras colecciones tácticas organizadas por apertura y nivel.</p>
+                
+                <!-- Aquí se inyectarán los libros automáticamente -->
+                <div id="contenedor-libros" class="grid-libros"></div>
             </div>
         </main>
 
@@ -181,6 +184,8 @@
             <p>&copy; 2026 Editorial CALF. Todos los derechos reservados.</p>
         </footer>
     </div>
+
+    <script src="base_de_datos.js"></script>
 
     <script>
         // Función para cambiar de pantalla - No necesita cambios
@@ -194,6 +199,34 @@
             document.getElementById(idPantalla).classList.add('active');
             botonPulsado.classList.add('active');
         }
+
+        // Función para pintar el catálogo en la pantalla
+        function cargarCatalogo() {
+            const contenedor = document.getElementById('contenedor-libros');
+            
+            catalogoLibros.forEach(libro => {
+                // Ahora TODA la tarjeta es un enlace (a href) que lleva a libro.html con su ID
+                const htmlTarjeta = `
+                    <a href="libro.html?id=${libro.id}" class="tarjeta-libro" style="text-decoration: none; color: inherit; display: block;">
+                        <div class="tarjeta-header">
+                            <div class="miniatura-libro" style="font-size: 2rem;">♟️</div>
+                            <div class="tarjeta-info">
+                                <h3 style="margin-bottom: 0.2rem;">${libro.titulo}</h3>
+                                <div class="etiquetas" style="margin-top: 0.5rem;">
+                                    <span class="badge badge-apertura">${libro.apertura}</span>
+                                    <span class="badge badge-nivel">${libro.nivel}</span>
+                                    ${libro.elo !== '-' ? `<span class="badge" style="background-color:#8e44ad;">ELO ${libro.elo}</span>` : ''}
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                `;
+                contenedor.innerHTML += htmlTarjeta;
+            });
+        }
+
+        
+        window.onload = cargarCatalogo;
     </script>
 </body>
 </html>
