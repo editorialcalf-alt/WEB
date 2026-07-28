@@ -4,113 +4,517 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Detalles del Libro | CALF</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
         :root {
-            --logo-bg-color: #C09B60;
-            --logo-text-color: #1A1A1A;
-            --accent-color: #3498db;
-            --main-bg-color: #f9f9f9;
-            --sidebar-width: 280px;
+            --primary: #2a3f35;
+            --gold: #b8956a;
+            --cream: #faf8f3;
+            --text-dark: #1a1a1a;
+            --text-light: #666;
+            --border: #e8e6e0;
+            --accent: #d4a574;
+            --sidebar-width: 300px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            margin: 0;
-            padding: 0;
-            color: #333;
-            background-color: var(--main-bg-color);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.65;
+            color: var(--text-dark);
+            background-color: var(--cream);
             display: flex;
             min-height: 100vh;
         }
 
-        /* Barra Lateral (Igual que en tu inicio) */
+        /* --- SIDEBAR --- */
         .sidebar {
             width: var(--sidebar-width);
-            background-color: var(--logo-bg-color);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 3rem 1rem 1rem 1rem;
+            background: linear-gradient(135deg, #2a3f35 0%, #1f2e2a 100%);
+            color: white;
             position: fixed;
             height: 100vh;
             left: 0;
             top: 0;
-            box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+            padding: 2rem 0;
+            overflow-y: auto;
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.15);
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
         }
 
-        .logo-container { margin-bottom: 3rem; text-align: center; }
-        .logo-container img { max-width: 80%; height: auto; display: block; margin: 0 auto; }
-        
+        .logo-container {
+            padding: 0 1.5rem 2rem;
+            text-align: center;
+            border-bottom: 2px solid rgba(184, 149, 106, 0.3);
+            margin-bottom: 2rem;
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: -2px;
+            line-height: 1;
+            color: var(--gold);
+            text-transform: uppercase;
+        }
+
+        .logo-subtitle {
+            font-size: 0.65rem;
+            letter-spacing: 2px;
+            color: rgba(255, 255, 255, 0.6);
+            margin-top: 0.5rem;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
         .btn-volver {
-            background-color: transparent; color: var(--logo-text-color);
-            border: 2px solid var(--logo-text-color); padding: 0.8rem 1.5rem;
-            font-size: 1.1rem; cursor: pointer; border-radius: 4px;
-            text-decoration: none; text-align: center; width: 80%;
-            transition: all 0.3s; font-weight: bold;
+            background: rgba(184, 149, 106, 0.15);
+            color: var(--gold);
+            border: 2px solid rgba(184, 149, 106, 0.3);
+            padding: 0.9rem 1.5rem;
+            margin: 0 1rem 2rem;
+            font-size: 0.9rem;
+            cursor: pointer;
+            border-radius: 6px;
+            text-decoration: none;
+            text-align: center;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            width: calc(100% - 2rem);
         }
-        .btn-volver:hover { background-color: rgba(0, 0, 0, 0.05); }
 
-        /* Contenido Principal */
-        .main-content { flex: 1; margin-left: var(--sidebar-width); padding: 3rem; }
+        .btn-volver:hover {
+            background: rgba(184, 149, 106, 0.25);
+            border-color: var(--gold);
+        }
+
+        /* --- MAIN CONTENT --- */
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
 
         .container-detalles {
-            max-width: 900px; margin: 0 auto; background: white;
-            padding: 3rem; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-            display: flex; gap: 3rem;
+            flex: 1;
+            max-width: 1100px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 4rem;
+            align-items: start;
         }
 
-        /* Zona de la foto del libro */
+        /* --- PORTADA --- */
         .zona-foto {
-            flex: 1;
-            display: flex;
-            justify-content: center;
-            align-items: flex-start;
+            position: sticky;
+            top: 2rem;
         }
 
         .portada-gigante {
             width: 100%;
-            max-width: 300px;
             aspect-ratio: 2 / 3;
-            background: linear-gradient(135deg, #2c3e50, #34495e);
+            background: linear-gradient(135deg, #2a3f35 0%, #1f2e2a 100%);
             color: white;
-            border-radius: 8px;
+            border-radius: 12px;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             text-align: center;
-            padding: 2rem;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
-            border: 4px solid var(--logo-bg-color);
+            padding: 2.5rem;
+            box-shadow: 0 20px 40px rgba(42, 63, 53, 0.2);
+            border: 2px solid rgba(184, 149, 106, 0.2);
+            position: relative;
+            overflow: hidden;
         }
 
-        .portada-gigante h2 { color: white; border: none; font-size: 1.5rem; margin-bottom: 0;}
-        .portada-gigante .icono { font-size: 4rem; margin-bottom: 1rem; }
+        .portada-gigante::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(45deg, rgba(184, 149, 106, 0.08) 25%, transparent 25%),
+                linear-gradient(-45deg, rgba(184, 149, 106, 0.08) 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, rgba(184, 149, 106, 0.08) 75%),
+                linear-gradient(-45deg, transparent 75%, rgba(184, 149, 106, 0.08) 75%);
+            background-size: 30px 30px;
+            background-position: 0 0, 0 15px, 15px -15px, -15px 0px;
+            z-index: 1;
+        }
 
-        /* Zona de información */
-        .zona-info { flex: 1.5; }
-        .zona-info h1 { margin-top: 0; color: #2c3e50; font-size: 2.5rem; line-height: 1.2; }
-        
+        .portada-contenido {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .portada-icono {
+            font-size: 5rem;
+            line-height: 1;
+        }
+
+        .portada-gigante h2 {
+            color: white;
+            border: none;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 0;
+            font-family: 'Playfair Display', serif;
+            line-height: 1.2;
+        }
+
+        .portada-nivel {
+            opacity: 0.8;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        /* --- INFORMACIÓN --- */
+        .zona-info h1 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary);
+            font-size: 2.8rem;
+            line-height: 1.2;
+            margin: 0 0 1rem 0;
+            letter-spacing: -0.5px;
+        }
+
+        .zona-info > p:first-of-type {
+            font-size: 1.05rem;
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        /* --- DATOS TÉCNICOS --- */
         .datos-tecnicos {
-            background-color: #f1f2f6; padding: 1.5rem; border-radius: 6px; margin: 1.5rem 0;
+            background: linear-gradient(135deg, rgba(42, 63, 53, 0.03), rgba(184, 149, 106, 0.05));
+            padding: 2rem;
+            border-radius: 12px;
+            margin: 2.5rem 0;
+            border: 1px solid var(--border);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.5rem;
         }
-        .datos-tecnicos p { margin: 0.5rem 0; }
 
-        .btn-comprar {
-            display: inline-block; background-color: #e67e22; color: white;
-            padding: 1rem 2rem; border-radius: 4px; text-decoration: none;
-            font-size: 1.2rem; font-weight: bold; margin-top: 1.5rem;
-            transition: background-color 0.2s;
+        .dato-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
         }
-        .btn-comprar:hover { background-color: #d35400; }
+
+        .dato-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .dato-valor {
+            font-size: 1.3rem;
+            color: var(--primary);
+            font-weight: 600;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .dato-icono {
+            margin-right: 0.5rem;
+        }
+
+        /* --- BOTÓN --- */
+        .btn-comprar {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.7rem;
+            background: linear-gradient(135deg, var(--gold) 0%, #a6824a 100%);
+            color: var(--text-dark);
+            padding: 1.2rem 2.5rem;
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-top: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+            box-shadow: 0 10px 25px rgba(184, 149, 106, 0.2);
+        }
+
+        .btn-comprar:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(184, 149, 106, 0.3);
+        }
+
+        .btn-comprar:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-comprar.proximamente {
+            background: rgba(100, 110, 105, 0.5);
+            color: rgba(255, 255, 255, 0.7);
+            cursor: not-allowed;
+        }
+
+        /* --- FEATURES --- */
+        .features {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature {
+            text-align: center;
+        }
+
+        .feature-numero {
+            font-size: 2rem;
+            color: var(--gold);
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .feature-texto {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-top: 0.5rem;
+        }
+
+        /* --- RECOMENDACIONES --- */
+        .seccion-recomendaciones {
+            margin-top: 6rem;
+            padding: 3rem 2rem;
+            border-top: 2px solid var(--border);
+            max-width: 1100px;
+            margin-left: auto;
+            margin-right: auto;
+            width: 100%;
+        }
+
+        .recomendaciones-titulo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        .recomendaciones-titulo::after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--gold), transparent);
+            margin-top: 0.6rem;
+        }
+
+        .grid-recomendaciones {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .tarjeta-recomendacion {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .tarjeta-recomendacion:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(42, 63, 53, 0.1);
+            border-color: var(--gold);
+        }
+
+        .recom-icono {
+            font-size: 2rem;
+        }
+
+        .recom-titulo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            color: var(--primary);
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .recom-apertura {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+
+        .recom-badges {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-top: auto;
+        }
+
+        .recom-badge {
+            font-size: 0.65rem;
+            padding: 0.3rem 0.6rem;
+            border-radius: 3px;
+            background: var(--gold);
+            color: var(--text-dark);
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 1024px) {
+            .container-detalles {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .zona-foto {
+                position: relative;
+                top: 0;
+            }
+
+            .portada-gigante {
+                max-width: 350px;
+                margin: 0 auto;
+            }
+
+            .zona-info h1 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            :root {
+                --sidebar-width: 0;
+            }
+
+            .sidebar {
+                width: 100vw;
+                height: auto;
+                position: relative;
+                border-bottom: 2px solid var(--gold);
+                padding: 1.5rem 0;
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+
+            .logo-container {
+                margin-bottom: 0;
+                border: none;
+                padding: 0 1.5rem;
+                flex: 1;
+            }
+
+            .logo-text {
+                font-size: 1.8rem;
+            }
+
+            .logo-subtitle {
+                font-size: 0.6rem;
+            }
+
+            .btn-volver {
+                margin: 0 1rem;
+                width: auto;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .container-detalles {
+                padding: 2rem 1.5rem;
+            }
+
+            .portada-gigante {
+                max-width: 250px;
+            }
+
+            .portada-icono {
+                font-size: 3.5rem;
+            }
+
+            .zona-info h1 {
+                font-size: 1.8rem;
+            }
+
+            .datos-tecnicos {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .features {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .grid-recomendaciones {
+                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+                gap: 1rem;
+            }
+
+            .recomendaciones-titulo {
+                font-size: 1.3rem;
+            }
+
+            .seccion-recomendaciones {
+                margin-top: 4rem;
+                padding: 2rem 1.5rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
     </style>
 </head>
 <body>
 
     <aside class="sidebar">
         <div class="logo-container">
-            <img src="logo_calf.png" alt="Logotipo vertical de CALF">
+            <div class="logo-text">CALF</div>
+            <div class="logo-subtitle">Editorial de Ajedrez</div>
         </div>
         <a href="index.html?tab=catalogo" class="btn-volver">← Volver al Catálogo</a>
     </aside>
@@ -125,48 +529,157 @@
     <script src="base_de_datos.js"></script>
 
     <script>
-        window.onload = function() {
-            // 1. Leer el ID que viene en la URL (ejemplo: libro.html?id=12)
+        function generarTarjetaRecomendacion(libro) {
+            return `
+                <a href="libro.html?id=${libro.id}" class="tarjeta-recomendacion">
+                    <div class="recom-icono">♟️</div>
+                    <div class="recom-titulo">${libro.titulo}</div>
+                    <div class="recom-apertura">${libro.apertura}</div>
+                    <div class="recom-badges">
+                        <span class="recom-badge">${libro.nivel}</span>
+                        ${libro.elo && libro.elo !== '-' ? `<span class="recom-badge">Nivel ${libro.elo}</span>` : ''}
+                    </div>
+                </a>
+            `;
+        }
+
+        window.addEventListener('load', function() {
             const params = new URLSearchParams(window.location.search);
             const idLibro = parseInt(params.get('id'));
 
-            // 2. Buscar el libro en el archivo libros.js
-            const libroEncontrado = catalogoLibros.find(libro => libro.id === idLibro);
+            const libroEncontrado = typeof catalogoLibros !== 'undefined' 
+                ? catalogoLibros.find(libro => libro.id === idLibro)
+                : null;
 
             const contenedor = document.getElementById('contenedor-dinamico');
 
-            // 3. Pintar los datos del libro en la pantalla
             if (libroEncontrado) {
-                // Aquí usamos la idea de la "portada digital" generada con código.
+                const tieneLinkCompra = libroEncontrado.link && libroEncontrado.link !== '#';
+                const eloTexto = libroEncontrado.elo && libroEncontrado.elo !== '-' 
+                    ? libroEncontrado.elo 
+                    : 'Variable';
+                
+                const paginasTexto = libroEncontrado.paginas 
+                    ? libroEncontrado.paginas 
+                    : 'Por determinar';
+
+                const problemasTexto = libroEncontrado.problemas
+                    ? libroEncontrado.problemas
+                    : 'Variable';
+
+                const btnCompraHTML = tieneLinkCompra 
+                    ? `<a href="${libroEncontrado.link}" class="btn-comprar" target="_blank">🛒 Comprar Ahora</a>`
+                    : `<button class="btn-comprar proximamente" disabled>⏳ Próximamente</button>`;
+
+                // Obtener recomendaciones
+                const librosApertura = catalogoLibros.filter(l => 
+                    l.apertura === libroEncontrado.apertura && 
+                    l.id !== libroEncontrado.id
+                );
+
+                const librosNivel = catalogoLibros.filter(l => 
+                    l.nivel === libroEncontrado.nivel && 
+                    l.apertura !== libroEncontrado.apertura &&
+                    l.id !== libroEncontrado.id
+                ).slice(0, 4);
+
+                let seccionesRecomendaciones = '';
+
+                if (librosApertura.length > 0) {
+                    seccionesRecomendaciones += `
+                        <div class="seccion-recomendaciones">
+                            <div class="recomendaciones-titulo">Otros niveles de ${libroEncontrado.apertura}</div>
+                            <div class="grid-recomendaciones">
+                                ${librosApertura.map(generarTarjetaRecomendacion).join('')}
+                            </div>
+                        </div>
+                    `;
+                }
+
+                if (librosNivel.length > 0) {
+                    seccionesRecomendaciones += `
+                        <div class="seccion-recomendaciones">
+                            <div class="recomendaciones-titulo">Otras aperturas de nivel ${libroEncontrado.nivel}</div>
+                            <div class="grid-recomendaciones">
+                                ${librosNivel.map(generarTarjetaRecomendacion).join('')}
+                            </div>
+                        </div>
+                    `;
+                }
+
                 contenedor.innerHTML = `
                     <div class="container-detalles">
                         <div class="zona-foto">
                             <div class="portada-gigante">
-                                <div class="icono">♟️</div>
-                                <h2>${libroEncontrado.apertura}</h2>
-                                <p style="opacity: 0.8; margin-top:1rem;">Nivel ${libroEncontrado.nivel}</p>
+                                <div class="portada-contenido">
+                                    <div class="portada-icono">♟️</div>
+                                    <h2>${libroEncontrado.apertura}</h2>
+                                    <div class="portada-nivel">Nivel ${libroEncontrado.nivel}</div>
+                                </div>
                             </div>
                         </div>
+                        
                         <div class="zona-info">
                             <h1>${libroEncontrado.titulo}</h1>
-                            <p>${libroEncontrado.descripcion}</p>
+                            <p>${libroEncontrado.descripcion || 'Colección de puzles tácticos cuidadosamente seleccionados y clasificados.'}</p>
                             
                             <div class="datos-tecnicos">
-                                <p><strong>🎯 Nivel:</strong> ${libroEncontrado.nivel}</p>
-                                <p><strong>📈 ELO Sugerido:</strong> ${libroEncontrado.elo}</p>
-                                <p><strong>📖 Páginas:</strong> ${libroEncontrado.paginas ? libroEncontrado.paginas : 'Por determinar'}</p>
+                                <div class="dato-item">
+                                    <span class="dato-label">🎯 Nivel de Dificultad</span>
+                                    <span class="dato-valor">${libroEncontrado.nivel}</span>
+                                </div>
+                                <div class="dato-item">
+                                    <span class="dato-label">📈 Nivel Sugerido</span>
+                                    <span class="dato-valor">${eloTexto}</span>
+                                </div>
+                                <div class="dato-item">
+                                    <span class="dato-label">📖 Páginas</span>
+                                    <span class="dato-valor">${paginasTexto}</span>
+                                </div>
+                                <div class="dato-item">
+                                    <span class="dato-label">🧩 Problemas</span>
+                                    <span class="dato-valor">${problemasTexto}</span>
+                                </div>
                             </div>
 
-                            <a href="${libroEncontrado.link ? libroEncontrado.link : '#'}" class="btn-comprar">
-                                ${libroEncontrado.link ? '🛒 Comprar en Amazon' : '⏳ Próximamente'}
+                            ${btnCompraHTML}
+
+                            <div class="features">
+                                <div class="feature">
+                                    <div class="feature-numero">100%</div>
+                                    <div class="feature-texto">Problemas Seleccionados</div>
+                                </div>
+                                <div class="feature">
+                                    <div class="feature-numero">✓</div>
+                                    <div class="feature-texto">Soluciones Completas</div>
+                                </div>
+                                <div class="feature">
+                                    <div class="feature-numero">⚡</div>
+                                    <div class="feature-texto">Tema Táctico</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    ${seccionesRecomendaciones}
+                `;
+            } else {
+                contenedor.innerHTML = `
+                    <div class="container-detalles">
+                        <div style="grid-column: 1/-1; text-align: center; padding: 3rem;">
+                            <h1 style="font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--primary); margin-bottom: 1rem;">
+                                📚 Libro no encontrado
+                            </h1>
+                            <p style="color: var(--text-light); margin-bottom: 2rem;">
+                                Lo sentimos, no pudimos encontrar el libro que buscas. Vuelve al catálogo e intenta de nuevo.
+                            </p>
+                            <a href="index.html?tab=catalogo" class="btn-comprar" style="background: var(--primary); color: white;">
+                                ← Volver al Catálogo
                             </a>
                         </div>
                     </div>
                 `;
-            } else {
-                contenedor.innerHTML = `<h2>Lo sentimos, no hemos encontrado este libro.</h2>`;
             }
-        };
+        });
     </script>
 </body>
 </html>

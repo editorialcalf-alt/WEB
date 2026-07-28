@@ -2,79 +2,139 @@ const catalogoLibros = [
     // ==========================================
     // SISTEMA LONDRES (Solo 3 niveles)
     // ==========================================
-    { id: 1, titulo: "Puzles: Sistema Londres", apertura: "Sistema Londres", nivel: "Principiante", elo: "-", paginas: "", descripcion: "Forma parte de la colección completa de puzles del Sistema Londres.", link: "" },
-    { id: 2, titulo: "Puzles: Sistema Londres", apertura: "Sistema Londres", nivel: "Intermedio", elo: "-", paginas: "", descripcion: "Forma parte de la colección completa de puzles del Sistema Londres.", link: "" },
-    { id: 3, titulo: "Puzles: Sistema Londres", apertura: "Sistema Londres", nivel: "Avanzado", elo: "-", paginas: "", descripcion: "Forma parte de la colección completa de puzles del Sistema Londres.", link: "" },
+    { id: 1, titulo: "Puzles: Sistema Londres", apertura: "Sistema Londres", nivel: "Principiante", elo: "-", paginas: 93, problemas: 515, descripcion: "Forma parte de la colección completa de puzles del Sistema Londres.", link: "https://www.amazon.es/gp/product/B0H9S32HJF?ref_=dbs_m_mng_rwt_calw_tpbk_0&storeType=ebooks" },
+    { id: 2, titulo: "Puzles: Sistema Londres", apertura: "Sistema Londres", nivel: "Intermedio", elo: "-", paginas: 112, problemas: 631, descripcion: "Forma parte de la colección completa de puzles del Sistema Londres.", link: "https://www.amazon.es/gp/product/B0H9S8NC97?ref_=dbs_m_mng_rwt_calw_tpbk_1&storeType=ebooks" },
+    { id: 3, titulo: "Puzles: Sistema Londres", apertura: "Sistema Londres", nivel: "Avanzado", elo: "-", paginas: 69, problemas: 365, descripcion: "Forma parte de la colección completa de puzles del Sistema Londres.", link: "https://www.amazon.es/gp/product/B0H9YWL6FN?ref_=dbs_m_mng_rwt_calw_tpbk_2&storeType=ebooks" },
     
     // ==========================================
     // CUATRO CABALLOS
     // ==========================================
-    { id: 4, titulo: "Puzles: Cuatro Caballos", apertura: "Cuatro Caballos", nivel: "Principiante", elo: "300-600", paginas: 148, descripcion: "148 páginas (296 caras) con 720 problemas. Colección de puzles de la apertura Cuatro Caballos.", link: "" },
-    { id: 5, titulo: "Puzles: Cuatro Caballos", apertura: "Cuatro Caballos", nivel: "Principiante", elo: "600-900", paginas: 148, descripcion: "148 páginas (296 caras) con 720 problemas. Colección de puzles de la apertura Cuatro Caballos.", link: "" },
-    { id: 6, titulo: "Puzles: Cuatro Caballos", apertura: "Cuatro Caballos", nivel: "Principiante", elo: "900-1200", paginas: 148, descripcion: "148 páginas (296 caras) con 720 problemas. Colección de puzles de la apertura Cuatro Caballos.", link: "" },
-    { id: 7, titulo: "Puzles: Cuatro Caballos", apertura: "Cuatro Caballos", nivel: "Intermedio", elo: "1200-1500", paginas: 148, descripcion: "148 páginas (296 caras) con 720 problemas. Colección de puzles de la apertura Cuatro Caballos.", link: "" },
-    { id: 8, titulo: "Puzles: Cuatro Caballos", apertura: "Cuatro Caballos", nivel: "Intermedio", elo: "1500-1800", paginas: 148, descripcion: "148 páginas (296 caras) con 720 problemas. Colección de puzles de la apertura Cuatro Caballos.", link: "" },
-    { id: 9, titulo: "Puzles: Cuatro Caballos", apertura: "Cuatro Caballos", nivel: "Intermedio", elo: "1800-2100", paginas: 148, descripcion: "148 páginas (296 caras) con 720 problemas. Colección de puzles de la apertura Cuatro Caballos.", link: "" },
-    { id: 10, titulo: "Puzles: Cuatro Caballos", apertura: "Cuatro Caballos", nivel: "Avanzado", elo: "2100-2400", paginas: 148, descripcion: "148 páginas (296 caras) con 720 problemas. Colección de puzles de la apertura Cuatro Caballos.", link: "" },
-    { id: 11, titulo: "Puzles: Cuatro Caballos", apertura: "Cuatro Caballos", nivel: "Avanzado", elo: "2400-2700", paginas: 148, descripcion: "148 páginas (296 caras) con 720 problemas. Colección de puzles de la apertura Cuatro Caballos.", link: "" },
+    { id: 4, titulo: "Puzles: Cuatro Caballos", apertura: "Cuatro Caballos", nivel: "Principiante", elo: "300-600", paginas: 131, problemas: 720, descripcion: "Colección de puzles de la apertura Cuatro Caballos.", link: "https://www.amazon.es/gp/product/B0H8ZTL534?ref_=dbs_m_mng_rwt_calw_tpbk_0&storeType=ebooks" },
+    { id: 5, titulo: "Puzles: Cuatro Caballos", apertura: "Cuatro Caballos", nivel: "Principiante", elo: "600-900", paginas: 135, problemas: 720, descripcion: "Colección de puzles de la apertura Cuatro Caballos.", link: "https://www.amazon.es/gp/product/B0H8ZXPS65?ref_=dbs_m_mng_rwt_calw_tpbk_1&storeType=ebooks" },
+    { id: 6, titulo: "Puzles: Cuatro Caballos", apertura: "Cuatro Caballos", nivel: "Principiante", elo: "900-1200", paginas: 135, problemas: 720, descripcion: "Colección de puzles de la apertura Cuatro Caballos.", link: "https://www.amazon.es/gp/product/B0H9RW8VSX?ref_=dbs_m_mng_rwt_calw_tpbk_2&storeType=ebooks" },
+    { id: 7, titulo: "Puzles: Cuatro Caballos", apertura: "Cuatro Caballos", nivel: "Intermedio", elo: "1200-1500", paginas: 133, problemas: 720, descripcion: "Colección de puzles de la apertura Cuatro Caballos.", link: "https://www.amazon.es/gp/product/B0H9S3VPQM?ref_=dbs_m_mng_rwt_calw_tpbk_3&storeType=ebooks" },
+    { id: 8, titulo: "Puzles: Cuatro Caballos", apertura: "Cuatro Caballos", nivel: "Intermedio", elo: "1500-1800", paginas: 133, problemas: 720, descripcion: "Colección de puzles de la apertura Cuatro Caballos.", link: "https://www.amazon.es/gp/product/B0H9RQFWXP?ref_=dbs_m_mng_rwt_calw_tpbk_4&storeType=ebooks" },
+    { id: 9, titulo: "Puzles: Cuatro Caballos", apertura: "Cuatro Caballos", nivel: "Intermedio", elo: "1800-2100", paginas: 134, problemas: 720, descripcion: "Colección de puzles de la apertura Cuatro Caballos.", link: "https://www.amazon.es/gp/product/B0H9RWPYGZ?ref_=dbs_m_mng_rwt_calw_tpbk_5&storeType=ebooks" },
+    { id: 10, titulo: "Puzles: Cuatro Caballos", apertura: "Cuatro Caballos", nivel: "Avanzado", elo: "2100-2400", paginas: 133, problemas: 720, descripcion: "Colección de puzles de la apertura Cuatro Caballos.", link: "https://www.amazon.es/gp/product/B0H9SGQJ1J?ref_=dbs_m_mng_rwt_calw_tpbk_6&storeType=ebooks" },
+    { id: 11, titulo: "Puzles: Cuatro Caballos", apertura: "Cuatro Caballos", nivel: "Avanzado", elo: "2400-2700", paginas: 101, problemas: 529, descripcion: "Colección de puzles de la apertura Cuatro Caballos.", link: "https://www.amazon.es/gp/product/B0H9S3VGXW?ref_=dbs_m_mng_rwt_calw_tpbk_7&storeType=ebooks" },
 
     // ==========================================
     // SICILIANA
     // ==========================================
-    { id: 12, titulo: "Puzles: Siciliana", apertura: "Siciliana", nivel: "Principiante", elo: "300-600", paginas: 148, descripcion: "148 páginas (296 caras) con 720 problemas. Colección de puzles de la apertura Siciliana.", link: "" },
-    { id: 13, titulo: "Puzles: Siciliana", apertura: "Siciliana", nivel: "Principiante", elo: "600-900", paginas: 148, descripcion: "148 páginas (296 caras) con 720 problemas. Colección de puzles de la apertura Siciliana.", link: "" },
-    { id: 14, titulo: "Puzles: Siciliana", apertura: "Siciliana", nivel: "Principiante", elo: "900-1200", paginas: 148, descripcion: "148 páginas (296 caras) con 720 problemas. Colección de puzles de la apertura Siciliana.", link: "" },
-    { id: 15, titulo: "Puzles: Siciliana", apertura: "Siciliana", nivel: "Intermedio", elo: "1200-1500", paginas: 148, descripcion: "148 páginas (296 caras) con 720 problemas. Colección de puzles de la apertura Siciliana.", link: "" },
-    { id: 16, titulo: "Puzles: Siciliana", apertura: "Siciliana", nivel: "Intermedio", elo: "1500-1800", paginas: 148, descripcion: "148 páginas (296 caras) con 720 problemas. Colección de puzles de la apertura Siciliana.", link: "" },
-    { id: 17, titulo: "Puzles: Siciliana", apertura: "Siciliana", nivel: "Intermedio", elo: "1800-2100", paginas: 148, descripcion: "148 páginas (296 caras) con 720 problemas. Colección de puzles de la apertura Siciliana.", link: "" },
-    { id: 18, titulo: "Puzles: Siciliana", apertura: "Siciliana", nivel: "Avanzado", elo: "2100-2400", paginas: 148, descripcion: "148 páginas (296 caras) con 720 problemas. Colección de puzles de la apertura Siciliana.", link: "" },
-    { id: 19, titulo: "Puzles: Siciliana", apertura: "Siciliana", nivel: "Avanzado", elo: "2400-2700", paginas: 148, descripcion: "148 páginas (296 caras) con 720 problemas. Colección de puzles de la apertura Siciliana.", link: "" },
+    { id: 12, titulo: "Puzles: Siciliana", apertura: "Siciliana", nivel: "Principiante", elo: "300-600", paginas: 151, problemas: 720, descripcion: "Colección de puzles de la apertura Siciliana.", link: "https://www.amazon.es/gp/product/B0H8SR9RKG?ref_=dbs_m_mng_rwt_calw_tpbk_0&storeType=ebooks" },
+    { id: 13, titulo: "Puzles: Siciliana", apertura: "Siciliana", nivel: "Principiante", elo: "600-900", paginas: 148, problemas: 720, descripcion: "Colección de puzles de la apertura Siciliana.", link: "https://www.amazon.es/gp/product/B0H8SFYGFP?ref_=dbs_m_mng_rwt_calw_tpbk_1&storeType=ebooks" },
+    { id: 14, titulo: "Puzles: Siciliana", apertura: "Siciliana", nivel: "Principiante", elo: "900-1200", paginas: 151, problemas: 720, descripcion: "Colección de puzles de la apertura Siciliana.", link: "https://www.amazon.es/gp/product/B0H8SKRXLC?ref_=dbs_m_mng_rwt_calw_tpbk_2&storeType=ebooks" },
+    { id: 15, titulo: "Puzles: Siciliana", apertura: "Siciliana", nivel: "Intermedio", elo: "1200-1500", paginas: 149, problemas: 720, descripcion: "Colección de puzles de la apertura Siciliana.", link: "https://www.amazon.es/gp/product/B0H8SLP7XR?ref_=dbs_m_mng_rwt_calw_tpbk_3&storeType=ebooks" },
+    { id: 16, titulo: "Puzles: Siciliana", apertura: "Siciliana", nivel: "Intermedio", elo: "1500-1800", paginas: 146, problemas: 720, descripcion: "Colección de puzles de la apertura Siciliana.", link: "https://www.amazon.es/gp/product/B0H8SRYVH6?ref_=dbs_m_mng_rwt_calw_tpbk_4&storeType=ebooks" },
+    { id: 17, titulo: "Puzles: Siciliana", apertura: "Siciliana", nivel: "Intermedio", elo: "1800-2100", paginas: 148, problemas: 720, descripcion: "Colección de puzles de la apertura Siciliana.", link: "https://www.amazon.es/gp/product/B0H8T377X5?ref_=dbs_m_mng_rwt_calw_tpbk_5&storeType=ebooks" },
+    { id: 18, titulo: "Puzles: Siciliana", apertura: "Siciliana", nivel: "Avanzado", elo: "2100-2400", paginas: 150, problemas: 720, descripcion: "Colección de puzles de la apertura Siciliana.", link: "https://www.amazon.es/gp/product/B0H8SYZM3J?ref_=dbs_m_mng_rwt_calw_tpbk_6&storeType=ebooks" },
+    { id: 19, titulo: "Puzles: Siciliana", apertura: "Siciliana", nivel: "Avanzado", elo: "2400-2700", paginas: 152, problemas: 720, descripcion: "Colección de puzles de la apertura Siciliana.", link: "https://www.amazon.es/gp/product/B0H8SS2X9X?ref_=dbs_m_mng_rwt_calw_tpbk_7&storeType=ebooks" },
 
     // ==========================================
     // DEFENSA CARO-KANN
     // ==========================================
-    { id: 20, titulo: "Puzles: Defensa Caro-Kann", apertura: "Defensa Caro-Kann", nivel: "Principiante", elo: "300-600", paginas: 148, descripcion: "148 páginas (296 caras) con 720 problemas. Colección de puzles de la Defensa Caro-Kann.", link: "" },
-    { id: 21, titulo: "Puzles: Defensa Caro-Kann", apertura: "Defensa Caro-Kann", nivel: "Principiante", elo: "600-900", paginas: 148, descripcion: "148 páginas (296 caras) con 720 problemas. Colección de puzles de la Defensa Caro-Kann.", link: "" },
-    { id: 22, titulo: "Puzles: Defensa Caro-Kann", apertura: "Defensa Caro-Kann", nivel: "Principiante", elo: "900-1200", paginas: 148, descripcion: "148 páginas (296 caras) con 720 problemas. Colección de puzles de la Defensa Caro-Kann.", link: "" },
-    { id: 23, titulo: "Puzles: Defensa Caro-Kann", apertura: "Defensa Caro-Kann", nivel: "Intermedio", elo: "1200-1500", paginas: 148, descripcion: "148 páginas (296 caras) con 720 problemas. Colección de puzles de la Defensa Caro-Kann.", link: "" },
-    { id: 24, titulo: "Puzles: Defensa Caro-Kann", apertura: "Defensa Caro-Kann", nivel: "Intermedio", elo: "1500-1800", paginas: 148, descripcion: "148 páginas (296 caras) con 720 problemas. Colección de puzles de la Defensa Caro-Kann.", link: "" },
-    { id: 25, titulo: "Puzles: Defensa Caro-Kann", apertura: "Defensa Caro-Kann", nivel: "Intermedio", elo: "1800-2100", paginas: 148, descripcion: "148 páginas (296 caras) con 720 problemas. Colección de puzles de la Defensa Caro-Kann.", link: "" },
-    { id: 26, titulo: "Puzles: Defensa Caro-Kann", apertura: "Defensa Caro-Kann", nivel: "Avanzado", elo: "2100-2400", paginas: 148, descripcion: "148 páginas (296 caras) con 720 problemas. Colección de puzles de la Defensa Caro-Kann.", link: "" },
-    { id: 27, titulo: "Puzles: Defensa Caro-Kann", apertura: "Defensa Caro-Kann", nivel: "Avanzado", elo: "2400-2700", paginas: 148, descripcion: "148 páginas (296 caras) con 720 problemas. Colección de puzles de la Defensa Caro-Kann.", link: "" },
+    { id: 20, titulo: "Puzles: Defensa Caro-Kann", apertura: "Defensa Caro-Kann", nivel: "Principiante", elo: "300-600", paginas: 136, problemas: 720, descripcion: "Colección de puzles de la Defensa Caro-Kann.", link: "https://www.amazon.es/gp/product/B0H87X25TC?ref_=dbs_m_mng_rwt_calw_tpbk_0&storeType=ebooks" },
+    { id: 21, titulo: "Puzles: Defensa Caro-Kann", apertura: "Defensa Caro-Kann", nivel: "Principiante", elo: "600-900", paginas: 136, problemas: 720, descripcion: "Colección de puzles de la Defensa Caro-Kann.", link: "https://www.amazon.es/gp/product/B0H888127P?ref_=dbs_m_mng_rwt_calw_tpbk_1&storeType=ebooks" },
+    { id: 22, titulo: "Puzles: Defensa Caro-Kann", apertura: "Defensa Caro-Kann", nivel: "Principiante", elo: "900-1200", paginas: 137, problemas: 720, descripcion: "Colección de puzles de la Defensa Caro-Kann.", link: "https://www.amazon.es/gp/product/B0H8CQDK9N?ref_=dbs_m_mng_rwt_calw_tpbk_2&storeType=ebooks" },
+    { id: 23, titulo: "Puzles: Defensa Caro-Kann", apertura: "Defensa Caro-Kann", nivel: "Intermedio", elo: "1200-1500", paginas: 139, problemas: 720, descripcion: "Colección de puzles de la Defensa Caro-Kann.", link: "https://www.amazon.es/gp/product/B0H8D82SQC?ref_=dbs_m_mng_rwt_calw_tpbk_3&storeType=ebooks" },
+    { id: 24, titulo: "Puzles: Defensa Caro-Kann", apertura: "Defensa Caro-Kann", nivel: "Intermedio", elo: "1500-1800", paginas: 141, problemas: 720, descripcion: "Colección de puzles de la Defensa Caro-Kann.", link: "https://www.amazon.es/gp/product/B0H8D1W95D?ref_=dbs_m_mng_rwt_calw_tpbk_4&storeType=ebooks" },
+    { id: 25, titulo: "Puzles: Defensa Caro-Kann", apertura: "Defensa Caro-Kann", nivel: "Intermedio", elo: "1800-2100", paginas: 139, problemas: 720, descripcion: "Colección de puzles de la Defensa Caro-Kann.", link: "https://www.amazon.es/gp/product/B0H8D787T3?ref_=dbs_m_mng_rwt_calw_tpbk_5&storeType=ebooks" },
+    { id: 26, titulo: "Puzles: Defensa Caro-Kann", apertura: "Defensa Caro-Kann", nivel: "Avanzado", elo: "2100-2400", paginas: 139, problemas: 720, descripcion: "Colección de puzles de la Defensa Caro-Kann.", link: "https://www.amazon.es/gp/product/B0H8D62YK2?ref_=dbs_m_mng_rwt_calw_tpbk_6&storeType=ebooks" },
+    { id: 27, titulo: "Puzles: Defensa Caro-Kann", apertura: "Defensa Caro-Kann", nivel: "Avanzado", elo: "2400-2700", paginas: 138, problemas: 720, descripcion: "Colección de puzles de la Defensa Caro-Kann.", link: "https://www.amazon.es/gp/product/B0H87MKZXH?ref_=dbs_m_mng_rwt_calw_tpbk_7&storeType=ebooks" },
 
     // ==========================================
     // GAMBITO DE DAMA
     // ==========================================
-    { id: 28, titulo: "Puzles: Gambito de Dama", apertura: "Gambito de Dama", nivel: "Principiante", elo: "300-600", paginas: 148, descripcion: "148 páginas (296 caras) con 720 problemas. Colección de puzles del Gambito de Dama.", link: "" },
-    { id: 29, titulo: "Puzles: Gambito de Dama", apertura: "Gambito de Dama", nivel: "Principiante", elo: "600-900", paginas: 148, descripcion: "148 páginas (296 caras) con 720 problemas. Colección de puzles del Gambito de Dama.", link: "" },
-    { id: 30, titulo: "Puzles: Gambito de Dama", apertura: "Gambito de Dama", nivel: "Principiante", elo: "900-1200", paginas: 148, descripcion: "148 páginas (296 caras) con 720 problemas. Colección de puzles del Gambito de Dama.", link: "" },
-    { id: 31, titulo: "Puzles: Gambito de Dama", apertura: "Gambito de Dama", nivel: "Intermedio", elo: "1200-1500", paginas: 148, descripcion: "148 páginas (296 caras) con 720 problemas. Colección de puzles del Gambito de Dama.", link: "" },
-    { id: 32, titulo: "Puzles: Gambito de Dama", apertura: "Gambito de Dama", nivel: "Intermedio", elo: "1500-1800", paginas: 148, descripcion: "148 páginas (296 caras) con 720 problemas. Colección de puzles del Gambito de Dama.", link: "" },
-    { id: 33, titulo: "Puzles: Gambito de Dama", apertura: "Gambito de Dama", nivel: "Intermedio", elo: "1800-2100", paginas: 148, descripcion: "148 páginas (296 caras) con 720 problemas. Colección de puzles del Gambito de Dama.", link: "" },
-    { id: 34, titulo: "Puzles: Gambito de Dama", apertura: "Gambito de Dama", nivel: "Avanzado", elo: "2100-2400", paginas: 148, descripcion: "148 páginas (296 caras) con 720 problemas. Colección de puzles del Gambito de Dama.", link: "" },
-    { id: 35, titulo: "Puzles: Gambito de Dama", apertura: "Gambito de Dama", nivel: "Avanzado", elo: "2400-2700", paginas: 148, descripcion: "148 páginas (296 caras) con 720 problemas. Colección de puzles del Gambito de Dama.", link: "" },
+    { id: 28, titulo: "Puzles: Gambito de Dama", apertura: "Gambito de Dama", nivel: "Principiante", elo: "300-600", paginas: 147, problemas: 720, descripcion: "Colección de puzles del Gambito de Dama.", link: "https://www.amazon.es/gp/product/B0H9YT7VY9?ref_=dbs_m_mng_rwt_calw_tpbk_0&storeType=ebooks" },
+    { id: 29, titulo: "Puzles: Gambito de Dama", apertura: "Gambito de Dama", nivel: "Principiante", elo: "600-900", paginas: 148, problemas: 720, descripcion: "Colección de puzles del Gambito de Dama.", link: "https://www.amazon.es/gp/product/B0HBX856ZM?ref_=dbs_m_mng_rwt_calw_tpbk_1&storeType=ebooks" },
+    { id: 30, titulo: "Puzles: Gambito de Dama", apertura: "Gambito de Dama", nivel: "Principiante", elo: "900-1200", paginas: 147, problemas: 720, descripcion: "Colección de puzles del Gambito de Dama.", link: "https://www.amazon.es/gp/product/B0HBXB61P8?ref_=dbs_m_mng_rwt_calw_tpbk_2&storeType=ebooks" },
+    { id: 31, titulo: "Puzles: Gambito de Dama", apertura: "Gambito de Dama", nivel: "Intermedio", elo: "1200-1500", paginas: 147, problemas: 720, descripcion: "Colección de puzles del Gambito de Dama.", link: "https://www.amazon.es/gp/product/B0HBWZS61Q?ref_=dbs_m_mng_rwt_calw_tpbk_3&storeType=ebooks" },
+    { id: 32, titulo: "Puzles: Gambito de Dama", apertura: "Gambito de Dama", nivel: "Intermedio", elo: "1500-1800", paginas: 149, problemas: 720, descripcion: "Colección de puzles del Gambito de Dama.", link: "https://www.amazon.es/gp/product/B0HBXBN318?ref_=dbs_m_mng_rwt_calw_tpbk_4&storeType=ebooks" },
+    { id: 33, titulo: "Puzles: Gambito de Dama", apertura: "Gambito de Dama", nivel: "Intermedio", elo: "1800-2100", paginas: 148, problemas: 720, descripcion: "Colección de puzles del Gambito de Dama.", link: "https://www.amazon.es/gp/product/B0HBXGZQSF?ref_=dbs_m_mng_rwt_calw_tpbk_5&storeType=ebooks" },
+    { id: 34, titulo: "Puzles: Gambito de Dama", apertura: "Gambito de Dama", nivel: "Avanzado", elo: "2100-2400", paginas: 148, problemas: 720, descripcion: "Colección de puzles del Gambito de Dama.", link: "https://www.amazon.es/gp/product/B0HBXP6SQ2?ref_=dbs_m_mng_rwt_calw_tpbk_6&storeType=ebooks" },
+    { id: 35, titulo: "Puzles: Gambito de Dama", apertura: "Gambito de Dama", nivel: "Avanzado", elo: "2400-2700", paginas: 148, problemas: 720, descripcion: "Colección de puzles del Gambito de Dama.", link: "https://www.amazon.es/gp/product/B0HBXND77J?ref_=dbs_m_mng_rwt_calw_tpbk_7&storeType=ebooks" },
 
     // ==========================================
     // ITALIANA
     // ==========================================
-    { id: 36, titulo: "Puzles: Italiana", apertura: "Italiana", nivel: "Principiante", elo: "300-600", paginas: 148, descripcion: "148 páginas (296 caras) con 720 problemas. Colección de puzles de la apertura Italiana.", link: "" },
-    { id: 37, titulo: "Puzles: Italiana", apertura: "Italiana", nivel: "Principiante", elo: "600-900", paginas: 148, descripcion: "148 páginas (296 caras) con 720 problemas. Colección de puzles de la apertura Italiana.", link: "" },
-    { id: 38, titulo: "Puzles: Italiana", apertura: "Italiana", nivel: "Principiante", elo: "900-1200", paginas: 148, descripcion: "148 páginas (296 caras) con 720 problemas. Colección de puzles de la apertura Italiana.", link: "" },
-    { id: 39, titulo: "Puzles: Italiana", apertura: "Italiana", nivel: "Intermedio", elo: "1200-1500", paginas: 148, descripcion: "148 páginas (296 caras) con 720 problemas. Colección de puzles de la apertura Italiana.", link: "" },
-    { id: 40, titulo: "Puzles: Italiana", apertura: "Italiana", nivel: "Intermedio", elo: "1500-1800", paginas: 148, descripcion: "148 páginas (296 caras) con 720 problemas. Colección de puzles de la apertura Italiana.", link: "" },
-    { id: 41, titulo: "Puzles: Italiana", apertura: "Italiana", nivel: "Intermedio", elo: "1800-2100", paginas: 148, descripcion: "148 páginas (296 caras) con 720 problemas. Colección de puzles de la apertura Italiana.", link: "" },
-    { id: 42, titulo: "Puzles: Italiana", apertura: "Italiana", nivel: "Avanzado", elo: "2100-2400", paginas: 148, descripcion: "148 páginas (296 caras) con 720 problemas. Colección de puzles de la apertura Italiana.", link: "" },
-    { id: 43, titulo: "Puzles: Italiana", apertura: "Italiana", nivel: "Avanzado", elo: "2400-2700", paginas: 148, descripcion: "148 páginas (296 caras) con 720 problemas. Colección de puzles de la apertura Italiana.", link: "" },
+    { id: 36, titulo: "Puzles: Italiana", apertura: "Italiana", nivel: "Principiante", elo: "300-600", paginas: 140, problemas: 720, descripcion: "Colección de puzles de la apertura Italiana.", link: "https://www.amazon.es/gp/product/B0HBXQ6G9N?ref_=dbs_m_mng_rwt_calw_tpbk_0&storeType=ebooks" },
+    { id: 37, titulo: "Puzles: Italiana", apertura: "Italiana", nivel: "Principiante", elo: "600-900", paginas: 139, problemas: 720, descripcion: "Colección de puzles de la apertura Italiana.", link: "https://www.amazon.es/gp/product/B0HBXLHRZH?ref_=dbs_m_mng_rwt_calw_tpbk_1&storeType=ebooks" },
+    { id: 38, titulo: "Puzles: Italiana", apertura: "Italiana", nivel: "Principiante", elo: "900-1200", paginas: 148, problemas: 720, descripcion: "Colección de puzles de la apertura Italiana.", link: "" },
+    { id: 39, titulo: "Puzles: Italiana", apertura: "Italiana", nivel: "Intermedio", elo: "1200-1500", paginas: 148, problemas: 720, descripcion: "Colección de puzles de la apertura Italiana.", link: "" },
+    { id: 40, titulo: "Puzles: Italiana", apertura: "Italiana", nivel: "Intermedio", elo: "1500-1800", paginas: 148, problemas: 720, descripcion: "Colección de puzles de la apertura Italiana.", link: "" },
+    { id: 41, titulo: "Puzles: Italiana", apertura: "Italiana", nivel: "Intermedio", elo: "1800-2100", paginas: 148, problemas: 720, descripcion: "Colección de puzles de la apertura Italiana.", link: "" },
+    { id: 42, titulo: "Puzles: Italiana", apertura: "Italiana", nivel: "Avanzado", elo: "2100-2400", paginas: 148, problemas: 720, descripcion: "Colección de puzles de la apertura Italiana.", link: "" },
+    { id: 43, titulo: "Puzles: Italiana", apertura: "Italiana", nivel: "Avanzado", elo: "2400-2700", paginas: 148, problemas: 720, descripcion: "Colección de puzles de la apertura Italiana.", link: "" },
 
     // ==========================================
     // RUY LÓPEZ
     // ==========================================
-    { id: 44, titulo: "Puzles: Ruy López", apertura: "Ruy López", nivel: "Principiante", elo: "300-600", paginas: 148, descripcion: "148 páginas (296 caras) con 720 problemas. Colección de puzles de la apertura Ruy López.", link: "" },
-    { id: 45, titulo: "Puzles: Ruy López", apertura: "Ruy López", nivel: "Principiante", elo: "600-900", paginas: 148, descripcion: "148 páginas (296 caras) con 720 problemas. Colección de puzles de la apertura Ruy López.", link: "" },
-    { id: 46, titulo: "Puzles: Ruy López", apertura: "Ruy López", nivel: "Principiante", elo: "900-1200", paginas: 148, descripcion: "148 páginas (296 caras) con 720 problemas. Colección de puzles de la apertura Ruy López.", link: "" },
-    { id: 47, titulo: "Puzles: Ruy López", apertura: "Ruy López", nivel: "Intermedio", elo: "1200-1500", paginas: 148, descripcion: "148 páginas (296 caras) con 720 problemas. Colección de puzles de la apertura Ruy López.", link: "" },
-    { id: 48, titulo: "Puzles: Ruy López", apertura: "Ruy López", nivel: "Intermedio", elo: "1500-1800", paginas: 148, descripcion: "148 páginas (296 caras) con 720 problemas. Colección de puzles de la apertura Ruy López.", link: "" },
-    { id: 49, titulo: "Puzles: Ruy López", apertura: "Ruy López", nivel: "Intermedio", elo: "1800-2100", paginas: 148, descripcion: "148 páginas (296 caras) con 720 problemas. Colección de puzles de la apertura Ruy López.", link: "" },
-    { id: 50, titulo: "Puzles: Ruy López", apertura: "Ruy López", nivel: "Avanzado", elo: "2100-2400", paginas: 148, descripcion: "148 páginas (296 caras) con 720 problemas. Colección de puzles de la apertura Ruy López.", link: "" },
-    { id: 51, titulo: "Puzles: Ruy López", apertura: "Ruy López", nivel: "Avanzado", elo: "2400-2700", paginas: 148, descripcion: "148 páginas (296 caras) con 720 problemas. Colección de puzles de la apertura Ruy López.", link: "" }
+    { id: 44, titulo: "Puzles: Ruy López", apertura: "Ruy López", nivel: "Principiante", elo: "300-600", paginas: 148, problemas: 720, descripcion: "148 páginas (296 caras) con 720 problemas. Colección de puzles de la apertura Ruy López.", link: "" },
+    { id: 45, titulo: "Puzles: Ruy López", apertura: "Ruy López", nivel: "Principiante", elo: "600-900", paginas: 148, problemas: 720, descripcion: "148 páginas (296 caras) con 720 problemas. Colección de puzles de la apertura Ruy López.", link: "" },
+    { id: 46, titulo: "Puzles: Ruy López", apertura: "Ruy López", nivel: "Principiante", elo: "900-1200", paginas: 148, problemas: 720, descripcion: "148 páginas (296 caras) con 720 problemas. Colección de puzles de la apertura Ruy López.", link: "" },
+    { id: 47, titulo: "Puzles: Ruy López", apertura: "Ruy López", nivel: "Intermedio", elo: "1200-1500", paginas: 148, problemas: 720, descripcion: "148 páginas (296 caras) con 720 problemas. Colección de puzles de la apertura Ruy López.", link: "" },
+    { id: 48, titulo: "Puzles: Ruy López", apertura: "Ruy López", nivel: "Intermedio", elo: "1500-1800", paginas: 148, problemas: 720, descripcion: "148 páginas (296 caras) con 720 problemas. Colección de puzles de la apertura Ruy López.", link: "" },
+    { id: 49, titulo: "Puzles: Ruy López", apertura: "Ruy López", nivel: "Intermedio", elo: "1800-2100", paginas: 148, problemas: 720, descripcion: "148 páginas (296 caras) con 720 problemas. Colección de puzles de la apertura Ruy López.", link: "" },
+    { id: 50, titulo: "Puzles: Ruy López", apertura: "Ruy López", nivel: "Avanzado", elo: "2100-2400", paginas: 148, problemas: 720, descripcion: "148 páginas (296 caras) con 720 problemas. Colección de puzles de la apertura Ruy López.", link: "" },
+    { id: 51, titulo: "Puzles: Ruy López", apertura: "Ruy López", nivel: "Avanzado", elo: "2400-2700", paginas: 148, problemas: 720, descripcion: "148 páginas (296 caras) con 720 problemas. Colección de puzles de la apertura Ruy López.", link: "" }
 ];
+
+const series = [
+    {
+        id: 'sistema-londres',
+        nombre: 'Sistema Londres',
+        descripcion: 'Domina la apertura System Londres con puzles progresivos. Desde lo básico hasta el análisis avanzado.',
+        librosId: [1, 2, 3],
+        total: 0
+    },
+    {
+        id: 'cuatro-caballos',
+        nombre: 'Cuatro Caballos',
+        descripcion: 'Entrena con los patrones tácticos más frecuentes en la apertura Cuatro Caballos. 8 volúmenes ordenados por nivel.',
+        librosId: [4, 5, 6, 7, 8, 9, 10, 11],
+        total: 0
+    },
+    {
+        id: 'siciliana',
+        nombre: 'Siciliana',
+        descripcion: 'La apertura favorita de los ajedrecistas modernos. Colección completa con 8 niveles de dificultad.',
+        librosId: [12, 13, 14, 15, 16, 17, 18, 19],
+        total: 0
+    },
+    {
+        id: 'defensa-caro-kann',
+        nombre: 'Defensa Caro-Kann',
+        descripcion: 'Sólida y táctica. Aprende a dominar los puzles tácticos en la Defensa Caro-Kann.',
+        librosId: [20, 21, 22, 23, 24, 25, 26, 27],
+        total: 0
+    },
+    {
+        id: 'gambito-dama',
+        nombre: 'Gambito de Dama',
+        descripcion: 'Juega como los grandes maestros. Colección de puzles del Gambito de Dama en 8 volúmenes.',
+        librosId: [28, 29, 30, 31, 32, 33, 34, 35],
+        total: 0
+    },
+    {
+        id: 'italiana',
+        nombre: 'Italiana',
+        descripcion: 'Clásica y elegante. Mejora tus habilidades tácticas con los patrones de la apertura Italiana.',
+        librosId: [36, 37, 38, 39, 40, 41, 42, 43],
+        total: 0
+    },
+    {
+        id: 'ruy-lopez',
+        nombre: 'Ruy López',
+        descripcion: 'La apertura favorita de Kasparov. Serie completa de puzles ordenados por complejidad.',
+        librosId: [44, 45, 46, 47, 48, 49, 50, 51],
+        total: 0
+    }
+];
+ 
+// Calcular total de problemas por serie
+series.forEach(s => {
+    s.total = s.librosId.reduce((sum, id) => {
+        const libro = catalogoLibros.find(l => l.id === id);
+        return sum + (libro.problemas ? libro.problemas : 0);
+    }, 0);
+});
