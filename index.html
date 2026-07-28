@@ -226,7 +226,19 @@
         }
 
         
-        window.onload = cargarCatalogo;
+        window.onload = function() {
+            // Primero pintamos las tarjetas
+            cargarCatalogo(); 
+            
+            // Luego revisamos si venimos de la página de un libro
+            const params = new URLSearchParams(window.location.search);
+            if (params.get('tab') === 'catalogo') {
+                // Seleccionamos el botón del catálogo (es el segundo botón, índice 1)
+                const botonCatalogo = document.querySelectorAll('.tab-btn')[1]; 
+                // Y hacemos el cambio de pantalla automáticamente
+                cambiarPantalla('catalogo', botonCatalogo);
+            }
+        };
     </script>
 </body>
 </html>
