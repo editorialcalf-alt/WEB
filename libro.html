@@ -4,7 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Detalles del Libro | CALF</title>
+    
+    <!-- Fuentes -->
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Librería CSS para el tablero interactivo -->
+    <link rel="stylesheet" href="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.css">
+
     <style>
         :root {
             --primary: #2a3f35;
@@ -108,26 +114,54 @@
 
         .container-detalles {
             flex: 1;
-            max-width: 1100px;
+            max-width: 1200px;
             width: 100%;
             margin: 0 auto;
-            padding: 3rem 2rem;
+            padding: 3rem 4rem;
             display: grid;
             grid-template-columns: 1fr 1.5fr;
             gap: 4rem;
             align-items: start;
         }
 
+        /* --- IDENTIDAD VISUAL: Fondos y Piezas --- */
+        .tablero-bg {
+            background-image: 
+                radial-gradient(circle at center, transparent 10%, rgba(0,0,0,0.6) 100%), 
+                conic-gradient(rgba(255,255,255,0.06) 90deg, transparent 90deg 180deg, rgba(255,255,255,0.06) 180deg 270deg, transparent 270deg);
+            background-size: 100% 100%, 50px 50px;
+        }
+
+        .bg-londres { background-color: #21352b; }
+        .bg-cuatro-caballos { background-color: #4a3424; }
+        .bg-siciliana { background-color: #5c2020; }
+        .bg-caro-kann { background-color: #243b55; }
+        .bg-gambito-dama { background-color: #3b2455; }
+        .bg-italiana { background-color: #1a4a44; }
+        .bg-ruy-lopez { background-color: #9c7b50; }
+        .bg-default { background-color: #2d2d2d; }
+
+        .pieza-ajedrez {
+            color: var(--accent);
+            text-shadow: 
+                2px 2px 0 #8c6f4a, 
+                0px 8px 15px rgba(0,0,0,0.6);
+            z-index: 2;
+            line-height: 1;
+        }
+
         /* --- PORTADA --- */
         .zona-foto {
             position: sticky;
             top: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
         }
 
         .portada-gigante {
             width: 100%;
             aspect-ratio: 2 / 3;
-            background: linear-gradient(135deg, #2a3f35 0%, #1f2e2a 100%);
             color: white;
             border-radius: 12px;
             display: flex;
@@ -140,21 +174,7 @@
             border: 2px solid rgba(184, 149, 106, 0.2);
             position: relative;
             overflow: hidden;
-        }
-
-        .portada-gigante::before {
-            content: '';
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            background-image: 
-                linear-gradient(45deg, rgba(184, 149, 106, 0.08) 25%, transparent 25%),
-                linear-gradient(-45deg, rgba(184, 149, 106, 0.08) 25%, transparent 25%),
-                linear-gradient(45deg, transparent 75%, rgba(184, 149, 106, 0.08) 75%),
-                linear-gradient(-45deg, transparent 75%, rgba(184, 149, 106, 0.08) 75%);
-            background-size: 30px 30px;
-            background-position: 0 0, 0 15px, 15px -15px, -15px 0px;
-            z-index: 1;
+            border-bottom: 4px solid var(--gold);
         }
 
         .portada-contenido {
@@ -166,66 +186,134 @@
             gap: 1rem;
         }
 
-        .portada-icono {
-            font-size: 5rem;
-            line-height: 1;
-        }
-
+        .portada-icono .pieza-ajedrez { font-size: 8rem; }
         .portada-gigante h2 {
-            color: white;
-            border: none;
-            font-size: 1.8rem;
-            font-weight: 700;
-            margin: 0;
-            font-family: 'Playfair Display', serif;
-            line-height: 1.2;
+            color: white; border: none; font-size: 1.8rem; font-weight: 700; margin: 0;
+            font-family: 'Playfair Display', serif; line-height: 1.2; text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+        .portada-nivel {
+            opacity: 0.9; font-size: 0.95rem; letter-spacing: 1px; text-transform: uppercase;
+            font-weight: 600; text-shadow: 0 2px 4px rgba(0,0,0,0.5);
         }
 
-        .portada-nivel {
+        /* --- RETO TÁCTICO INTERACTIVO --- */
+        .reto-box {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        
+        .reto-titulo {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        #tablero-interactivo { 
+            width: 100%; 
+            margin-bottom: 1rem; 
+            border: 2px solid var(--primary); 
+            border-radius: 4px; 
+            overflow: hidden; 
+        }
+        
+        .feedback-texto { 
+            font-weight: 600; 
+            min-height: 1.5rem; 
+            margin-bottom: 0.5rem; 
+            color: var(--text-light); 
+        }
+        
+        .feedback-correcto { color: #2e7d32; }
+        .feedback-error { color: #d32f2f; }
+        
+        .btn-accion-reto {
+            background: var(--border); color: var(--text-dark); border: none; padding: 0.6rem 1rem;
+            border-radius: 4px; cursor: pointer; font-weight: 600; width: 100%; transition: all 0.3s ease;
+            display: none; 
+        }
+        
+        .btn-accion-reto:hover { background: #dcd9d1; }
+
+        .tablero-placeholder {
+            width: 100%;
+            aspect-ratio: 1/1;
+            background: repeating-conic-gradient(#e8e6e0 0 90deg, #b8956a 0 180deg) 0 0/ 25% 25%;
+            border: 2px solid var(--primary);
+            border-radius: 4px;
+            margin-bottom: 1rem;
             opacity: 0.8;
-            font-size: 0.95rem;
-            letter-spacing: 1px;
-            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .tablero-placeholder span {
+            background: rgba(255,255,255,0.9);
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
             font-weight: 600;
+            color: var(--primary);
+            border-radius: 4px;
         }
 
         /* --- INFORMACIÓN --- */
         .zona-info h1 {
             font-family: 'Playfair Display', serif;
             color: var(--primary);
-            font-size: 2.8rem;
+            font-size: 2.5rem;
             line-height: 1.2;
-            margin: 0 0 1rem 0;
+            margin: 0 0 1.5rem 0;
             letter-spacing: -0.5px;
         }
 
-        .zona-info > p:first-of-type {
+        .lista-beneficios {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 2.5rem 0;
+        }
+        .lista-beneficios li {
+            position: relative;
+            padding-left: 2rem;
+            margin-bottom: 1rem;
             font-size: 1.05rem;
-            color: var(--text-light);
-            line-height: 1.8;
-            margin-bottom: 2rem;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        .lista-beneficios li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: var(--gold);
+            font-weight: 800;
+            font-size: 1.2rem;
         }
 
         /* --- DATOS TÉCNICOS --- */
         .datos-tecnicos {
             background: linear-gradient(135deg, rgba(42, 63, 53, 0.03), rgba(184, 149, 106, 0.05));
-            padding: 2rem;
+            padding: 1.5rem;
             border-radius: 12px;
-            margin: 2.5rem 0;
+            margin: 0 0 2.5rem 0;
             border: 1px solid var(--border);
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            grid-template-columns: repeat(2, 1fr);
             gap: 1.5rem;
         }
 
         .dato-item {
             display: flex;
             flex-direction: column;
-            gap: 0.5rem;
+            gap: 0.3rem;
         }
 
         .dato-label {
-            font-size: 0.8rem;
+            font-size: 0.75rem;
             text-transform: uppercase;
             letter-spacing: 1px;
             color: var(--text-light);
@@ -233,17 +321,20 @@
         }
 
         .dato-valor {
-            font-size: 1.3rem;
+            font-size: 1.1rem;
             color: var(--primary);
             font-weight: 600;
             font-family: 'Playfair Display', serif;
         }
 
-        .dato-icono {
-            margin-right: 0.5rem;
+        /* --- BOTÓN OPTIMIZADO --- */
+        .cta-container {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 3rem;
         }
 
-        /* --- BOTÓN --- */
         .btn-comprar {
             display: inline-flex;
             align-items: center;
@@ -255,13 +346,13 @@
             border: none;
             border-radius: 8px;
             text-decoration: none;
-            font-size: 1.05rem;
+            font-size: 1.1rem;
             font-weight: 700;
-            margin-top: 1.5rem;
             cursor: pointer;
             transition: all 0.3s ease;
             letter-spacing: 0.5px;
             box-shadow: 0 10px 25px rgba(184, 149, 106, 0.2);
+            width: fit-content;
         }
 
         .btn-comprar:hover:not(:disabled) {
@@ -274,45 +365,20 @@
             cursor: not-allowed;
         }
 
-        .btn-comprar.proximamente {
-            background: rgba(100, 110, 105, 0.5);
-            color: rgba(255, 255, 255, 0.7);
-            cursor: not-allowed;
-        }
-
-        /* --- FEATURES --- */
-        .features {
-            margin-top: 3rem;
-            padding-top: 2rem;
-            border-top: 1px solid var(--border);
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 2rem;
-        }
-
-        .feature {
-            text-align: center;
-        }
-
-        .feature-numero {
-            font-size: 2rem;
-            color: var(--gold);
-            font-weight: 700;
-            font-family: 'Playfair Display', serif;
-        }
-
-        .feature-texto {
-            font-size: 0.9rem;
+        .cta-subtext {
+            font-size: 0.85rem;
             color: var(--text-light);
-            margin-top: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
         }
 
         /* --- RECOMENDACIONES --- */
         .seccion-recomendaciones {
-            margin-top: 6rem;
-            padding: 3rem 2rem;
+            margin-top: 4rem;
+            padding: 3rem 4rem;
             border-top: 2px solid var(--border);
-            max-width: 1100px;
+            max-width: 1200px;
             margin-left: auto;
             margin-right: auto;
             width: 100%;
@@ -337,7 +403,7 @@
 
         .grid-recomendaciones {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
             gap: 1.5rem;
             margin-top: 1.5rem;
         }
@@ -362,8 +428,9 @@
             border-color: var(--gold);
         }
 
-        .recom-icono {
-            font-size: 2rem;
+        .recom-icono .pieza-ajedrez {
+            font-size: 2.5rem;
+            display: inline-block;
         }
 
         .recom-titulo {
@@ -401,111 +468,29 @@
 
         /* --- RESPONSIVE --- */
         @media (max-width: 1024px) {
-            .container-detalles {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-
-            .zona-foto {
-                position: relative;
-                top: 0;
-            }
-
-            .portada-gigante {
-                max-width: 350px;
-                margin: 0 auto;
-            }
-
-            .zona-info h1 {
-                font-size: 2rem;
-            }
+            .container-detalles { grid-template-columns: 1fr; gap: 2rem; padding: 2rem; }
+            .zona-foto { position: relative; top: 0; flex-direction: row; align-items: stretch;}
+            .portada-gigante { flex: 1; max-width: 300px; }
+            .reto-box { flex: 1; display: flex; flex-direction: column; justify-content: center;}
+            .zona-info h1 { font-size: 2rem; }
+            .seccion-recomendaciones { padding: 2rem; }
         }
 
         @media (max-width: 768px) {
-            :root {
-                --sidebar-width: 0;
-            }
-
+            :root { --sidebar-width: 0; }
             .sidebar {
-                width: 100vw;
-                height: auto;
-                position: relative;
-                border-bottom: 2px solid var(--gold);
-                padding: 1.5rem 0;
-                flex-direction: row;
-                align-items: center;
-                justify-content: space-between;
+                width: 100vw; height: auto; position: relative;
+                border-bottom: 2px solid var(--gold); padding: 1.5rem 0;
+                flex-direction: row; align-items: center; justify-content: space-between;
             }
-
-            .logo-container {
-                margin-bottom: 0;
-                border: none;
-                padding: 0 1.5rem;
-                flex: 1;
-            }
-
-            .logo-text {
-                font-size: 1.8rem;
-            }
-
-            .logo-subtitle {
-                font-size: 0.6rem;
-            }
-
-            .btn-volver {
-                margin: 0 1rem;
-                width: auto;
-            }
-
-            .main-content {
-                margin-left: 0;
-            }
-
-            .container-detalles {
-                padding: 2rem 1.5rem;
-            }
-
-            .portada-gigante {
-                max-width: 250px;
-            }
-
-            .portada-icono {
-                font-size: 3.5rem;
-            }
-
-            .zona-info h1 {
-                font-size: 1.8rem;
-            }
-
-            .datos-tecnicos {
-                grid-template-columns: 1fr;
-                gap: 1rem;
-            }
-
-            .features {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .grid-recomendaciones {
-                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-                gap: 1rem;
-            }
-
-            .recomendaciones-titulo {
-                font-size: 1.3rem;
-            }
-
-            .seccion-recomendaciones {
-                margin-top: 4rem;
-                padding: 2rem 1.5rem;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            * {
-                animation: none !important;
-                transition: none !important;
-            }
+            .logo-container { margin-bottom: 0; border: none; padding: 0 1.5rem; flex: 1; }
+            .logo-text { font-size: 1.8rem; }
+            .btn-volver { margin: 0 1rem; width: auto; }
+            .main-content { margin-left: 0; }
+            .zona-foto { flex-direction: column; }
+            .portada-gigante { max-width: 100%; }
+            .datos-tecnicos { grid-template-columns: 1fr 1fr; }
+            .btn-comprar { width: 100%; }
         }
     </style>
 </head>
@@ -521,29 +506,102 @@
 
     <div class="main-content">
         <div id="contenedor-dinamico">
-            <!-- El contenido se inyectará aquí con JavaScript -->
+            <!-- El contenido se inyectará aquí de forma asíncrona -->
         </div>
     </div>
 
-    <!-- Cargar base de datos -->
+    <!-- Cargar base de datos interna -->
     <script src="base_de_datos.js"></script>
+    
+    <!-- Librerías de Ajedrez y jQuery para que funcione el tablero -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
 
     <script>
+        // Mapeo por palabras clave (Flexible, evita fallos por guiones o comillas)
+        const mapaPalabrasClave = {
+            "Sistema Londres": ["london"],
+            "Cuatro Caballos": ["four", "knights"],
+            "Siciliana": ["sicilian"],
+            "Defensa Caro-Kann": ["caro", "kann"],
+            "Gambito de Dama": ["queen", "gambit"],
+            "Italiana": ["italian"],
+            "Ruy López": ["ruy", "lopez"]
+        };
+
+        // Lector de CSV robusto (limpia retornos de carro de Windows y unifica cabeceras en minúsculas)
+        function leerCSV(texto) {
+            const filas = texto.trim().replace(/\r/g, '').split('\n');
+            const cabeceras = filas[0].split(',').map(c => c.trim().toLowerCase());
+            
+            return filas.slice(1).map(fila => {
+                const valores = fila.split(',');
+                let objeto = {};
+                cabeceras.forEach((cabecera, i) => {
+                    objeto[cabecera] = valores[i] ? valores[i].trim() : '';
+                });
+                return objeto;
+            });
+        }
+
+        // Función de coincidencia flexible
+        function coincideApertura(aperturaCsv, claves) {
+            if (!aperturaCsv) return false;
+            // Quitamos comillas y guiones para evitar fallos (ej: Queen's -> Queens, Caro-Kann -> Caro Kann)
+            const textoNormalizado = aperturaCsv.toLowerCase().replace(/['"-]/g, ' ');
+            return claves.every(clave => textoNormalizado.includes(clave));
+        }
+
+        function obtenerPiezaPorElo(elo, nivel) {
+            if (!elo || elo === '-') {
+                switch(nivel) {
+                    case 'Principiante': return '♟';
+                    case 'Intermedio': return '♝';
+                    case 'Avanzado': return '♜';
+                    default: return '♟';
+                }
+            }
+            const minElo = parseInt(elo.split('-')[0]);
+            if (minElo < 900) return '♟';
+            if (minElo < 1500) return '♞';
+            if (minElo < 1800) return '♝';
+            if (minElo < 2100) return '♜';
+            if (minElo < 2400) return '♛';
+            return '♚';
+        }
+
+        function obtenerClaseFondo(apertura) {
+            const mapaAperturas = {
+                "Sistema Londres": "bg-londres",
+                "Cuatro Caballos": "bg-cuatro-caballos",
+                "Siciliana": "bg-siciliana",
+                "Defensa Caro-Kann": "bg-caro-kann",
+                "Gambito de Dama": "bg-gambito-dama",
+                "Italiana": "bg-italiana",
+                "Ruy López": "bg-ruy-lopez"
+            };
+            return mapaAperturas[apertura] || "bg-default";
+        }
+
         function generarTarjetaRecomendacion(libro) {
+            const icono = obtenerPiezaPorElo(libro.elo, libro.nivel);
             return `
                 <a href="libro.html?id=${libro.id}" class="tarjeta-recomendacion">
-                    <div class="recom-icono">♟️</div>
+                    <div class="recom-icono"><div class="pieza-ajedrez">${icono}</div></div>
                     <div class="recom-titulo">${libro.titulo}</div>
                     <div class="recom-apertura">${libro.apertura}</div>
                     <div class="recom-badges">
                         <span class="recom-badge">${libro.nivel}</span>
-                        ${libro.elo && libro.elo !== '-' ? `<span class="recom-badge">Nivel ${libro.elo}</span>` : ''}
+                        ${libro.elo && libro.elo !== '-' ? `<span class="recom-badge">ELO ${libro.elo}</span>` : ''}
                     </div>
                 </a>
             `;
         }
 
-        window.addEventListener('load', function() {
+        // Se usa async/await para poder cargar el archivo CSV antes de pintar la web
+        // Se usa async/await para poder cargar el archivo CSV antes de pintar la web
+        window.addEventListener('load', async function() {
             const params = new URLSearchParams(window.location.search);
             const idLibro = parseInt(params.get('id'));
 
@@ -554,82 +612,143 @@
             const contenedor = document.getElementById('contenedor-dinamico');
 
             if (libroEncontrado) {
-                const tieneLinkCompra = libroEncontrado.link && libroEncontrado.link !== '#';
-                const eloTexto = libroEncontrado.elo && libroEncontrado.elo !== '-' 
-                    ? libroEncontrado.elo 
-                    : 'Variable';
-                
-                const paginasTexto = libroEncontrado.paginas 
-                    ? libroEncontrado.paginas 
-                    : 'Por determinar';
+                const iconoPieza = obtenerPiezaPorElo(libroEncontrado.elo, libroEncontrado.nivel);
+                const claseFondo = obtenerClaseFondo(libroEncontrado.apertura);
 
-                const problemasTexto = libroEncontrado.problemas
-                    ? libroEncontrado.problemas
-                    : 'Variable';
+                const tieneLinkCompra = libroEncontrado.link && libroEncontrado.link !== '#';
+                const eloTexto = libroEncontrado.elo && libroEncontrado.elo !== '-' ? libroEncontrado.elo : 'Variable';
+                const paginasTexto = libroEncontrado.paginas ? libroEncontrado.paginas : 'Por determinar';
+                const problemasTexto = libroEncontrado.problemas ? libroEncontrado.problemas : 'Variable';
 
                 const btnCompraHTML = tieneLinkCompra 
-                    ? `<a href="${libroEncontrado.link}" class="btn-comprar" target="_blank">🛒 Comprar Ahora</a>`
-                    : `<button class="btn-comprar proximamente" disabled>⏳ Próximamente</button>`;
+                    ? `<div class="cta-container">
+                           <a href="${libroEncontrado.link}" class="btn-comprar" target="_blank">🛒 Comprar en Amazon</a>
+                           <span class="cta-subtext">🔒 Pago seguro y envío gestionado por Amazon</span>
+                       </div>`
+                    : `<div class="cta-container">
+                           <button class="btn-comprar proximamente" disabled>⏳ Próximamente en Amazon</button>
+                       </div>`;
 
-                // Obtener recomendaciones
-                const librosApertura = catalogoLibros.filter(l => 
-                    l.apertura === libroEncontrado.apertura && 
-                    l.id !== libroEncontrado.id
-                );
+                // 1. BUSCAR EL PUZLE PERFECTO BASADO EN DISTANCIA DE ELO
+                let datosPuzle = null;
+                const palabrasClave = mapaPalabrasClave[libroEncontrado.apertura] || [libroEncontrado.apertura.toLowerCase()];
 
-                const librosNivel = catalogoLibros.filter(l => 
-                    l.nivel === libroEncontrado.nivel && 
-                    l.apertura !== libroEncontrado.apertura &&
-                    l.id !== libroEncontrado.id
-                ).slice(0, 4);
+                try {
+                    const response = await fetch('posiciones/puzles_muestra.csv');
+                    console.log('libro encontrado',response)
+                    console.log('libro encontrado',response.ok)
+                    if (response.ok) {
+                        
+                        const csvText = await response.text();
+                        const todosLosPuzles = leerCSV(csvText);
+                        
+                        // A. Filtramos solo los puzles de la apertura correcta
+                        const puzlesApertura = todosLosPuzles.filter(p => coincideApertura(p.apertura, palabrasClave));
+                        
+                        if (puzlesApertura.length > 0) {
+                            // B. Averiguamos el ELO "objetivo" de este libro
+                            console.log('puzles encontrados',puzlesApertura)
+                            let targetElo = 0;
+                            if (libroEncontrado.elo !== '-') {
+                                const match = libroEncontrado.elo.match(/\d+/);
+                                targetElo = match ? parseInt(match[0]) : 1000;
+                            } else {
+                                // Si no hay ELO (ej: Sistema Londres), usamos el nivel como referencia numérica
+                                if (libroEncontrado.nivel === 'Principiante') targetElo = 600;
+                                else if (libroEncontrado.nivel === 'Intermedio') targetElo = 1500;
+                                else if (libroEncontrado.nivel === 'Avanzado') targetElo = 2200;
+                            }
+
+                            // C. Buscamos el puzle de la lista cuyo ELO sea más cercano al objetivo
+                            let menorDiferencia = Infinity;
+                            
+                            puzlesApertura.forEach(p => {
+                                let puzleElo = 0;
+                                const matchEloCarpeta = (p.rangoelo || '').match(/\d+/);
+                                
+                                if (matchEloCarpeta) {
+                                    puzleElo = parseInt(matchEloCarpeta[0]);
+                                } else {
+                                    // Por si las carpetas se llaman "Principiante" en vez de "300-600"
+                                    const nombreCarpeta = (p.rangoelo || '').toLowerCase();
+                                    if (nombreCarpeta.includes('prin')) puzleElo = 600;
+                                    else if (nombreCarpeta.includes('int') || nombreCarpeta.includes('med')) puzleElo = 1500;
+                                    else if (nombreCarpeta.includes('ava') || nombreCarpeta.includes('exp')) puzleElo = 2200;
+                                }
+
+                                const diferencia = Math.abs(puzleElo - targetElo);
+                                if (diferencia < menorDiferencia) {
+                                    menorDiferencia = diferencia;
+                                    datosPuzle = p; // Nos quedamos con el puzle que tenga menor diferencia de ELO
+                                }
+                            });
+                        }
+                    }
+                } catch(e) {
+                    console.log("No se pudo cargar el CSV (necesitas un servidor local para probar Fetch).", e);
+                }
+
+                // Generar Recomendaciones Inferiores
+                const librosApertura = catalogoLibros.filter(l => l.apertura === libroEncontrado.apertura && l.id !== libroEncontrado.id);
+                const librosNivel = catalogoLibros.filter(l => l.nivel === libroEncontrado.nivel && l.apertura !== libroEncontrado.apertura && l.id !== libroEncontrado.id).slice(0, 4);
 
                 let seccionesRecomendaciones = '';
-
                 if (librosApertura.length > 0) {
                     seccionesRecomendaciones += `
                         <div class="seccion-recomendaciones">
-                            <div class="recomendaciones-titulo">Otros niveles de ${libroEncontrado.apertura}</div>
-                            <div class="grid-recomendaciones">
-                                ${librosApertura.map(generarTarjetaRecomendacion).join('')}
-                            </div>
+                            <div class="recomendaciones-titulo">Sigue dominando: ${libroEncontrado.apertura}</div>
+                            <div class="grid-recomendaciones">${librosApertura.map(generarTarjetaRecomendacion).join('')}</div>
                         </div>
                     `;
                 }
-
                 if (librosNivel.length > 0) {
                     seccionesRecomendaciones += `
                         <div class="seccion-recomendaciones">
-                            <div class="recomendaciones-titulo">Otras aperturas de nivel ${libroEncontrado.nivel}</div>
-                            <div class="grid-recomendaciones">
-                                ${librosNivel.map(generarTarjetaRecomendacion).join('')}
-                            </div>
+                            <div class="recomendaciones-titulo">Más retos para nivel ${libroEncontrado.nivel}</div>
+                            <div class="grid-recomendaciones">${librosNivel.map(generarTarjetaRecomendacion).join('')}</div>
                         </div>
                     `;
                 }
 
+                // Inyectamos el HTML final
                 contenedor.innerHTML = `
                     <div class="container-detalles">
                         <div class="zona-foto">
-                            <div class="portada-gigante">
+                            <div class="portada-gigante tablero-bg ${claseFondo}">
                                 <div class="portada-contenido">
-                                    <div class="portada-icono">♟️</div>
+                                    <div class="portada-icono"><div class="pieza-ajedrez">${iconoPieza}</div></div>
                                     <h2>${libroEncontrado.apertura}</h2>
                                     <div class="portada-nivel">Nivel ${libroEncontrado.nivel}</div>
                                 </div>
+                            </div>
+                            
+                            <!-- CAJA DEL RETO INTERACTIVO -->
+                            <div class="reto-box">
+                                <div class="reto-titulo">¿Encontrarías la jugada ganadora?</div>
+                                
+                                <div id="tablero-interactivo"></div>
+                                <div id="feedback-tablero" class="feedback-texto">Cargando tablero...</div>
+                                
+                                <button id="btn-reintentar" class="btn-accion-reto">Reiniciar Puzle</button>
                             </div>
                         </div>
                         
                         <div class="zona-info">
                             <h1>${libroEncontrado.titulo}</h1>
-                            <p>${libroEncontrado.descripcion || 'Colección de puzles tácticos cuidadosamente seleccionados y clasificados.'}</p>
+                            
+                            <ul class="lista-beneficios">
+                                <li><strong>Entrenamiento específico:</strong> Domina los patrones tácticos y celadas que ocurren exclusivamente en la apertura ${libroEncontrado.apertura}.</li>
+                                <li><strong>Progresión adaptada:</strong> Diseñado para jugadores de nivel ${libroEncontrado.nivel} (Elo sugerido: ${eloTexto}), evitando puzles demasiado triviales o imposibles.</li>
+                                <li><strong>Soluciones guiadas:</strong> Aprende no solo el movimiento correcto, sino el tema táctico que lo respalda.</li>
+                            </ul>
                             
                             <div class="datos-tecnicos">
                                 <div class="dato-item">
-                                    <span class="dato-label">🎯 Nivel de Dificultad</span>
+                                    <span class="dato-label">🎯 Nivel</span>
                                     <span class="dato-valor">${libroEncontrado.nivel}</span>
                                 </div>
                                 <div class="dato-item">
-                                    <span class="dato-label">📈 Nivel Sugerido</span>
+                                    <span class="dato-label">📈 ELO Sugerido</span>
                                     <span class="dato-valor">${eloTexto}</span>
                                 </div>
                                 <div class="dato-item">
@@ -637,44 +756,150 @@
                                     <span class="dato-valor">${paginasTexto}</span>
                                 </div>
                                 <div class="dato-item">
-                                    <span class="dato-label">🧩 Problemas</span>
+                                    <span class="dato-label">🧩 Ejercicios</span>
                                     <span class="dato-valor">${problemasTexto}</span>
                                 </div>
                             </div>
 
                             ${btnCompraHTML}
 
-                            <div class="features">
-                                <div class="feature">
-                                    <div class="feature-numero">100%</div>
-                                    <div class="feature-texto">Problemas Seleccionados</div>
-                                </div>
-                                <div class="feature">
-                                    <div class="feature-numero">✓</div>
-                                    <div class="feature-texto">Soluciones Completas</div>
-                                </div>
-                                <div class="feature">
-                                    <div class="feature-numero">⚡</div>
-                                    <div class="feature-texto">Tema Táctico</div>
-                                </div>
-                            </div>
                         </div>
                     </div>
                     ${seccionesRecomendaciones}
                 `;
+
+                // --- 2. ACTIVAR EL TABLERO INTERACTIVO SI HAY DATOS ---
+                if (datosPuzle && datosPuzle.fen) {
+                    const motorAjedrez = new Chess(datosPuzle.fen);
+                    const solucionStr = datosPuzle.solucion || datosPuzle.moves;
+                    const movimientosSolucion = solucionStr ? solucionStr.split(' ') : [];
+                    
+                    let indiceMovimiento = 0;
+                    
+                    const colorPuzle = motorAjedrez.turn() === 'w' ? 'black' : 'white';
+                    const colorTexto = colorPuzle === 'white' ? 'Blancas' : 'Negras';
+                    
+                    const feedbackEl = document.getElementById('feedback-tablero');
+                    const btnReintentar = document.getElementById('btn-reintentar');
+                    
+                    feedbackEl.innerText = `Cargando posición...`;
+
+                    const onDrop = function(origen, destino) {
+                        let movimientoIntento = origen + destino;
+                        
+                        const piezaMovida = motorAjedrez.get(origen);
+                        if (piezaMovida && piezaMovida.type === 'p' && (destino[1] === '8' || destino[1] === '1')) {
+                            movimientoIntento += 'q'; 
+                        }
+
+                        const movimientoCorrecto = movimientosSolucion[indiceMovimiento];
+
+                        if (movimientoCorrecto && (movimientoIntento === movimientoCorrecto || movimientoIntento.startsWith(movimientoCorrecto))) {
+                            const movimiento = motorAjedrez.move({
+                                from: origen,
+                                to: destino,
+                                promotion: 'q'
+                            });
+
+                            if (movimiento === null) return 'snapback'; 
+
+                            feedbackEl.innerText = '¡Correcto!';
+                            feedbackEl.className = 'feedback-texto feedback-correcto';
+                            indiceMovimiento++; 
+
+                            if (indiceMovimiento < movimientosSolucion.length) {
+                                setTimeout(() => {
+                                    const movRival = movimientosSolucion[indiceMovimiento];
+                                    motorAjedrez.move({
+                                        from: movRival.substring(0, 2),
+                                        to: movRival.substring(2, 4),
+                                        promotion: movRival.length > 4 ? movRival.substring(4, 5) : 'q'
+                                    });
+                                    tablero.position(motorAjedrez.fen());
+                                    indiceMovimiento++; 
+                                    
+                                    if(indiceMovimiento >= movimientosSolucion.length) {
+                                        feedbackEl.innerText = '¡Puzle completado! 🎯';
+                                        btnReintentar.style.display = 'block';
+                                    } else {
+                                        feedbackEl.innerText = 'Tu turno...';
+                                        feedbackEl.className = 'feedback-texto';
+                                    }
+                                }, 500);
+                            } else {
+                                feedbackEl.innerText = '¡Puzle completado! 🎯';
+                                btnReintentar.style.display = 'block';
+                            }
+                        } else {
+                            feedbackEl.innerText = 'Movimiento incorrecto, intenta de nuevo.';
+                            feedbackEl.className = 'feedback-texto feedback-error';
+                            return 'snapback';
+                        }
+                    };
+
+                    const onDragStart = function(origen, pieza) {
+                        if (motorAjedrez.game_over() || indiceMovimiento >= movimientosSolucion.length) return false;
+                        if ((motorAjedrez.turn() === 'w' && pieza.search(/^b/) !== -1) ||
+                            (motorAjedrez.turn() === 'b' && pieza.search(/^w/) !== -1)) {
+                            return false;
+                        }
+                    };
+
+                    const tablero = Chessboard('tablero-interactivo', {
+                        pieceTheme: 'https://chessboardjs.com/img/chesspieces/wikipedia/{piece}.png',
+                        draggable: true,
+                        position: datosPuzle.fen,
+                        orientation: colorPuzle,
+                        onDragStart: onDragStart,
+                        onDrop: onDrop,
+                        onSnapEnd: function() {
+                            tablero.position(motorAjedrez.fen());
+                        }
+                    });
+
+                    function iniciarPuzle() {
+                        if (movimientosSolucion.length > 0) {
+                            setTimeout(() => {
+                                const movRivalInicial = movimientosSolucion[0];
+                                motorAjedrez.move({
+                                    from: movRivalInicial.substring(0, 2),
+                                    to: movRivalInicial.substring(2, 4),
+                                    promotion: movRivalInicial.length > 4 ? movRivalInicial.substring(4, 5) : 'q'
+                                });
+                                tablero.position(motorAjedrez.fen());
+                                indiceMovimiento = 1; 
+                                feedbackEl.innerText = `Juegan las ${colorTexto}. ¡Encuentra la ventaja!`;
+                                feedbackEl.className = 'feedback-texto';
+                            }, 800); 
+                        }
+                    }
+
+                    iniciarPuzle();
+
+                    btnReintentar.addEventListener('click', () => {
+                        motorAjedrez.load(datosPuzle.fen);
+                        tablero.position(datosPuzle.fen);
+                        indiceMovimiento = 0;
+                        feedbackEl.innerText = `Cargando posición...`;
+                        feedbackEl.className = 'feedback-texto';
+                        btnReintentar.style.display = 'none';
+                        iniciarPuzle();
+                    });
+
+                } else {
+                    document.getElementById('tablero-interactivo').innerHTML = `
+                        <div class="tablero-placeholder">
+                            <span>100% Puzles Seleccionados</span>
+                        </div>`;
+                    document.getElementById('feedback-tablero').innerText = 'Domina las posiciones reales de esta apertura.';
+                }
             } else {
                 contenedor.innerHTML = `
                     <div class="container-detalles">
                         <div style="grid-column: 1/-1; text-align: center; padding: 3rem;">
-                            <h1 style="font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--primary); margin-bottom: 1rem;">
-                                📚 Libro no encontrado
-                            </h1>
-                            <p style="color: var(--text-light); margin-bottom: 2rem;">
-                                Lo sentimos, no pudimos encontrar el libro que buscas. Vuelve al catálogo e intenta de nuevo.
-                            </p>
-                            <a href="index.html?tab=catalogo" class="btn-comprar" style="background: var(--primary); color: white;">
-                                ← Volver al Catálogo
-                            </a>
+                            <h1 style="font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--primary); margin-bottom: 1rem;">📚 Libro no encontrado</h1>
+                            <p style="color: var(--text-light); margin-bottom: 2rem;">Lo sentimos, no pudimos encontrar el libro que buscas. Vuelve al catálogo e intenta de nuevo.</p>
+                            <a href="index.html?tab=catalogo" class="btn-comprar" style="background: var(--primary); color: white;">← Volver al Catálogo</a>
                         </div>
                     </div>
                 `;

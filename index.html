@@ -6,73 +6,6 @@
     <title>CALF | Editorial de Puzles de Ajedrez</title>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
-
-
-/* --- BUSCADOR Y FILTROS --- */
-        .controles-catalogo {
-            background: white;
-            padding: 1.5rem;
-            border-radius: 8px;
-            border: 1px solid var(--border);
-            margin: 2rem 0;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-        }
-
-        .toggle-vista {
-            display: flex;
-            gap: 1rem;
-            margin-bottom: 1.5rem;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 1.5rem;
-        }
-
-        .btn-vista {
-            background: transparent;
-            border: 2px solid var(--border);
-            padding: 0.8rem 1.5rem;
-            border-radius: 6px;
-            color: var(--text-light);
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .btn-vista.active {
-            background: rgba(184, 149, 106, 0.15);
-            border-color: var(--gold);
-            color: var(--primary);
-        }
-
-        .filtros-grid {
-            display: grid;
-            grid-template-columns: 2fr 1fr 1fr;
-            gap: 1rem;
-        }
-
-        .input-busqueda, .select-filtro {
-            padding: 0.8rem 1rem;
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            font-family: inherit;
-            font-size: 0.95rem;
-            color: var(--text-dark);
-            background: var(--cream);
-            outline: none;
-            transition: border-color 0.3s ease;
-        }
-
-        .input-busqueda:focus, .select-filtro:focus {
-            border-color: var(--gold);
-        }
-
-        @media (max-width: 768px) {
-            .filtros-grid {
-                grid-template-columns: 1fr;
-            }
-            .toggle-vista {
-                flex-direction: column;
-            }
-        }
         :root {
             --primary: #2a3f35;
             --gold: #b8956a;
@@ -175,6 +108,26 @@
             background: rgba(184, 149, 106, 0.12);
         }
 
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2rem;
+            background: #c89d63;
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .25s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            filter: brightness(0.95);
+        }
+
         /* --- MAIN CONTENT --- */
         .main-content {
             flex: 1;
@@ -197,10 +150,18 @@
 
         .container {
             flex: 1;
-            max-width: 1000px;
+            max-width: 1400px;
             width: 100%;
             margin: 0 auto;
-            padding: 3rem 2rem;
+            padding: 2.5rem 3rem;
+        }
+
+        .container2 {
+            flex: 1;
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 2.5rem 3rem;
         }
 
         h2 {
@@ -229,32 +190,64 @@
             line-height: 1.7;
         }
 
-        ul {
-            margin: 1.5rem 0;
-            padding-left: 2rem;
+        /* --- CONTROLES Y FILTROS --- */
+        .controles-catalogo {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            margin: 2rem 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
         }
 
-        li {
-            margin-bottom: 0.8rem;
+        .toggle-vista {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1.5rem;
+        }
+
+        .btn-vista {
+            background: transparent;
+            border: 2px solid var(--border);
+            padding: 0.8rem 1.5rem;
+            border-radius: 6px;
             color: var(--text-light);
-            line-height: 1.6;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
         }
 
-        strong {
+        .btn-vista.active {
+            background: rgba(184, 149, 106, 0.15);
+            border-color: var(--gold);
             color: var(--primary);
-            font-weight: 600;
         }
 
-        .highlight {
-            color: #c85c54;
-            font-weight: 600;
+        .filtros-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 1rem;
         }
 
-        /* --- CATÁLOGO --- */
+        .input-busqueda, .select-filtro {
+            padding: 0.8rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            background: var(--cream);
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        /* --- CATÁLOGO Y TARJETAS --- */
         .grid-libros {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-            gap: 2rem;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
             margin-top: 2rem;
         }
 
@@ -262,97 +255,100 @@
             background: white;
             border-radius: 8px;
             overflow: hidden;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(26, 26, 26, 0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
             text-decoration: none;
             color: inherit;
             display: flex;
             flex-direction: column;
-            border: 1px solid var(--border);
+            border: none;
             position: relative;
         }
 
         .tarjeta-libro:hover {
             transform: translateY(-8px);
             box-shadow: 0 12px 24px rgba(42, 63, 53, 0.12);
-            border-color: var(--gold);
         }
 
         .tarjeta-portada {
-            height: 180px;
-            background: linear-gradient(135deg, #2a3f35 0%, #1f2e2a 100%);
+            height: 160px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 4rem;
             position: relative;
             overflow: hidden;
+            border-bottom: 2px solid var(--gold);
         }
 
-        .tarjeta-portada::before {
-            content: '';
-            position: absolute;
-            width: 100%;
-            height: 100%;
+        .tablero-bg {
             background-image: 
-                linear-gradient(45deg, rgba(184, 149, 106, 0.1) 25%, transparent 25%),
-                linear-gradient(-45deg, rgba(184, 149, 106, 0.1) 25%, transparent 25%),
-                linear-gradient(45deg, transparent 75%, rgba(184, 149, 106, 0.1) 75%),
-                linear-gradient(-45deg, transparent 75%, rgba(184, 149, 106, 0.1) 75%);
-            background-size: 20px 20px;
-            background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+                radial-gradient(circle at center, transparent 10%, rgba(0,0,0,0.6) 100%), 
+                conic-gradient(rgba(255,255,255,0.06) 90deg, transparent 90deg 180deg, rgba(255,255,255,0.06) 180deg 270deg, transparent 270deg);
+            background-size: 100% 100%, 50px 50px;
         }
 
-        .tarjeta-portada > * {
-            position: relative;
-            z-index: 1;
+        .bg-londres { background-color: #21352b; }
+        .bg-cuatro-caballos { background-color: #4a3424; }
+        .bg-siciliana { background-color: #5c2020; }
+        .bg-caro-kann { background-color: #243b55; }
+        .bg-gambito-dama { background-color: #3b2455; }
+        .bg-italiana { background-color: #1a4a44; }
+        .bg-ruy-lopez { background-color: #9c7b50; }
+        .bg-default { background-color: #2d2d2d; }
+
+        /* AJUSTE: Pieza en tonos dorados/amarillos de la marca */
+        .pieza-ajedrez {
+            font-size: 4.5rem;
+            color: var(--accent); /* Color dorado/amarillo */
+            text-shadow: 
+                2px 2px 0 #8c6f4a, /* Sombra en un marrón madera oscuro */
+                0px 8px 15px rgba(0,0,0,0.6);
+            z-index: 2;
+            line-height: 1;
+            transition: transform 0.3s ease;
+        }
+        
+        .tarjeta-libro:hover .pieza-ajedrez {
+            transform: scale(1.1);
         }
 
         .tarjeta-info {
-            padding: 1.5rem;
+            padding: 1.25rem;
             flex: 1;
             display: flex;
             flex-direction: column;
+            background: linear-gradient(to bottom, white 95%, rgba(201, 169, 97, 0.03) 100%);
         }
 
         .tarjeta-libro h3 {
             font-family: 'Playfair Display', serif;
-            font-size: 1.15rem;
-            color: var(--primary);
-            margin-bottom: 0.8rem;
-            line-height: 1.3;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 0.5rem;
+            line-height: 1.25;
         }
 
         .etiquetas {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.6rem;
+            gap: 0.5rem;
             margin-top: auto;
         }
 
         .badge {
-            font-size: 0.7rem;
-            padding: 0.45rem 0.8rem;
-            border-radius: 4px;
-            font-weight: 600;
+            font-size: 0.65rem;
+            padding: 0.4rem 0.6rem;
+            border-radius: 2px;
+            font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: 1px;
             color: white;
         }
 
-        .badge-apertura {
-            background: var(--primary);
-        }
-
-        .badge-nivel {
-            background: var(--gold);
-            color: var(--text-dark);
-        }
-
-        .badge-elo {
-            background: #d4a574;
-            color: var(--text-dark);
-        }
+        .badge-apertura { background: var(--primary); color: white; }
+        .badge-nivel { background: var(--gold); color: #1a1a1a; }
+        .badge-elo { background: #c9a961; color: white; }
 
         /* --- FOOTER --- */
         footer {
@@ -364,73 +360,17 @@
             border-top: 2px solid var(--gold);
             margin-top: auto;
         }
-
-        footer p {
-            margin: 0;
-            color: rgba(255, 255, 255, 0.9);
-        }
-
-        /* --- RESPONSIVE --- */
+        
         @media (max-width: 768px) {
-            :root {
-                --sidebar-width: 0;
+            :root { --sidebar-width: 0; }
+            .sidebar { width: 100vw; height: auto; position: relative; }
+            .main-content { margin-left: 0; }
+            .filtros-grid { grid-template-columns: 1fr; }
+            .container, .container2 {
+                padding: 1.5rem;
             }
-
-            .sidebar {
-                width: 100vw;
-                height: auto;
-                position: relative;
-                border-bottom: 2px solid var(--gold);
-                padding: 1.5rem 0;
-            }
-
-            .logo-container {
-                margin-bottom: 1rem;
-                border: none;
-                padding: 0 1.5rem 1rem;
-            }
-
-            .nav-tabs {
-                flex-direction: row;
-                gap: 0;
-            }
-
-            .tab-btn {
-                flex: 1;
-                border-left: none;
-                border-bottom: 3px solid transparent;
-                padding: 0.8rem 1rem;
-                font-size: 0.9rem;
-            }
-
-            .tab-btn.active {
-                border-bottom-color: var(--gold);
-                border-left-color: transparent;
-                background: rgba(184, 149, 106, 0.15);
-            }
-
-            .main-content {
-                margin-left: 0;
-            }
-
-            .container {
-                padding: 2rem 1.5rem;
-            }
-
-            h2 {
-                font-size: 1.6rem;
-            }
-
             .grid-libros {
-                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-                gap: 1.5rem;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            * {
-                animation: none !important;
-                transition: none !important;
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
             }
         }
     </style>
@@ -444,37 +384,62 @@
         </div>
         
         <nav class="nav-tabs">
-            <button class="tab-btn active" onclick="cambiarPantalla('inicio', this)">Inicio</button>
-            <button class="tab-btn" onclick="cambiarPantalla('catalogo', this)">Catálogo</button>
+            <button class="tab-btn" onclick="cambiarPantalla('inicio', this)">Inicio</button>
+            <button class="tab-btn active" onclick="cambiarPantalla('catalogo', this)">Catálogo</button>
         </nav>
     </aside>
 
     <div class="main-content">
-        <!-- INICIO -->
-        <main id="inicio" class="screen active">
-            <div class="container">
-                <h2>¿Quiénes somos?</h2>
-                <p>Somos <strong>CALF</strong>, un proyecto editorial nacido de una profunda pasión por las 64 casillas. Ajedrecistas que entienden que el ajedrez no es memorizar jugadas robóticas, sino comprender los patrones que surgen en cada posición.</p>
-                <p>Sabemos lo frustrante que es estudiar teoría para luego perderse por no ver un recurso táctico. Por eso, creamos la herramienta que nos habría gustado tener al empezar.</p>
+        <!-- PANTALLA INICIO -->
+        <main id="inicio" class="screen">
+            <div class="container2">
+                <!-- HERO -->
+                <section class="hero">
+                    <h1>Aprende los patrones tácticos de tu repertorio.</h1>
+                    <p class="hero-text">
+                        Colecciones de puzles organizadas por <strong>apertura</strong> y
+                        <strong>nivel de dificultad</strong> para que entrenes exactamente las
+                        posiciones que aparecerán en tus partidas.
+                    </p>
+                    
+                </section>
 
-                <h2>¿Qué hacemos?</h2>
-                <p>En CALF no publicamos problemas aleatorios. Nos dedicamos a recopilar, analizar y editar colecciones de puzles tácticos <span class="highlight">estrictamente clasificados por apertura y nivel de dificultad</span>.</p>
-                <ul>
-                    <li><strong>Si juegas la Siciliana</strong>, entrenarás con los patrones que aparecen en tus partidas reales.</li>
-                    <li><strong>Progresión a medida:</strong> Desde mates sencillos hasta complejas redes de mate.</li>
-                    <li><strong>Solo lo esencial:</strong> Posiciones, soluciones, el tema táctico de cada problema y el nombre de la variante.</li>
-                </ul>
-                <p>Tanto si acabas de empezar como si buscas mejorar tu ELO, aquí encontrarás el desafío exacto para tu cerebro.</p>
+                <!-- INTRO -->
+                <section>
+                    <h2>¿Por qué CALF?</h2>
+                    <p>La mayoría de libros reúnen ejercicios de cualquier apertura y temática. En CALF creemos que la mejor forma de mejorar es entrenar los patrones tácticos que realmente aparecen en las posiciones que juegas.</p>
+                    <p>Por eso cada colección está dedicada a una única apertura y organizada por nivel de dificultad, permitiéndote progresar de forma natural mientras construyes un repertorio sólido.</p>
+                    <ul>
+                        <li>Problemas clasificados por apertura.</li>
+                        <li>Progresión desde principiante hasta avanzado.</li>
+                        <li>Tema táctico y variante indicados en cada ejercicio.</li>
+                        <li>Soluciones completas.</li>
+                    </ul>
+                </section>
+
+                <!-- FILOSOFÍA -->
+                <section>
+                    <h2>Nuestra filosofía</h2>
+                    <p>No creemos que mejorar en ajedrez consista en memorizar cientos de variantes. Creemos que consiste en reconocer patrones.</p>
+                    <p>Cada libro ha sido diseñado para que cada problema tenga un propósito: ayudarte a identificar ideas tácticas que volverás a encontrar una y otra vez durante tus partidas.</p>
+                </section>
+
+                <!-- CTA -->
+                <section class="cta-final">
+                    <h2>Empieza por la apertura que juegas.</h2>
+                    <p>Explora nuestro catálogo y encuentra la colección adecuada para tu nivel.</p>
+                    <button class="btn-primary" onclick="cambiarPantalla('catalogo')">
+                        Ver Catálogo
+                    </button>
+                </section>
             </div>
-            
             <footer>
                 <p>&copy; 2026 Editorial CALF. Todos los derechos reservados.</p>
             </footer>
         </main>
 
         <!-- CATÁLOGO -->
-        
-        <main id="catalogo" class="screen">
+        <main id="catalogo" class="screen active">
             <div class="container">
                 <h2>Catálogo de Puzles</h2>
                 <p>Explora nuestras colecciones tácticas organizadas por apertura y nivel de dificultad.</p>
@@ -489,7 +454,6 @@
                         <input type="text" id="buscador" class="input-busqueda" placeholder="Buscar por título, apertura, ELO..." oninput="filtrarResultados()">
                         <select id="filtro-apertura" class="select-filtro" onchange="filtrarResultados()">
                             <option value="todas">Todas las Aperturas</option>
-                            <!-- Se llena con JavaScript -->
                         </select>
                         <select id="filtro-nivel" class="select-filtro" onchange="filtrarResultados()">
                             <option value="todos">Todos los Niveles</option>
@@ -522,27 +486,26 @@
             botones.forEach(b => b.classList.remove('active'));
 
             document.getElementById(idPantalla).classList.add('active');
-            botonPulsado.classList.add('active');
+            
+            if(botonPulsado) {
+                botonPulsado.classList.add('active');
+            } else {
+                const btnSidebar = Array.from(document.querySelectorAll('.tab-btn')).find(b => b.textContent.toLowerCase().includes(idPantalla.toLowerCase()));
+                if(btnSidebar) btnSidebar.classList.add('active');
+            }
         }
 
         function cambiarModoVista(modo) {
             vistaActual = modo;
-            
-            // Actualizar botones visualmente
             document.getElementById('btn-vista-libros').classList.toggle('active', modo === 'libros');
             document.getElementById('btn-vista-series').classList.toggle('active', modo === 'series');
-            
-            // Ocultar filtros específicos de libros si estamos en series (opcional)
             document.getElementById('filtro-nivel').style.display = modo === 'series' ? 'none' : 'block';
-            
             filtrarResultados();
         }
 
         function cargarFiltrosApertura() {
             const selectApertura = document.getElementById('filtro-apertura');
             if (typeof catalogoLibros === 'undefined') return;
-
-            // Obtener aperturas únicas
             const aperturas = [...new Set(catalogoLibros.map(l => l.apertura))].sort();
             
             aperturas.forEach(apertura => {
@@ -551,6 +514,49 @@
                 option.textContent = apertura;
                 selectApertura.appendChild(option);
             });
+        }
+
+        function barajarArray(array) {
+            let indiceActual = array.length, indiceAleatorio;
+            while (indiceActual !== 0) {
+                indiceAleatorio = Math.floor(Math.random() * indiceActual);
+                indiceActual--;
+                [array[indiceActual], array[indiceAleatorio]] = [array[indiceAleatorio], array[indiceActual]];
+            }
+            return array;
+        }
+
+        function obtenerPiezaPorElo(elo, nivel) {
+            if (!elo || elo === '-') {
+                switch(nivel) {
+                    case 'Principiante': return '♟';
+                    case 'Intermedio': return '♝';
+                    case 'Avanzado': return '♜';
+                    default: return '♟';
+                }
+            }
+            
+            const minElo = parseInt(elo.split('-')[0]);
+            
+            if (minElo < 900) return '♟';
+            if (minElo < 1500) return '♞';
+            if (minElo < 1800) return '♝';
+            if (minElo < 2100) return '♜';
+            if (minElo < 2400) return '♛';
+            return '♚';
+        }
+
+        function obtenerClaseFondo(apertura) {
+            const mapaAperturas = {
+                "Sistema Londres": "bg-londres",
+                "Cuatro Caballos": "bg-cuatro-caballos",
+                "Siciliana": "bg-siciliana",
+                "Defensa Caro-Kann": "bg-caro-kann",
+                "Gambito de Dama": "bg-gambito-dama",
+                "Italiana": "bg-italiana",
+                "Ruy López": "bg-ruy-lopez"
+            };
+            return mapaAperturas[apertura] || "bg-default";
         }
 
         function filtrarResultados() {
@@ -562,7 +568,7 @@
             contenedor.innerHTML = '';
 
             if (vistaActual === 'libros') {
-                const filtrados = catalogoLibros.filter(libro => {
+                let filtrados = catalogoLibros.filter(libro => {
                     const coincideTexto = libro.titulo.toLowerCase().includes(textoBusqueda) || 
                                         libro.apertura.toLowerCase().includes(textoBusqueda) ||
                                         libro.elo.includes(textoBusqueda);
@@ -577,10 +583,17 @@
                     return;
                 }
 
+                filtrados = barajarArray(filtrados);
+
                 filtrados.forEach(libro => {
+                    const iconoPieza = obtenerPiezaPorElo(libro.elo, libro.nivel);
+                    const claseFondo = obtenerClaseFondo(libro.apertura);
+
                     contenedor.innerHTML += `
                         <a href="libro.html?id=${libro.id}" class="tarjeta-libro">
-                            <div class="tarjeta-portada">♟️</div>
+                            <div class="tarjeta-portada tablero-bg ${claseFondo}">
+                                <div class="pieza-ajedrez">${iconoPieza}</div>
+                            </div>
                             <div class="tarjeta-info">
                                 <h3>${libro.titulo}</h3>
                                 <div class="etiquetas">
@@ -593,38 +606,28 @@
                     `;
                 });
             } else if (vistaActual === 'series') {
-                if (typeof series === 'undefined') {
-                    contenedor.innerHTML = '<p>Error: Base de datos de series no encontrada.</p>';
-                    return;
-                }
+                if (typeof series === 'undefined') return;
 
-                const seriesFiltradas = series.filter(serie => {
-                    // Buscamos el primer libro de esta serie para saber su apertura real
+                let seriesFiltradas = series.filter(serie => {
                     const primerLibro = catalogoLibros.find(l => l.id === serie.librosId[0]);
                     const aperturaSerie = primerLibro ? primerLibro.apertura : "";
-
-                    const coincideTexto = serie.nombre.toLowerCase().includes(textoBusqueda) || 
-                                        aperturaSerie.toLowerCase().includes(textoBusqueda);
-                    
-                    // Filtramos comparando con la apertura extraída
+                    const coincideTexto = serie.nombre.toLowerCase().includes(textoBusqueda) || aperturaSerie.toLowerCase().includes(textoBusqueda);
                     const coincideApertura = aperturaFiltro === 'todas' || aperturaSerie === aperturaFiltro;
-                    
                     return coincideTexto && coincideApertura;
                 });
 
-                if(seriesFiltradas.length === 0) {
-                    contenedor.innerHTML = '<p style="grid-column: 1/-1; text-align: center;">No se encontraron series con estos filtros.</p>';
-                    return;
-                }
+                seriesFiltradas = barajarArray(seriesFiltradas);
 
                 seriesFiltradas.forEach(serie => {
-                    // Volvemos a buscar el primer libro para pintar la etiqueta correctamente
                     const primerLibro = catalogoLibros.find(l => l.id === serie.librosId[0]);
                     const aperturaSerie = primerLibro ? primerLibro.apertura : serie.nombre;
+                    const claseFondo = obtenerClaseFondo(aperturaSerie);
 
                     contenedor.innerHTML += `
                         <a href="serie.html?id=${serie.id}" class="tarjeta-libro" style="border-color: var(--gold);">
-                            <div class="tarjeta-portada" style="background: linear-gradient(135deg, #b8956a 0%, #8c6f4a 100%);">📚</div>
+                            <div class="tarjeta-portada tablero-bg ${claseFondo}">
+                                <div class="pieza-ajedrez" style="font-size: 4rem;">📚</div>
+                            </div>
                             <div class="tarjeta-info">
                                 <h3>${serie.nombre}</h3>
                                 <p style="font-size: 0.8rem; margin-bottom: 1rem; flex: 1;">${serie.librosId.length} Volúmenes</p>
@@ -639,23 +642,9 @@
             }
         }
         
-    
-
         window.addEventListener('load', () => {
             cargarFiltrosApertura();
-            filtrarResultados(); // Carga inicial por defecto
-            
-            // IMPORTANTE: Asegurarnos de importar la base de datos extendida si no estaba en este HTML
-            const params = new URLSearchParams(window.location.search);
-            if (params.get('tab') === 'catalogo') {
-                const botonCatalogo = document.querySelectorAll('.tab-btn')[1];
-                cambiarPantalla('catalogo', botonCatalogo);
-            }
-            if (params.get('modo') === 'series') {
-                const botonCatalogo = document.querySelectorAll('.tab-btn')[1];
-                cambiarPantalla('catalogo', botonCatalogo);
-                cambiarModoVista('series');
-            }
+            filtrarResultados();
         });
     </script>
 </body>
