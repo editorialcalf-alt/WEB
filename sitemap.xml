@@ -16,9 +16,29 @@
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://editorialcalf-alt.github.io/WEB/laberintos.html</loc>
+    <loc>https://editorialcalf-alt.github.io/WEB/juegos.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://editorialcalf-alt.github.io/WEB/laberintos.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://editorialcalf-alt.github.io/WEB/solitario.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://editorialcalf-alt.github.io/WEB/vision.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://editorialcalf-alt.github.io/WEB/recorridos.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
   </url>
   <url>
     <loc>https://editorialcalf-alt.github.io/WEB/aperturas/sistema-londres.html</loc>
