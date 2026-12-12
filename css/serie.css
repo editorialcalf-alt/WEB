@@ -1,0 +1,72 @@
+/* ==========================================
+   PÁGINA DE SERIE COMPLETA (serie.html)
+   ========================================== */
+
+.header-serie {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 12px;
+    margin-bottom: 3rem;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.header-serie h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    color: var(--primary);
+    margin-bottom: 1rem;
+    letter-spacing: -0.5px;
+}
+
+.header-serie p {
+    color: var(--text-light);
+    font-size: 1.05rem;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+}
+
+.stats-serie {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1rem;
+    background: linear-gradient(135deg, rgba(42, 63, 53, 0.03), rgba(184, 149, 106, 0.05));
+    border-radius: 8px;
+    border: 1px solid var(--border);
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-light);
+    font-weight: 600;
+}
+
+.stat-valor {
+    font-size: 1.8rem;
+    color: var(--primary);
+    font-weight: 700;
+    font-family: 'Playfair Display', serif;
+}
+
+@media (max-width: 768px) {
+    .header-serie {
+        padding: 1.5rem;
+    }
+
+    .header-serie h1 {
+        font-size: 1.8rem;
+    }
+
+    .stats-serie {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

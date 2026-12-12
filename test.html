@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test de Nivel Táctico | CALF</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/entrenamiento.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="logo-container">
+            <a href="index.html" class="logo-link">
+                <div class="logo-text">CALF</div>
+                <div class="logo-subtitle">Editorial de Ajedrez</div>
+            </a>
+        </div>
+
+        <nav class="nav-tabs">
+            <a href="index.html?tab=inicio" class="tab-btn">Inicio</a>
+            <a href="index.html?tab=catalogo" class="tab-btn">Catálogo</a>
+            <a href="test.html" class="tab-btn active">
+                <span>Test de Nivel</span>
+                <span class="nav-badge">Nuevo</span>
+            </a>
+            <a href="problemas.html" class="tab-btn">
+                <span>Problemas Gratis</span>
+                <span class="nav-badge">Gratis</span>
+            </a>
+        </nav>
+    </aside>
+
+    <div class="main-content">
+        <div class="container">
+            <header class="page-header">
+                <h2>Test de Nivel Táctico</h2>
+                <p>Resuelve 10 problemas adaptativos. La dificultad se ajusta automáticamente en cada jugada para estimar tu ELO táctico y recomendarte la colección CALF ideal para ti.</p>
+            </header>
+
+            <!-- FASE 1: INTRODUCCIÓN Y CONFIGURACIÓN -->
+            <section id="vista-intro" class="test-intro-grid">
+                <div class="panel-card">
+                    <h3 style="font-family: 'Playfair Display', serif; color: var(--primary); font-size: 1.45rem; margin-bottom: 0.75rem;">¿Cómo funciona el test?</h3>
+                    <p>En menos de 5 minutos evaluaremos tu precisión táctica con posiciones reales extraídas de partidas de torneo y online.</p>
+                    <ul class="test-features">
+                        <li><strong>10 ejercicios adaptativos:</strong> si aciertas, sube la dificultad; si fallas, se ajusta hacia abajo.</li>
+                        <li><strong>Un intento por problema:</strong> calcula bien antes de mover; podrás arrastrar la pieza o hacer clic para mover.</li>
+                        <li><strong>Aprendizaje inmediato:</strong> tras cada posición podrás ver la solución exacta y los temas tácticos.</li>
+                        <li><strong>Recomendación personalizada:</strong> al terminar recibirás tu ELO estimado y los libros CALF de tu franja.</li>
+                    </ul>
+                </div>
+
+                <div class="panel-card">
+                    <h3 style="font-family: 'Playfair Display', serif; color: var(--primary); font-size: 1.45rem; margin-bottom: 1.25rem;">Configura tu test</h3>
+
+                    <div class="campo-grupo" style="margin-bottom: 1.25rem;">
+                        <label for="test-apertura">Enfoque de aperturas</label>
+                        <select id="test-apertura" class="campo-select">
+                            <option value="todas">Todas las aperturas (Recomendado)</option>
+                            <option value="Sistema Londres">Sistema Londres</option>
+                            <option value="Cuatro Caballos">Cuatro Caballos</option>
+                            <option value="Siciliana">Siciliana</option>
+                            <option value="Defensa Caro-Kann">Defensa Caro-Kann</option>
+                            <option value="Gambito de Dama">Gambito de Dama</option>
+                            <option value="Italiana">Italiana</option>
+                            <option value="Ruy López">Ruy López</option>
+                        </select>
+                    </div>
+
+                    <div class="campo-grupo" style="margin-bottom: 1.5rem;">
+                        <label>Nivel inicial aproximado</label>
+                        <div class="nivel-selector" id="selector-nivel-inicial">
+                            <button type="button" class="nivel-opcion" data-elo="900">
+                                <strong>Principiante</strong>
+                                <span>~900 ELO</span>
+                            </button>
+                            <button type="button" class="nivel-opcion active" data-elo="1400">
+                                <strong>Intermedio</strong>
+                                <span>~1400 ELO</span>
+                            </button>
+                            <button type="button" class="nivel-opcion" data-elo="1900">
+                                <strong>Avanzado</strong>
+                                <span>~1900 ELO</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button id="btn-iniciar-test" class="btn-primary" style="width: 100%;" disabled>
+                        Cargando base de problemas...
+                    </button>
+                    <p id="estado-carga-test" style="font-size: 0.82rem; margin: 0.75rem 0 0; text-align: center;"></p>
+                </div>
+            </section>
+
+            <!-- FASE 2: TEST EN CURSO -->
+            <section id="vista-test" class="oculto">
+                <div class="test-progreso-card">
+                    <div class="test-progreso-top">
+                        <span id="test-contador">Problema 1 de 10</span>
+                        <span id="test-aciertos-live">0 acertados</span>
+                    </div>
+                    <div class="progreso-barra">
+                        <div id="test-barra-relleno" class="progreso-relleno" style="width: 10%;"></div>
+                    </div>
+                    <div id="test-pasos-dots" class="pasos-dots"></div>
+                </div>
+
+                <div class="workspace-puzle">
+                    <div class="board-card">
+                        <div class="board-topbar">
+                            <div class="turno-pill">
+                                <span id="test-turno-dot" class="turno-dot blancas"></span>
+                                <span id="test-turno-texto">Cargando...</span>
+                            </div>
+                            <div class="meta-badges">
+                                <span id="test-badge-apertura" class="badge badge-apertura">Apertura</span>
+                                <span id="test-badge-elo" class="badge badge-elo oculto">ELO ---</span>
+                            </div>
+                        </div>
+
+                        <div id="tablero-test" class="tablero-wrapper"></div>
+
+                        <div class="board-footer-info">
+                            <span id="test-variante">Preparando posición...</span>
+                            <span>Arrastra o haz clic en la pieza</span>
+                        </div>
+                    </div>
+
+                    <div class="side-panel">
+                        <div class="panel-card">
+                            <div id="test-feedback" class="feedback-banner">
+                                <span>Observa la jugada del rival y encuentra la mejor respuesta.</span>
+                            </div>
+
+                            <div id="test-temas" class="temas-lista oculto"></div>
+
+                            <div class="acciones-grid" style="margin-top: 1.25rem;">
+                                <button id="btn-test-solucion" class="btn-secondary oculto">👁️ Ver solución</button>
+                                <button id="btn-test-saltar" class="btn-secondary btn-full">No lo sé (rendirme)</button>
+                                <button id="btn-test-siguiente" class="btn-primary btn-full oculto">Siguiente problema →</button>
+                            </div>
+                        </div>
+
+                        <div class="panel-card" style="padding: 1.25rem;">
+                            <div style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.8px; font-weight: 700; color: var(--primary); margin-bottom: 0.4rem;">
+                                Consejo táctico
+                            </div>
+                            <p style="font-size: 0.88rem; margin: 0;">
+                                Antes de mover, revisa siempre en este orden: <strong>jaques, capturas y amenazas directas</strong>. Tómate unos segundos para verificar la respuesta del rival.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FASE 3: RESULTADOS Y RECOMENDACIONES -->
+            <section id="vista-resultados" class="oculto">
+                <div class="resultado-hero">
+                    <div class="resultado-emblema">
+                        <div id="res-pieza" class="pieza-ajedrez">♝</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1.5px; color: rgba(255,255,255,0.65); font-weight: 600;">
+                            Tu ELO táctico estimado
+                        </div>
+                        <div id="res-elo" class="resultado-elo-num">1450</div>
+                        <h3 id="res-nivel-titulo">Nivel Intermedio</h3>
+                        <p id="res-descripcion"></p>
+                        <div class="resultado-badges">
+                            <span id="res-badge-franja" class="badge badge-nivel">Franja 1200-1500</span>
+                            <span id="res-badge-aciertos" class="badge badge-elo">0 / 10 Acertados</span>
+                        </div>
+                        <div class="resultado-acciones">
+                            <a id="btn-practicar-nivel" href="problemas.html" class="btn-primary">♟ Practicar en mi nivel</a>
+                            <button id="btn-repetir-test" class="btn-secondary">↺ Repetir Test</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 2.5rem;">
+                    <h2>Libros recomendados para tu nivel</h2>
+                    <p>Selección de volúmenes CALF ajustados a tu estimación táctica actual.</p>
+                    <div id="res-libros-grid" class="grid-libros"></div>
+                </div>
+
+                <div class="panel-card">
+                    <h3 style="font-family: 'Playfair Display', serif; color: var(--primary); font-size: 1.35rem; margin-bottom: 0.35rem;">Resumen de tus 10 problemas</h3>
+                    <p style="margin-bottom: 1rem;">Consulta la apertura y dificultad de cada ejercicio que realizaste en el test.</p>
+                    <div id="res-desglose" class="desglose-lista"></div>
+                </div>
+            </section>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 Editorial CALF. Todos los derechos reservados.</p>
+        </footer>
+    </div>
+
+    <script src="base_de_datos.js"></script>
+    <script src="posiciones/puzles_data.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/puzles-data.js"></script>
+    <script src="js/tablero-puzle.js"></script>
+    <script src="js/test-nivel.js"></script>
+</body>
+</html>
