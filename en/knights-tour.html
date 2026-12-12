@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Knight's Tour Puzzles (600 Tours 5×5 to 8×8) | Editorial CALF</title>
+    <meta name="description" content="Play 8 free Knight's Tour checkpoint puzzles online. Visit every square once in L-shaped jumps across 5×5, 6×6, obstacle boards, and classic 8×8 grids.">
+    <link rel="canonical" href="https://editorialcalf-alt.github.io/WEB/en/knights-tour.html">
+    <link rel="alternate" hreflang="es" href="https://editorialcalf-alt.github.io/WEB/recorridos.html">
+    <link rel="alternate" hreflang="en" href="https://editorialcalf-alt.github.io/WEB/en/knights-tour.html">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/base.css?v=20261212f">
+    <link rel="stylesheet" href="../css/juegos.css?v=20261212f">
+    <link rel="stylesheet" href="../css/laberintos.css?v=20261212f">
+    <link rel="stylesheet" href="../css/recorridos.css?v=20261212f">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="logo-container">
+            <a href="index.html" class="logo-link">
+                <div class="logo-text">CALF</div>
+                <div class="logo-subtitle">Chess Publisher</div>
+            </a>
+            <div class="lang-switch" aria-label="Language">
+                <a href="../recorridos.html" class="lang-pill">ES</a>
+                <a href="knights-tour.html" class="lang-pill active">EN</a>
+            </div>
+        </div>
+        <nav class="nav-tabs">
+            <a href="index.html" class="tab-btn">Home</a>
+            <a href="games.html" class="tab-btn active">
+                <span>Games &amp; Workbooks</span>
+                <span class="nav-badge">Free</span>
+            </a>
+            <a href="https://editorialcalf.gumroad.com" target="_blank" rel="noopener" class="tab-btn">Digital Store</a>
+        </nav>
+    </aside>
+
+    <div class="main-content">
+        <main class="container">
+            <a href="games.html" class="hub-breadcrumb">← Back to Games &amp; Workbooks</a>
+            <section class="rec-hero">
+                <span class="rec-kicker">Editorial CALF · Logic &amp; Geometry Series</span>
+                <h1>Knight's Tour</h1>
+                <p class="rec-lead">
+                    Chess's most famous mathematical puzzle reimagined as a progressive numbered-checkpoint workbook.
+                    Visit every open square exactly once using L-shaped knight jumps. Try 8 free tours below.
+                </p>
+                <div class="rec-hero-actions">
+                    <a href="https://editorialcalf.gumroad.com" target="_blank" rel="noopener" class="btn-primary">Visit Gumroad Digital Store</a>
+                    <a href="#volumes" class="btn-secondary">See All 4 Volumes (600 Tours)</a>
+                </div>
+            </section>
+
+            <section class="rec-demo" aria-label="Interactive Knight's Tour Demo">
+                <div class="rec-selector" id="rec-selector"></div>
+                <div class="rec-workspace">
+                    <div class="rec-card">
+                        <div class="rec-board-top">
+                            <div class="rec-goal-pill" id="rec-goal-pill">Sample 1/8</div>
+                            <span class="rec-badge" id="rec-badge-step">Step 1 / 25</span>
+                        </div>
+                        <div id="rec-board" class="rec-board"></div>
+                        <div class="rec-board-footer">
+                            <span>Click a marked knight jump to advance</span>
+                            <span>Circles are fixed checkpoint clues</span>
+                        </div>
+                    </div>
+                    <div class="rec-side">
+                        <div class="rec-card">
+                            <div id="rec-meta-vol" class="rec-meta-vol"></div>
+                            <div id="rec-feedback" class="rec-feedback"></div>
+                            <div class="rec-btn-grid">
+                                <button type="button" class="rec-btn" id="rec-btn-undo">Undo jump</button>
+                                <button type="button" class="rec-btn" id="rec-btn-retry">Reset</button>
+                                <button type="button" class="rec-btn" id="rec-btn-hint">Hint (next jump)</button>
+                                <button type="button" class="rec-btn" id="rec-btn-sol">Show solution</button>
+                                <button type="button" class="rec-btn" id="rec-btn-prev">← Previous</button>
+                                <button type="button" class="rec-btn rec-btn-primary" id="rec-btn-next">Next →</button>
+                            </div>
+                        </div>
+                        <div class="rec-card rec-rules">
+                            <h3>Knight's Tour Rules</h3>
+                            <ul>
+                                <li>Move the Knight in an L-shape visiting <strong>every open square exactly once</strong>.</li>
+                                <li>Land on each <strong>numbered checkpoint clue</strong> on its exact matching step number.</li>
+                                <li>Solid black squares are impassable walls.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="volumes" class="lab-catalog-section">
+                <div class="lab-section-head">
+                    <h2>Complete Collection: 4 Volumes · 600 Tours</h2>
+                    <p>Four progressive volumes — from guided 5×5 grids to blocked-wall mazes and the iconic 64-square 8×8 board.</p>
+                </div>
+                <div class="lab-vols-grid">
+                    <article class="lab-vol-card">
+                        <div class="lab-vol-top rec-vol-top v1"><div class="lab-vol-num">Volume 1</div><h3>5×5 Beginner</h3></div>
+                        <div class="lab-vol-body">
+                            <div class="lab-vol-tags"><span class="lab-vol-tag">Kids 7+</span><span class="lab-vol-tag">0–900 ELO</span><span class="lab-vol-tag">150 tours</span></div>
+                            <p>25-square grids with generous checkpoints every 4–6 jumps to build effortless knight fluency.</p>
+                            <div class="lab-vol-actions"><span class="lab-vol-price">€5</span><a href="https://editorialcalf.gumroad.com" target="_blank" rel="noopener" class="btn-secondary">Digital Edition</a></div>
+                        </div>
+                    </article>
+                    <article class="lab-vol-card">
+                        <div class="lab-vol-top rec-vol-top v2"><div class="lab-vol-num">Volume 2</div><h3>6×6 Intermediate</h3></div>
+                        <div class="lab-vol-body">
+                            <div class="lab-vol-tags"><span class="lab-vol-tag">Intermediate</span><span class="lab-vol-tag">800–1400 ELO</span><span class="lab-vol-tag">150 tours</span></div>
+                            <p>36-square boards with longer gaps between checkpoints for deeper spatial planning.</p>
+                            <div class="lab-vol-actions"><span class="lab-vol-price">€5</span><a href="https://editorialcalf.gumroad.com" target="_blank" rel="noopener" class="btn-secondary">Digital Edition</a></div>
+                        </div>
+                    </article>
+                    <article class="lab-vol-card">
+                        <div class="lab-vol-top rec-vol-top v3"><div class="lab-vol-num">Volume 3</div><h3>Obstacle Boards</h3></div>
+                        <div class="lab-vol-body">
+                            <div class="lab-vol-tags"><span class="lab-vol-tag">Club Level</span><span class="lab-vol-tag">1000–1600 ELO</span><span class="lab-vol-tag">150 tours</span></div>
+                            <p>6×6 and 7×7 boards with blocked walls turning every tour into a fresh geometric puzzle.</p>
+                            <div class="lab-vol-actions"><span class="lab-vol-price">€5</span><a href="https://editorialcalf.gumroad.com" target="_blank" rel="noopener" class="btn-secondary">Digital Edition</a></div>
+                        </div>
+                    </article>
+                    <article class="lab-vol-card">
+                        <div class="lab-vol-top rec-vol-top v4"><div class="lab-vol-num">Volume 4</div><h3>Classic 8×8</h3></div>
+                        <div class="lab-vol-body">
+                            <div class="lab-vol-tags"><span class="lab-vol-tag">Advanced</span><span class="lab-vol-tag">1200–2000 ELO</span><span class="lab-vol-tag">150 tours</span></div>
+                            <p>The full 64-square chessboard with checkpoints every 8 or 12 jumps — relaxing, deep logic.</p>
+                            <div class="lab-vol-actions"><span class="lab-vol-price">€5</span><a href="https://editorialcalf.gumroad.com" target="_blank" rel="noopener" class="btn-secondary">Digital Edition</a></div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </main>
+        <footer><p>&copy; 2026 Editorial CALF. All rights reserved.</p></footer>
+    </div>
+
+    <script src="data/knights_tour_sample.js?v=20261212f"></script>
+    <script src="js/knights-tour.js?v=20261212f"></script>
+</body>
+</html>

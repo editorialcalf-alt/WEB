@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Chess Mazes (720 Verified Mazes) | Editorial CALF</title>
+    <meta name="description" content="Play 8 free interactive Chess Mazes online. 4 progressive volumes (720 BFS-verified mazes) for kids 6+, beginners, and club players up to 1800 ELO.">
+    <link rel="canonical" href="https://editorialcalf-alt.github.io/WEB/en/chess-mazes.html">
+    <link rel="alternate" hreflang="es" href="https://editorialcalf-alt.github.io/WEB/laberintos.html">
+    <link rel="alternate" hreflang="en" href="https://editorialcalf-alt.github.io/WEB/en/chess-mazes.html">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/base.css?v=20261212f">
+    <link rel="stylesheet" href="../css/juegos.css?v=20261212f">
+    <link rel="stylesheet" href="../css/laberintos.css?v=20261212f">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="logo-container">
+            <a href="index.html" class="logo-link">
+                <div class="logo-text">CALF</div>
+                <div class="logo-subtitle">Chess Publisher</div>
+            </a>
+            <div class="lang-switch" aria-label="Language">
+                <a href="../laberintos.html" class="lang-pill">ES</a>
+                <a href="chess-mazes.html" class="lang-pill active">EN</a>
+            </div>
+        </div>
+        <nav class="nav-tabs">
+            <a href="index.html" class="tab-btn">Home</a>
+            <a href="games.html" class="tab-btn active">
+                <span>Games &amp; Workbooks</span>
+                <span class="nav-badge">Free</span>
+            </a>
+            <a href="https://editorialcalf.gumroad.com" target="_blank" rel="noopener" class="tab-btn">Digital Store</a>
+        </nav>
+    </aside>
+
+    <div class="main-content">
+        <main class="container">
+            <a href="games.html" class="hub-breadcrumb">← Back to Games &amp; Workbooks</a>
+            <section class="lab-hero">
+                <span class="lab-kicker">Editorial CALF · Board Vision &amp; Calculation Series</span>
+                <h1>Chess Mazes</h1>
+                <p class="lab-lead">
+                    Train complete board vision and stop blundering pieces in 1 move.
+                    Guide your white piece to the golden star in the fewest possible moves without landing on any square attacked by the black guard pieces. Play 8 free mazes below.
+                </p>
+                <div class="lab-hero-actions">
+                    <a href="https://editorialcalf.gumroad.com" target="_blank" rel="noopener" class="btn-primary">Visit Gumroad Digital Store</a>
+                    <a href="#volumes" class="btn-secondary">See All 4 Volumes (720 Mazes)</a>
+                </div>
+            </section>
+
+            <section class="lab-demo-section" aria-label="Interactive Chess Mazes Demo">
+                <div class="lab-selector" id="lab-selector"></div>
+                <div class="lab-workspace">
+                    <div class="lab-card">
+                        <div class="lab-board-top">
+                            <div class="lab-goal-pill" id="lab-goal-pill">Sample 1/8</div>
+                            <div class="lab-badges">
+                                <span class="lab-badge lab-badge-hero" id="lab-badge-hero">Knight</span>
+                                <span class="lab-badge lab-badge-par" id="lab-badge-par">Par: 3 moves</span>
+                            </div>
+                        </div>
+                        <div id="lab-board" class="lab-board"></div>
+                        <div class="lab-board-footer">
+                            <span id="lab-moves-counter">Moves made: 0</span>
+                            <span>Click a marked square to move</span>
+                        </div>
+                    </div>
+                    <div class="lab-side">
+                        <div class="lab-card">
+                            <div id="lab-meta-vol" class="lab-meta-vol"></div>
+                            <div id="lab-feedback" class="lab-feedback"></div>
+                            <div id="lab-trail" class="lab-trail">Route: —</div>
+                            <div class="lab-btn-grid">
+                                <button type="button" class="lab-btn" id="lab-btn-undo">Undo step</button>
+                                <button type="button" class="lab-btn" id="lab-btn-retry">Reset</button>
+                                <button type="button" class="lab-btn" id="lab-btn-hint">Hint (next step)</button>
+                                <button type="button" class="lab-btn" id="lab-btn-sol">Show optimal route</button>
+                                <button type="button" class="lab-btn" id="lab-btn-prev">← Previous</button>
+                                <button type="button" class="lab-btn lab-btn-primary" id="lab-btn-next">Next →</button>
+                            </div>
+                        </div>
+                        <div class="lab-card lab-rules">
+                            <h3>Maze Rules</h3>
+                            <ul>
+                                <li>Guide your white piece to the square marked with the <strong>golden star</strong>.</li>
+                                <li><strong>Never step on squares attacked</strong> by the black guard pieces (you cannot capture or pass through them).</li>
+                                <li>Every maze is mathematically verified by breadth-first search for its exact shortest move count.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="volumes" class="lab-catalog-section">
+                <div class="lab-section-head">
+                    <h2>Complete Collection: 4 Volumes · 720 Mazes</h2>
+                    <p>Available as 100% offline interactive HTML workbooks (works on PC, Mac, tablet, or mobile with zero internet) and 6×9" paperback editions.</p>
+                </div>
+                <div class="lab-vols-grid">
+                    <article class="lab-vol-card">
+                        <div class="lab-vol-top v1"><div class="lab-vol-num">Volume 1</div><h3>Knight Beginner</h3></div>
+                        <div class="lab-vol-body">
+                            <div class="lab-vol-tags"><span class="lab-vol-tag">Kids 6+</span><span class="lab-vol-tag">0–800 ELO</span><span class="lab-vol-tag">180 mazes</span></div>
+                            <p>Master the Knight's L-jump without frustration. Progressive 3 to 5-move routes dodging pawns, bishops, and rooks.</p>
+                            <div class="lab-vol-actions"><span class="lab-vol-price">€5</span><a href="https://editorialcalf.gumroad.com" target="_blank" rel="noopener" class="btn-secondary">Digital Edition</a></div>
+                        </div>
+                    </article>
+                    <article class="lab-vol-card">
+                        <div class="lab-vol-top v2"><div class="lab-vol-num">Volume 2</div><h3>Knight Club Level</h3></div>
+                        <div class="lab-vol-body">
+                            <div class="lab-vol-tags"><span class="lab-vol-tag">Club Level</span><span class="lab-vol-tag">800–1500 ELO</span><span class="lab-vol-tag">180 mazes</span></div>
+                            <p>Deep 5 to 8-move knight routes weaving through crossed rook, bishop, and queen defense nets.</p>
+                            <div class="lab-vol-actions"><span class="lab-vol-price">€5</span><a href="https://editorialcalf.gumroad.com" target="_blank" rel="noopener" class="btn-secondary">Digital Edition</a></div>
+                        </div>
+                    </article>
+                    <article class="lab-vol-card">
+                        <div class="lab-vol-top v3"><div class="lab-vol-num">Volume 3</div><h3>Rook &amp; Bishop</h3></div>
+                        <div class="lab-vol-body">
+                            <div class="lab-vol-tags"><span class="lab-vol-tag">Intermediate</span><span class="lab-vol-tag">600–1400 ELO</span><span class="lab-vol-tag">180 mazes</span></div>
+                            <p>90 Rook mazes and 90 Bishop mazes training long-range vision across ranks, files, and diagonals.</p>
+                            <div class="lab-vol-actions"><span class="lab-vol-price">€5</span><a href="https://editorialcalf.gumroad.com" target="_blank" rel="noopener" class="btn-secondary">Digital Edition</a></div>
+                        </div>
+                    </article>
+                    <article class="lab-vol-card">
+                        <div class="lab-vol-top v4"><div class="lab-vol-num">Volume 4</div><h3>Queen &amp; King</h3></div>
+                        <div class="lab-vol-body">
+                            <div class="lab-vol-tags"><span class="lab-vol-tag">Advanced</span><span class="lab-vol-tag">900–1800 ELO</span><span class="lab-vol-tag">180 mazes</span></div>
+                            <p>Step-by-step King escapes under crossfire and sharp Queen precision routes (3 to 9 moves).</p>
+                            <div class="lab-vol-actions"><span class="lab-vol-price">€5</span><a href="https://editorialcalf.gumroad.com" target="_blank" rel="noopener" class="btn-secondary">Digital Edition</a></div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </main>
+        <footer><p>&copy; 2026 Editorial CALF. All rights reserved.</p></footer>
+    </div>
+
+    <script src="data/chess_mazes_sample.js?v=20261212f"></script>
+    <script src="js/chess-mazes.js?v=20261212f"></script>
+</body>
+</html>

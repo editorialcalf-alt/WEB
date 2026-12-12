@@ -84,6 +84,37 @@ body {
     font-weight: 600;
 }
 
+.lang-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-top: 0.9rem;
+    padding: 0.2rem;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.22);
+    border: 1px solid rgba(184, 149, 106, 0.35);
+}
+
+.lang-pill {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    padding: 0.22rem 0.65rem;
+    border-radius: 999px;
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.72);
+    transition: all 0.2s ease;
+}
+
+.lang-pill:hover {
+    color: #fff;
+}
+
+.lang-pill.active {
+    background: var(--gold);
+    color: #1a1a1a;
+}
+
 .nav-tabs {
     display: flex;
     flex-direction: column;

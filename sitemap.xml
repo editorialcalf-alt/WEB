@@ -41,6 +41,36 @@
     <priority>0.90</priority>
   </url>
   <url>
+    <loc>https://editorialcalf-alt.github.io/WEB/en/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://editorialcalf-alt.github.io/WEB/en/games.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://editorialcalf-alt.github.io/WEB/en/chess-mazes.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://editorialcalf-alt.github.io/WEB/en/solitaire-chess.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://editorialcalf-alt.github.io/WEB/en/blindfold-chess.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://editorialcalf-alt.github.io/WEB/en/knights-tour.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
     <loc>https://editorialcalf-alt.github.io/WEB/aperturas/sistema-londres.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>

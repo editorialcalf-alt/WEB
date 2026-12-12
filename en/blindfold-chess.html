@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blindfold Chess &amp; Coordinates Trainer (720 Drills) | Editorial CALF</title>
+    <meta name="description" content="Train blindfold chess visualization online: square colors, diagonals, X-rays, knight jumps, and invisible forks with an instant revealable verification board.">
+    <link rel="canonical" href="https://editorialcalf-alt.github.io/WEB/en/blindfold-chess.html">
+    <link rel="alternate" hreflang="es" href="https://editorialcalf-alt.github.io/WEB/vision.html">
+    <link rel="alternate" hreflang="en" href="https://editorialcalf-alt.github.io/WEB/en/blindfold-chess.html">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/base.css?v=20261212f">
+    <link rel="stylesheet" href="../css/juegos.css?v=20261212f">
+    <link rel="stylesheet" href="../css/laberintos.css?v=20261212f">
+    <link rel="stylesheet" href="../css/vision.css?v=20261212f">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="logo-container">
+            <a href="index.html" class="logo-link">
+                <div class="logo-text">CALF</div>
+                <div class="logo-subtitle">Chess Publisher</div>
+            </a>
+            <div class="lang-switch" aria-label="Language">
+                <a href="../vision.html" class="lang-pill">ES</a>
+                <a href="blindfold-chess.html" class="lang-pill active">EN</a>
+            </div>
+        </div>
+        <nav class="nav-tabs">
+            <a href="index.html" class="tab-btn">Home</a>
+            <a href="games.html" class="tab-btn active">
+                <span>Games &amp; Workbooks</span>
+                <span class="nav-badge">Free</span>
+            </a>
+            <a href="https://editorialcalf.gumroad.com" target="_blank" rel="noopener" class="tab-btn">Digital Store</a>
+        </nav>
+    </aside>
+
+    <div class="main-content">
+        <main class="container">
+            <a href="games.html" class="hub-breadcrumb">← Back to Games &amp; Workbooks</a>
+            <section class="vis-hero">
+                <span class="vis-kicker">Editorial CALF · Mental Calculation Series</span>
+                <h1>Blindfold Chess &amp; Coordinates</h1>
+                <p class="vis-lead">
+                    Strong calculators see all 64 squares clearly inside their head. Answer each question without looking at a board — then check your visualization on the instant revealable board. Try 8 free drills below.
+                </p>
+                <div class="vis-hero-actions">
+                    <a href="https://editorialcalf.gumroad.com" target="_blank" rel="noopener" class="btn-primary">Visit Gumroad Digital Store</a>
+                    <a href="#volumes" class="btn-secondary">See All 4 Volumes (720 Drills)</a>
+                </div>
+            </section>
+
+            <section class="vis-demo" aria-label="Interactive Blindfold Chess Demo">
+                <div class="vis-selector" id="vis-selector"></div>
+                <div class="vis-workspace">
+                    <div class="vis-card">
+                        <div class="vis-meta" id="vis-meta">Sample 1/8</div>
+                        <div class="vis-q" id="vis-q"></div>
+                        <div class="vis-opts" id="vis-opts"></div>
+                        <div class="vis-feedback" id="vis-feedback"></div>
+                        <div class="vis-nav-row">
+                            <button type="button" class="vis-btn" id="vis-btn-prev">← Previous</button>
+                            <button type="button" class="vis-btn" id="vis-btn-peek">Reveal board</button>
+                            <button type="button" class="vis-btn vis-btn-primary" id="vis-btn-next">Next →</button>
+                        </div>
+                    </div>
+                    <div class="vis-card">
+                        <div id="vis-board-cover" class="vis-board-cover">
+                            <h3>Blindfold Mode Active</h3>
+                            <p>Calculate mentally before looking. As soon as you answer, the verification board appears automatically.</p>
+                            <button type="button" class="vis-btn" id="vis-btn-peek-2">Show verification board</button>
+                        </div>
+                        <div id="vis-board-wrap" style="display:none;text-align:center;">
+                            <div id="vis-board" class="vis-board"></div>
+                            <p style="font-size:0.8rem;color:var(--text-light);margin-top:0.6rem;">Verification board (key squares in green)</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="volumes" class="lab-catalog-section">
+                <div class="lab-section-head">
+                    <h2>Complete Collection: 4 Volumes · 720 Drills</h2>
+                    <p>100% offline interactive workbooks and 6×9" printed books built for 10-minute daily visualization training.</p>
+                </div>
+                <div class="lab-vols-grid">
+                    <article class="lab-vol-card">
+                        <div class="lab-vol-top vis-vol-top v1"><div class="lab-vol-num">Volume 1</div><h3>Coordinates &amp; Colors</h3></div>
+                        <div class="lab-vol-body">
+                            <div class="lab-vol-tags"><span class="lab-vol-tag">Kids 6+</span><span class="lab-vol-tag">0–900 ELO</span><span class="lab-vol-tag">180 drills</span></div>
+                            <p>Instantly recognize light vs. dark squares, rank/file/diagonal relationships, and mirror squares.</p>
+                            <div class="lab-vol-actions"><span class="lab-vol-price">€5</span><a href="https://editorialcalf.gumroad.com" target="_blank" rel="noopener" class="btn-secondary">Digital Edition</a></div>
+                        </div>
+                    </article>
+                    <article class="lab-vol-card">
+                        <div class="lab-vol-top vis-vol-top v2"><div class="lab-vol-num">Volume 2</div><h3>Diagonals &amp; X-Rays</h3></div>
+                        <div class="lab-vol-body">
+                            <div class="lab-vol-tags"><span class="lab-vol-tag">Intermediate</span><span class="lab-vol-tag">800–1400 ELO</span><span class="lab-vol-tag">180 drills</span></div>
+                            <p>Exact Bishop-Rook intersections, 2-move bishop bridges, and long-diagonal awareness without a board.</p>
+                            <div class="lab-vol-actions"><span class="lab-vol-price">€5</span><a href="https://editorialcalf.gumroad.com" target="_blank" rel="noopener" class="btn-secondary">Digital Edition</a></div>
+                        </div>
+                    </article>
+                    <article class="lab-vol-card">
+                        <div class="lab-vol-top vis-vol-top v3"><div class="lab-vol-num">Volume 3</div><h3>Knight Jumps</h3></div>
+                        <div class="lab-vol-body">
+                            <div class="lab-vol-tags"><span class="lab-vol-tag">Club Level</span><span class="lab-vol-tag">1000–1600 ELO</span><span class="lab-vol-tag">180 drills</span></div>
+                            <p>Calculate knight target squares, exact 2-move bridges, and shortest knight distances purely in your head.</p>
+                            <div class="lab-vol-actions"><span class="lab-vol-price">€5</span><a href="https://editorialcalf.gumroad.com" target="_blank" rel="noopener" class="btn-secondary">Digital Edition</a></div>
+                        </div>
+                    </article>
+                    <article class="lab-vol-card">
+                        <div class="lab-vol-top vis-vol-top v4"><div class="lab-vol-num">Volume 4</div><h3>Invisible Attacks</h3></div>
+                        <div class="lab-vol-body">
+                            <div class="lab-vol-tags"><span class="lab-vol-tag">Advanced</span><span class="lab-vol-tag">1300–2000 ELO</span><span class="lab-vol-tag">180 drills</span></div>
+                            <p>Blindfold knight forks, spotting the single safe King escape square, and combined multi-piece attacks.</p>
+                            <div class="lab-vol-actions"><span class="lab-vol-price">€5</span><a href="https://editorialcalf.gumroad.com" target="_blank" rel="noopener" class="btn-secondary">Digital Edition</a></div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </main>
+        <footer><p>&copy; 2026 Editorial CALF. All rights reserved.</p></footer>
+    </div>
+
+    <script src="data/blindfold_sample.js?v=20261212f"></script>
+    <script src="js/blindfold-chess.js?v=20261212f"></script>
+</body>
+</html>

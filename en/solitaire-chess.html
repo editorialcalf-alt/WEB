@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Solitaire Chess (720 4×4 &amp; 5×5 Puzzles) | Editorial CALF</title>
+    <meta name="description" content="Play 8 free Solitaire Chess puzzles online. Every move must capture another piece until 1 piece remains. 4 volumes (720 verified puzzles) for kids 7+ and club players.">
+    <link rel="canonical" href="https://editorialcalf-alt.github.io/WEB/en/solitaire-chess.html">
+    <link rel="alternate" hreflang="es" href="https://editorialcalf-alt.github.io/WEB/solitario.html">
+    <link rel="alternate" hreflang="en" href="https://editorialcalf-alt.github.io/WEB/en/solitaire-chess.html">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/base.css?v=20261212f">
+    <link rel="stylesheet" href="../css/juegos.css?v=20261212f">
+    <link rel="stylesheet" href="../css/laberintos.css?v=20261212f">
+    <link rel="stylesheet" href="../css/solitario.css?v=20261212f">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="logo-container">
+            <a href="index.html" class="logo-link">
+                <div class="logo-text">CALF</div>
+                <div class="logo-subtitle">Chess Publisher</div>
+            </a>
+            <div class="lang-switch" aria-label="Language">
+                <a href="../solitario.html" class="lang-pill">ES</a>
+                <a href="solitaire-chess.html" class="lang-pill active">EN</a>
+            </div>
+        </div>
+        <nav class="nav-tabs">
+            <a href="index.html" class="tab-btn">Home</a>
+            <a href="games.html" class="tab-btn active">
+                <span>Games &amp; Workbooks</span>
+                <span class="nav-badge">Free</span>
+            </a>
+            <a href="https://editorialcalf.gumroad.com" target="_blank" rel="noopener" class="tab-btn">Digital Store</a>
+        </nav>
+    </aside>
+
+    <div class="main-content">
+        <main class="container">
+            <a href="games.html" class="hub-breadcrumb">← Back to Games &amp; Workbooks</a>
+            <section class="sol-hero">
+                <span class="sol-kicker">Editorial CALF · Logic &amp; Calculation Series</span>
+                <h1>Solitaire Chess (4×4 &amp; 5×5)</h1>
+                <p class="sol-lead">
+                    Easy to learn in 10 seconds, deeply rewarding to master: every move must capture another piece using standard chess rules until only one piece remains. Try 8 free puzzles below.
+                </p>
+                <div class="sol-hero-actions">
+                    <a href="https://editorialcalf.gumroad.com" target="_blank" rel="noopener" class="btn-primary">Visit Gumroad Digital Store</a>
+                    <a href="#volumes" class="btn-secondary">See All 4 Volumes (720 Puzzles)</a>
+                </div>
+            </section>
+
+            <section class="sol-demo" aria-label="Interactive Solitaire Chess Demo">
+                <div class="sol-selector" id="sol-selector"></div>
+                <div class="sol-workspace">
+                    <div class="sol-card">
+                        <div class="sol-board-top">
+                            <div class="sol-goal-pill" id="sol-goal-pill">Sample 1/8</div>
+                            <span class="sol-badge" id="sol-badge-rem">Left: 4 pieces</span>
+                        </div>
+                        <div id="sol-board" class="sol-board"></div>
+                        <div class="sol-board-footer">
+                            <span>Click a piece, then click its target</span>
+                            <span>Pawns capture diagonally upward</span>
+                        </div>
+                    </div>
+                    <div class="sol-side">
+                        <div class="sol-card">
+                            <div id="sol-meta-vol" class="sol-meta-vol"></div>
+                            <div id="sol-feedback" class="sol-feedback"></div>
+                            <div id="sol-trail" class="sol-trail">Captures: —</div>
+                            <div class="sol-btn-grid">
+                                <button type="button" class="sol-btn" id="sol-btn-undo">Undo capture</button>
+                                <button type="button" class="sol-btn" id="sol-btn-retry">Reset</button>
+                                <button type="button" class="sol-btn" id="sol-btn-hint">Hint (next capture)</button>
+                                <button type="button" class="sol-btn" id="sol-btn-sol">Show solution</button>
+                                <button type="button" class="sol-btn" id="sol-btn-prev">← Previous</button>
+                                <button type="button" class="sol-btn sol-btn-primary" id="sol-btn-next">Next →</button>
+                            </div>
+                        </div>
+                        <div class="sol-card sol-rules">
+                            <h3>Solitaire Chess Rules</h3>
+                            <ul>
+                                <li><strong>Every move must be a capture</strong> using standard chess piece movement.</li>
+                                <li>All pieces can capture one another; pawns always capture 1 square diagonally upward.</li>
+                                <li>You win when <strong>only one piece</strong> remains on the board.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="volumes" class="lab-catalog-section">
+                <div class="lab-section-head">
+                    <h2>Complete Collection: 4 Volumes · 720 Puzzles</h2>
+                    <p>Four progressive volumes verified with exact search so every puzzle guarantees a clean capture chain plus realistic dead-end traps.</p>
+                </div>
+                <div class="lab-vols-grid">
+                    <article class="lab-vol-card">
+                        <div class="lab-vol-top sol-vol-top v1"><div class="lab-vol-num">Volume 1</div><h3>4×4 Beginner</h3></div>
+                        <div class="lab-vol-body">
+                            <div class="lab-vol-tags"><span class="lab-vol-tag">Kids 7+</span><span class="lab-vol-tag">0–800 ELO</span><span class="lab-vol-tag">4 pcs · 180 puzzles</span></div>
+                            <p>Short 3-capture chains on compact 4×4 boards to sharpen every chess piece's attack pattern.</p>
+                            <div class="lab-vol-actions"><span class="lab-vol-price">€5</span><a href="https://editorialcalf.gumroad.com" target="_blank" rel="noopener" class="btn-secondary">Digital Edition</a></div>
+                        </div>
+                    </article>
+                    <article class="lab-vol-card">
+                        <div class="lab-vol-top sol-vol-top v2"><div class="lab-vol-num">Volume 2</div><h3>4×4 Intermediate</h3></div>
+                        <div class="lab-vol-body">
+                            <div class="lab-vol-tags"><span class="lab-vol-tag">Intermediate</span><span class="lab-vol-tag">800–1300 ELO</span><span class="lab-vol-tag">5 pcs · 180 puzzles</span></div>
+                            <p>4-capture sequences packed with deceptive branches that train precise move order.</p>
+                            <div class="lab-vol-actions"><span class="lab-vol-price">€5</span><a href="https://editorialcalf.gumroad.com" target="_blank" rel="noopener" class="btn-secondary">Digital Edition</a></div>
+                        </div>
+                    </article>
+                    <article class="lab-vol-card">
+                        <div class="lab-vol-top sol-vol-top v3"><div class="lab-vol-num">Volume 3</div><h3>5×5 Club Level</h3></div>
+                        <div class="lab-vol-body">
+                            <div class="lab-vol-tags"><span class="lab-vol-tag">Club Level</span><span class="lab-vol-tag">1100–1600 ELO</span><span class="lab-vol-tag">6 pcs · 180 puzzles</span></div>
+                            <p>Step up to 5×5 boards with 6 pieces and 5 chained captures for serious calculation training.</p>
+                            <div class="lab-vol-actions"><span class="lab-vol-price">€5</span><a href="https://editorialcalf.gumroad.com" target="_blank" rel="noopener" class="btn-secondary">Digital Edition</a></div>
+                        </div>
+                    </article>
+                    <article class="lab-vol-card">
+                        <div class="lab-vol-top sol-vol-top v4"><div class="lab-vol-num">Volume 4</div><h3>5×5 Master Challenge</h3></div>
+                        <div class="lab-vol-body">
+                            <div class="lab-vol-tags"><span class="lab-vol-tag">Master</span><span class="lab-vol-tag">1400–2000 ELO</span><span class="lab-vol-tag">7 pcs · 180 puzzles</span></div>
+                            <p>Dense 7-piece networks on 5×5 grids requiring full-chain calculation before your very first move.</p>
+                            <div class="lab-vol-actions"><span class="lab-vol-price">€5</span><a href="https://editorialcalf.gumroad.com" target="_blank" rel="noopener" class="btn-secondary">Digital Edition</a></div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </main>
+        <footer><p>&copy; 2026 Editorial CALF. All rights reserved.</p></footer>
+    </div>
+
+    <script src="data/solitaire_sample.js?v=20261212f"></script>
+    <script src="js/solitaire-chess.js?v=20261212f"></script>
+</body>
+</html>
