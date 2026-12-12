@@ -31,7 +31,58 @@ class TableroPuzle {
         this._timers = [];
 
         this._bindClickHandlers();
+        this._bindTouchGuard();
         this._bindResize();
+    }
+
+    _bindTouchGuard() {
+        const el = document.getElementById(this.elementId);
+        if (!el) return;
+        if (this._onTouchMove) el.removeEventListener('touchmove', this._onTouchMove);
+        if (this._onTouchStart) el.removeEventListener('touchstart', this._onTouchStart);
+        if (this._onTouchEnd) el.removeEventListener('touchend', this._onTouchEnd);
+
+        this._touchInfo = null;
+
+        this._onTouchStart = (e) => {
+            if (!e.touches || e.touches.length !== 1) return;
+            const sqEl = e.target.closest('.square-55d63');
+            if (!sqEl) return;
+            const t = e.touches[0];
+            this._touchInfo = {
+                x: t.clientX,
+                y: t.clientY,
+                sq: sqEl.getAttribute('data-square'),
+                time: Date.now()
+            };
+        };
+
+        // Evita que la pantalla haga scroll en móvil al arrastrar una pieza sobre el tablero
+        this._onTouchMove = (e) => {
+            if (e.cancelable) {
+                e.preventDefault();
+            }
+        };
+
+        // Soporta toque rápido (tap-to-move) en iOS/Android aunque chessboard.js capture touchstart
+        this._onTouchEnd = (e) => {
+            if (!this._touchInfo || !e.changedTouches || e.changedTouches.length !== 1) return;
+            const t = e.changedTouches[0];
+            const dx = Math.abs(t.clientX - this._touchInfo.x);
+            const dy = Math.abs(t.clientY - this._touchInfo.y);
+            const dt = Date.now() - this._touchInfo.time;
+            const sq = this._touchInfo.sq;
+            this._touchInfo = null;
+
+            if (dx <= 12 && dy <= 12 && dt <= 350 && sq && !this.bloqueado && !this.terminado && this.chess) {
+                this._lastTouchTap = Date.now();
+                this._manejarClicCasilla(sq);
+            }
+        };
+
+        el.addEventListener('touchstart', this._onTouchStart, { passive: true });
+        el.addEventListener('touchmove', this._onTouchMove, { passive: false });
+        el.addEventListener('touchend', this._onTouchEnd, { passive: true });
     }
 
     _programar(fn, ms) {
@@ -60,6 +111,7 @@ class TableroPuzle {
         const $el = $(`#${this.elementId}`);
         $el.off('click.tableropuzle');
         $el.on('click.tableropuzle', '.square-55d63', (e) => {
+            if (this._lastTouchTap && Date.now() - this._lastTouchTap < 400) return;
             if (this.bloqueado || this.terminado || !this.chess) return;
             const sq = $(e.currentTarget).attr('data-square');
             if (!sq) return;
@@ -169,6 +221,7 @@ class TableroPuzle {
         }
         this.board = Chessboard(this.elementId, config);
         this._bindClickHandlers();
+        this._bindTouchGuard();
 
         this._programar(() => {
             this._ejecutarMovimientoRival(0, true);
@@ -358,6 +411,12 @@ class TableroPuzle {
     destroy() {
         this._limpiarTimers();
         window.removeEventListener('resize', this._onResize);
+        const el = document.getElementById(this.elementId);
+        if (el) {
+            if (this._onTouchStart) el.removeEventListener('touchstart', this._onTouchStart);
+            if (this._onTouchMove) el.removeEventListener('touchmove', this._onTouchMove);
+            if (this._onTouchEnd) el.removeEventListener('touchend', this._onTouchEnd);
+        }
         $(`#${this.elementId}`).off('click.tableropuzle');
         if (this.board && typeof this.board.destroy === 'function') {
             this.board.destroy();
