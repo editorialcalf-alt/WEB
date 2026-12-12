@@ -7,6 +7,7 @@
 const CALF_TIENDA_CONFIG = {
     // URL principal de tu tienda en Gumroad
     gumroadTiendaUrl: "https://editorialcalf.gumroad.com",
+    gumroadLaberintos: "https://editorialcalf.gumroad.com/l/laberintos-ajedrez",
 
     // Enlaces por apertura (usados automáticamente en libro.html y lectores.html)
     gumroadPorApertura: {
