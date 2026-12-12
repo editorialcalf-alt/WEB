@@ -228,50 +228,98 @@
     font-family: 'Playfair Display', serif;
 }
 
-/* --- BOTÓN DE COMPRA --- */
-.cta-container {
+/* --- BOTONES DE COMPRA (AMAZON PAPEL + GUMROAD DIGITAL) --- */
+.cta-botones-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+    align-items: start;
+}
+
+.cta-card {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
-    margin-bottom: 2rem;
+    gap: 0.45rem;
+}
+
+.btn-comprar,
+.btn-gumroad {
+    min-height: 58px;
 }
 
 .btn-comprar {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.7rem;
+    gap: 0.6rem;
     background: linear-gradient(135deg, var(--gold) 0%, #a6824a 100%);
     color: var(--text-dark);
-    padding: 1.2rem 2.5rem;
+    padding: 1.1rem 1.5rem;
     border: none;
     border-radius: 8px;
     text-decoration: none;
-    font-size: 1.1rem;
+    font-size: 1rem;
+    font-family: inherit;
     font-weight: 700;
     cursor: pointer;
     transition: all 0.3s ease;
-    letter-spacing: 0.5px;
-    box-shadow: 0 10px 25px rgba(184, 149, 106, 0.2);
-    width: fit-content;
+    letter-spacing: 0.3px;
+    box-shadow: 0 10px 24px rgba(184, 149, 106, 0.22);
+    width: 100%;
+    text-align: center;
 }
 
 .btn-comprar:hover:not(:disabled) {
     transform: translateY(-3px);
-    box-shadow: 0 15px 35px rgba(184, 149, 106, 0.3);
+    box-shadow: 0 14px 30px rgba(184, 149, 106, 0.34);
 }
 
 .btn-comprar:disabled {
-    opacity: 0.6;
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.btn-gumroad {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: #fff;
+    padding: 1.1rem 1.5rem;
+    border: 2px solid var(--gold);
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 1rem;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    letter-spacing: 0.3px;
+    box-shadow: 0 10px 24px rgba(42, 63, 53, 0.2);
+    width: 100%;
+    text-align: center;
+}
+
+.btn-gumroad:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgba(42, 63, 53, 0.32);
+    background: linear-gradient(135deg, #324c40 0%, var(--primary) 100%);
+}
+
+.btn-gumroad:disabled {
+    opacity: 0.72;
     cursor: not-allowed;
 }
 
 .cta-subtext {
-    font-size: 0.85rem;
+    font-size: 0.8rem;
     color: var(--text-light);
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.4rem;
+    line-height: 1.4;
 }
 
 /* --- RECOMENDACIONES --- */
@@ -416,7 +464,12 @@
         grid-template-columns: 1fr 1fr;
     }
 
-    .btn-comprar {
+    .cta-botones-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .btn-comprar,
+    .btn-gumroad {
         width: 100%;
     }
 }

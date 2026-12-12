@@ -21,6 +21,10 @@ window.addEventListener('load', () => {
         const totalProblemas = libros.reduce((sum, l) => sum + (l.problemas || 0), 0);
         const nivelMinimo = libros[0]?.nivel || 'Variable';
         const nivelMaximo = libros[libros.length - 1]?.nivel || 'Variable';
+        const linkGumroadSerie = typeof obtenerLinkGumroadSerie === 'function' ? obtenerLinkGumroadSerie(serieEncontrada.id) : '';
+        const accionDigitalHTML = linkGumroadSerie
+            ? `<a href="${linkGumroadSerie}" class="btn-primary" target="_blank" rel="noopener">⚡ Ver Pack Digital en Gumroad</a>`
+            : `<button class="btn-secondary" disabled>⚡ Pack Digital interactivo (Próximamente en Gumroad)</button>`;
 
         contenedor.innerHTML = `
             <div class="header-serie">
@@ -39,6 +43,10 @@ window.addEventListener('load', () => {
                         <span class="stat-label">📊 Rango de Niveles</span>
                         <span class="stat-valor">${nivelMinimo} → ${nivelMaximo}</span>
                     </div>
+                </div>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 1.5rem;">
+                    ${accionDigitalHTML}
+                    <a href="problemas.html?apertura=${encodeURIComponent(serieEncontrada.nombre)}" class="btn-secondary">♟ Practicar problemas gratis de ${serieEncontrada.nombre}</a>
                 </div>
             </div>
 

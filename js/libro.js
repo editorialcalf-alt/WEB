@@ -56,18 +56,32 @@ window.addEventListener('load', async () => {
     const iconoPieza = obtenerPiezaPorElo(libroEncontrado.elo, libroEncontrado.nivel);
     const claseFondo = obtenerClaseFondo(libroEncontrado.apertura);
     const tieneLinkCompra = libroEncontrado.link && libroEncontrado.link !== '#';
+    const linkGumroad = typeof obtenerLinkGumroadLibro === 'function' ? obtenerLinkGumroadLibro(libroEncontrado) : '';
     const eloTexto = libroEncontrado.elo && libroEncontrado.elo !== '-' ? libroEncontrado.elo : 'Variable';
     const paginasTexto = libroEncontrado.paginas ? libroEncontrado.paginas : 'Por determinar';
     const problemasTexto = libroEncontrado.problemas ? libroEncontrado.problemas : 'Variable';
 
-    const btnCompraHTML = tieneLinkCompra
-        ? `<div class="cta-container">
-               <a href="${libroEncontrado.link}" class="btn-comprar" target="_blank" rel="noopener">🛒 Comprar en Amazon</a>
-               <span class="cta-subtext">🔒 Pago seguro y envío gestionado por Amazon</span>
+    const btnAmazonHTML = tieneLinkCompra
+        ? `<div class="cta-card">
+               <a href="${libroEncontrado.link}" class="btn-comprar" target="_blank" rel="noopener">📖 Comprar en papel (Amazon)</a>
+               <span class="cta-subtext">🔒 Tapa blanda · Pago y envío gestionado por Amazon</span>
            </div>`
-        : `<div class="cta-container">
+        : `<div class="cta-card">
                <button class="btn-comprar proximamente" disabled>⏳ Próximamente en Amazon</button>
+               <span class="cta-subtext">📖 Edición en tapa blanda en preparación</span>
            </div>`;
+
+    const btnGumroadHTML = linkGumroad
+        ? `<div class="cta-card">
+               <a href="${linkGumroad}" class="btn-gumroad" target="_blank" rel="noopener">⚡ Pack Digital Interactivo (Gumroad)</a>
+               <span class="cta-subtext">♟ Packs por nivel o serie completa · HTML offline + PGN</span>
+           </div>`
+        : `<div class="cta-card">
+               <button class="btn-gumroad" disabled>⚡ Versión digital (Pronto en Gumroad)</button>
+               <span class="cta-subtext">♟ Edición digital interactiva en preparación</span>
+           </div>`;
+
+    const btnCompraHTML = `<div class="cta-botones-grid">${btnAmazonHTML}${btnGumroadHTML}</div>`;
 
     // Buscar el puzle de muestra más cercano al ELO y apertura del libro
     let datosPuzle = null;

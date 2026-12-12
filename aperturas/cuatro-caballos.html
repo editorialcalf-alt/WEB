@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Problemas y Puzles de la Apertura Cuatro Caballos | Editorial CALF</title>
+    <meta name="description" content="Practica ejercicios de táctica de la Apertura Cuatro Caballos (ELO 300 a 2700) en tablero interactivo y descubre la colección completa de libros CALF.">
+    <link rel="canonical" href="https://editorialcalf-alt.github.io/WEB/aperturas/cuatro-caballos.html">
+    <meta property="og:title" content="Problemas y Puzles de la Apertura Cuatro Caballos | Editorial CALF">
+    <meta property="og:description" content="Practica ejercicios de táctica de la Apertura Cuatro Caballos (ELO 300 a 2700) en tablero interactivo y descubre la colección completa de libros CALF.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://editorialcalf-alt.github.io/WEB/aperturas/cuatro-caballos.html">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/entrenamiento.css">
+    <link rel="stylesheet" href="../css/apertura-seo.css">
+</head>
+<body data-apertura="Cuatro Caballos" data-serie="cuatro-caballos">
+
+    <aside class="sidebar">
+        <div class="logo-container">
+            <a href="../index.html" class="logo-link">
+                <div class="logo-text">CALF</div>
+                <div class="logo-subtitle">Editorial de Ajedrez</div>
+            </a>
+        </div>
+
+        <nav class="nav-tabs">
+            <a href="../index.html?tab=inicio" class="tab-btn">Inicio</a>
+            <a href="../index.html?tab=catalogo" class="tab-btn active">Catálogo</a>
+            <a href="../test.html" class="tab-btn">
+                <span>Test de Nivel</span>
+                <span class="nav-badge">Nuevo</span>
+            </a>
+            <a href="../problemas.html" class="tab-btn">
+                <span>Problemas Gratis</span>
+                <span class="nav-badge">Gratis</span>
+            </a>
+        </nav>
+    </aside>
+
+    <div class="main-content">
+        <div class="container">
+            <section class="apertura-hero tablero-bg bg-cuatro-caballos">
+                <h1>Problemas de Ajedrez: Cuatro Caballos</h1>
+                <p>La Apertura de los Cuatro Caballos (1.e4 e5 2.Cf3 Cc6 3.Cc3 Cf6) parece tranquila y simétrica, pero castiga cualquier imprecisión con golpes tácticos inmediatos en el centro y sobre las casillas f7 y f2.</p>
+                <div class="apertura-cta-row">
+                    <a href="../problemas.html?apertura=Cuatro%20Caballos" class="btn-primary">♟ Entrenar Cuatro Caballos gratis</a>
+                    <a href="../test.html?apertura=Cuatro%20Caballos" class="btn-secondary">🎯 Test de Nivel (Cuatro Caballos)</a>
+                    <a id="btn-apertura-gumroad" href="#" target="_blank" rel="noopener" class="btn-secondary">⚡ Versión Digital (Gumroad)</a>
+                </div>
+            </section>
+
+            <section class="apertura-contenido-grid">
+                <article class="panel-card">
+                    <h2>Patrones tácticos clave en Cuatro Caballos</h2>
+                    <p>Entrenar posiciones reales de tu apertura te permite reconocer en segundos los motivos tácticos que se repiten partida tras partida:</p>
+                    <ul class="patrones-lista">
+                        <li><strong>El truco del tenedor central (Cxe5 / Cxe4):</strong> sacrificios temporales de caballo seguidos de d4 (o d5) recuperando la pieza con ventaja.</li>
+                        <li><strong>Clavadas con Ab5 y Ag5:</strong> explotación del caballo de c6 y del punto f6 cuando el rival copia jugadas sin calcular.</li>
+                        <li><strong>Ataques rápidos a f7 y c7:</strong> incursiones de caballo a d5 y combinaciones tácticas sobre el rey sin enrocar.</li>
+                        <li><strong>Apertura de líneas centrales:</strong> rupturas con d4 que activan torres y alfiles contra piezas mal coordinadas.</li>
+                    </ul>
+                </article>
+
+                <div class="board-card">
+                    <div style="font-family: 'Playfair Display', serif; color: var(--primary); font-weight: 700; font-size: 1.15rem; margin-bottom: 0.8rem;">
+                        Prueba un puzle real de Cuatro Caballos
+                    </div>
+                    <div id="tablero-apertura" class="tablero-wrapper"></div>
+                    <div id="apertura-feedback" class="feedback-banner" style="margin-top: 0.9rem;">
+                        <span>Cargando posición de Cuatro Caballos...</span>
+                    </div>
+                    <div class="acciones-grid" style="margin-top: 0.85rem;">
+                        <button id="btn-apertura-pista" class="btn-secondary">💡 Pista</button>
+                        <button id="btn-apertura-otro" class="btn-primary">Otro puzle →</button>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2>Libros de puzles de Cuatro Caballos por nivel</h2>
+                <p>Elige el volumen adaptado a tu franja de ELO en papel (Amazon) o en versión digital interactiva (Gumroad).</p>
+                <div id="apertura-libros-grid" class="grid-libros"></div>
+            </section>
+
+            <section class="guias-links-box">
+                <strong style="color: var(--primary); font-size: 0.9rem;">Explora otras guías tácticas por apertura:</strong>
+                <div class="guias-links-grid">
+                    <a href="sistema-londres.html" class="guia-chip">Sistema Londres</a>
+                    <a href="siciliana.html" class="guia-chip">Siciliana</a>
+                    <a href="defensa-caro-kann.html" class="guia-chip">Defensa Caro-Kann</a>
+                    <a href="gambito-de-dama.html" class="guia-chip">Gambito de Dama</a>
+                    <a href="italiana.html" class="guia-chip">Italiana</a>
+                    <a href="ruy-lopez.html" class="guia-chip">Ruy López</a>
+                </div>
+            </section>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 Editorial CALF. Todos los derechos reservados.</p>
+        </footer>
+    </div>
+
+    <script src="../base_de_datos.js"></script>
+    <script src="../js/config-tienda.js"></script>
+    <script src="../posiciones/puzles_data.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/puzles-data.js"></script>
+    <script src="../js/tablero-puzle.js"></script>
+    <script src="../js/apertura-seo.js"></script>
+</body>
+</html>

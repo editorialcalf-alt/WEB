@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Problemas y Puzles de la Defensa Siciliana | Entrenamiento CALF</title>
+    <meta name="description" content="Domina los patrones tácticos de la Defensa Siciliana con problemas interactivos gratis y libros ordenados por ELO (de 300 a 2700) en papel y digital.">
+    <link rel="canonical" href="https://editorialcalf-alt.github.io/WEB/aperturas/siciliana.html">
+    <meta property="og:title" content="Problemas y Puzles de la Defensa Siciliana | Entrenamiento CALF">
+    <meta property="og:description" content="Domina los patrones tácticos de la Defensa Siciliana con problemas interactivos gratis y libros ordenados por ELO (de 300 a 2700) en papel y digital.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://editorialcalf-alt.github.io/WEB/aperturas/siciliana.html">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/entrenamiento.css">
+    <link rel="stylesheet" href="../css/apertura-seo.css">
+</head>
+<body data-apertura="Siciliana" data-serie="siciliana">
+
+    <aside class="sidebar">
+        <div class="logo-container">
+            <a href="../index.html" class="logo-link">
+                <div class="logo-text">CALF</div>
+                <div class="logo-subtitle">Editorial de Ajedrez</div>
+            </a>
+        </div>
+
+        <nav class="nav-tabs">
+            <a href="../index.html?tab=inicio" class="tab-btn">Inicio</a>
+            <a href="../index.html?tab=catalogo" class="tab-btn active">Catálogo</a>
+            <a href="../test.html" class="tab-btn">
+                <span>Test de Nivel</span>
+                <span class="nav-badge">Nuevo</span>
+            </a>
+            <a href="../problemas.html" class="tab-btn">
+                <span>Problemas Gratis</span>
+                <span class="nav-badge">Gratis</span>
+            </a>
+        </nav>
+    </aside>
+
+    <div class="main-content">
+        <div class="container">
+            <section class="apertura-hero tablero-bg bg-siciliana">
+                <h1>Problemas de Ajedrez: Siciliana</h1>
+                <p>La Defensa Siciliana (1.e4 c5) es el campo de batalla táctico por excelencia. Sus estructuras asimétricas generan carreras de ataque en flancos opuestos y sacrificios temáticos que deciden partidas en pocas jugadas.</p>
+                <div class="apertura-cta-row">
+                    <a href="../problemas.html?apertura=Siciliana" class="btn-primary">♟ Entrenar Siciliana gratis</a>
+                    <a href="../test.html?apertura=Siciliana" class="btn-secondary">🎯 Test de Nivel (Siciliana)</a>
+                    <a id="btn-apertura-gumroad" href="#" target="_blank" rel="noopener" class="btn-secondary">⚡ Versión Digital (Gumroad)</a>
+                </div>
+            </section>
+
+            <section class="apertura-contenido-grid">
+                <article class="panel-card">
+                    <h2>Patrones tácticos clave en Siciliana</h2>
+                    <p>Entrenar posiciones reales de tu apertura te permite reconocer en segundos los motivos tácticos que se repiten partida tras partida:</p>
+                    <ul class="patrones-lista">
+                        <li><strong>Sacrificios en d5, e6 y f5:</strong> demolición típica del escudo negro cuando el rey permanece en el centro o en e8.</li>
+                        <li><strong>Contrajuego en la columna c:</strong> sacrificios de calidad (Txc3) para destrozar el enroque largo blanco y activar la dama negra.</li>
+                        <li><strong>Saltos tácticos a d5 y f5:</strong> horquillas, desviaciones y ataques descubiertos aprovechando la debilidad de las casillas centrales.</li>
+                        <li><strong>Enroques opuestos:</strong> ataques directos al rey donde el cálculo preciso de cada tiempo y jaque marca la diferencia.</li>
+                    </ul>
+                </article>
+
+                <div class="board-card">
+                    <div style="font-family: 'Playfair Display', serif; color: var(--primary); font-weight: 700; font-size: 1.15rem; margin-bottom: 0.8rem;">
+                        Prueba un puzle real de Siciliana
+                    </div>
+                    <div id="tablero-apertura" class="tablero-wrapper"></div>
+                    <div id="apertura-feedback" class="feedback-banner" style="margin-top: 0.9rem;">
+                        <span>Cargando posición de Siciliana...</span>
+                    </div>
+                    <div class="acciones-grid" style="margin-top: 0.85rem;">
+                        <button id="btn-apertura-pista" class="btn-secondary">💡 Pista</button>
+                        <button id="btn-apertura-otro" class="btn-primary">Otro puzle →</button>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2>Libros de puzles de Siciliana por nivel</h2>
+                <p>Elige el volumen adaptado a tu franja de ELO en papel (Amazon) o en versión digital interactiva (Gumroad).</p>
+                <div id="apertura-libros-grid" class="grid-libros"></div>
+            </section>
+
+            <section class="guias-links-box">
+                <strong style="color: var(--primary); font-size: 0.9rem;">Explora otras guías tácticas por apertura:</strong>
+                <div class="guias-links-grid">
+                    <a href="sistema-londres.html" class="guia-chip">Sistema Londres</a>
+                    <a href="cuatro-caballos.html" class="guia-chip">Cuatro Caballos</a>
+                    <a href="defensa-caro-kann.html" class="guia-chip">Defensa Caro-Kann</a>
+                    <a href="gambito-de-dama.html" class="guia-chip">Gambito de Dama</a>
+                    <a href="italiana.html" class="guia-chip">Italiana</a>
+                    <a href="ruy-lopez.html" class="guia-chip">Ruy López</a>
+                </div>
+            </section>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 Editorial CALF. Todos los derechos reservados.</p>
+        </footer>
+    </div>
+
+    <script src="../base_de_datos.js"></script>
+    <script src="../js/config-tienda.js"></script>
+    <script src="../posiciones/puzles_data.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/puzles-data.js"></script>
+    <script src="../js/tablero-puzle.js"></script>
+    <script src="../js/apertura-seo.js"></script>
+</body>
+</html>

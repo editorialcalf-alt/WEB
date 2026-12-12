@@ -244,6 +244,14 @@ function iniciarTest() {
 }
 
 window.addEventListener('load', async () => {
+    // Preseleccionar apertura si viene en la URL (?apertura=Siciliana)
+    const params = new URLSearchParams(window.location.search);
+    const aperturaParam = params.get('apertura');
+    const selApertura = document.getElementById('test-apertura');
+    if (aperturaParam && selApertura && [...selApertura.options].some(o => o.value === aperturaParam)) {
+        selApertura.value = aperturaParam;
+    }
+
     // Selector de nivel inicial
     document.querySelectorAll('#selector-nivel-inicial .nivel-opcion').forEach(btn => {
         btn.addEventListener('click', () => {

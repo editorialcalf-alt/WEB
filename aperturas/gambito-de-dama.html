@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Problemas y Puzles del Gambito de Dama | Editorial CALF</title>
+    <meta name="description" content="Resuelve puzles tácticos del Gambito de Dama (Aceptado y Rehusado) gratis en tablero interactivo y explora la colección CALF de 300 a 2700 ELO.">
+    <link rel="canonical" href="https://editorialcalf-alt.github.io/WEB/aperturas/gambito-de-dama.html">
+    <meta property="og:title" content="Problemas y Puzles del Gambito de Dama | Editorial CALF">
+    <meta property="og:description" content="Resuelve puzles tácticos del Gambito de Dama (Aceptado y Rehusado) gratis en tablero interactivo y explora la colección CALF de 300 a 2700 ELO.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://editorialcalf-alt.github.io/WEB/aperturas/gambito-de-dama.html">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/entrenamiento.css">
+    <link rel="stylesheet" href="../css/apertura-seo.css">
+</head>
+<body data-apertura="Gambito de Dama" data-serie="gambito-dama">
+
+    <aside class="sidebar">
+        <div class="logo-container">
+            <a href="../index.html" class="logo-link">
+                <div class="logo-text">CALF</div>
+                <div class="logo-subtitle">Editorial de Ajedrez</div>
+            </a>
+        </div>
+
+        <nav class="nav-tabs">
+            <a href="../index.html?tab=inicio" class="tab-btn">Inicio</a>
+            <a href="../index.html?tab=catalogo" class="tab-btn active">Catálogo</a>
+            <a href="../test.html" class="tab-btn">
+                <span>Test de Nivel</span>
+                <span class="nav-badge">Nuevo</span>
+            </a>
+            <a href="../problemas.html" class="tab-btn">
+                <span>Problemas Gratis</span>
+                <span class="nav-badge">Gratis</span>
+            </a>
+        </nav>
+    </aside>
+
+    <div class="main-content">
+        <div class="container">
+            <section class="apertura-hero tablero-bg bg-gambito-dama">
+                <h1>Problemas de Ajedrez: Gambito de Dama</h1>
+                <p>El Gambito de Dama (1.d4 d5 2.c4) es una de las aperturas más clásicas y respetadas del ajedrez. Bajo su apariencia estratégica esconde recursos tácticos constantes alrededor de la columna c, la clavada en g5 y la casilla c7.</p>
+                <div class="apertura-cta-row">
+                    <a href="../problemas.html?apertura=Gambito%20de%20Dama" class="btn-primary">♟ Entrenar Gambito de Dama gratis</a>
+                    <a href="../test.html?apertura=Gambito%20de%20Dama" class="btn-secondary">🎯 Test de Nivel (Gambito de Dama)</a>
+                    <a id="btn-apertura-gumroad" href="#" target="_blank" rel="noopener" class="btn-secondary">⚡ Versión Digital (Gumroad)</a>
+                </div>
+            </section>
+
+            <section class="apertura-contenido-grid">
+                <article class="panel-card">
+                    <h2>Patrones tácticos clave en Gambito de Dama</h2>
+                    <p>Entrenar posiciones reales de tu apertura te permite reconocer en segundos los motivos tácticos que se repiten partida tras partida:</p>
+                    <ul class="patrones-lista">
+                        <li><strong>La clavada en g5 (Ag5):</strong> golpes tácticos sobre d5 y f6, incluyendo el clásico truco de la descubierta en b4/a4.</li>
+                        <li><strong>Presión sobre la columna c y c7:</strong> incursiones de torre y caballo aprovechando peones colgantes o aislados.</li>
+                        <li><strong>Celadas del Gambito Aceptado:</strong> castigo inmediato cuando las negras intentan aferrarse al peón de c4 con b5.</li>
+                        <li><strong>Rupturas centrales con e4 y ataques al enroque:</strong> transiciones repentinas de ventaja posicional a ataque de mate.</li>
+                    </ul>
+                </article>
+
+                <div class="board-card">
+                    <div style="font-family: 'Playfair Display', serif; color: var(--primary); font-weight: 700; font-size: 1.15rem; margin-bottom: 0.8rem;">
+                        Prueba un puzle real de Gambito de Dama
+                    </div>
+                    <div id="tablero-apertura" class="tablero-wrapper"></div>
+                    <div id="apertura-feedback" class="feedback-banner" style="margin-top: 0.9rem;">
+                        <span>Cargando posición de Gambito de Dama...</span>
+                    </div>
+                    <div class="acciones-grid" style="margin-top: 0.85rem;">
+                        <button id="btn-apertura-pista" class="btn-secondary">💡 Pista</button>
+                        <button id="btn-apertura-otro" class="btn-primary">Otro puzle →</button>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2>Libros de puzles de Gambito de Dama por nivel</h2>
+                <p>Elige el volumen adaptado a tu franja de ELO en papel (Amazon) o en versión digital interactiva (Gumroad).</p>
+                <div id="apertura-libros-grid" class="grid-libros"></div>
+            </section>
+
+            <section class="guias-links-box">
+                <strong style="color: var(--primary); font-size: 0.9rem;">Explora otras guías tácticas por apertura:</strong>
+                <div class="guias-links-grid">
+                    <a href="sistema-londres.html" class="guia-chip">Sistema Londres</a>
+                    <a href="cuatro-caballos.html" class="guia-chip">Cuatro Caballos</a>
+                    <a href="siciliana.html" class="guia-chip">Siciliana</a>
+                    <a href="defensa-caro-kann.html" class="guia-chip">Defensa Caro-Kann</a>
+                    <a href="italiana.html" class="guia-chip">Italiana</a>
+                    <a href="ruy-lopez.html" class="guia-chip">Ruy López</a>
+                </div>
+            </section>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 Editorial CALF. Todos los derechos reservados.</p>
+        </footer>
+    </div>
+
+    <script src="../base_de_datos.js"></script>
+    <script src="../js/config-tienda.js"></script>
+    <script src="../posiciones/puzles_data.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/puzles-data.js"></script>
+    <script src="../js/tablero-puzle.js"></script>
+    <script src="../js/apertura-seo.js"></script>
+</body>
+</html>
