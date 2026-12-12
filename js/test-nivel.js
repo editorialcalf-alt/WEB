@@ -117,7 +117,7 @@ function finalizarPreguntaActual(acertado, puntajeParcial = 0) {
     if (!acertado) {
         btnSolucion.classList.remove('oculto');
         btnSolucion.disabled = false;
-        btnSolucion.textContent = '👁️ Ver solución';
+        btnSolucion.textContent = 'Ver solución';
         btnSiguiente.classList.remove('btn-full');
     } else {
         btnSolucion.classList.add('oculto');
@@ -225,7 +225,7 @@ function iniciarTest() {
                 mostrarFeedbackTest('¡Buena jugada! Sigue calculando...', 'El rival responde, completa la secuencia.', 'correcto');
             },
             onResuelto: () => {
-                mostrarFeedbackTest('¡Excelente! Problema resuelto 🎯', 'Has encontrado la secuencia ganadora.', 'correcto');
+                mostrarFeedbackTest('¡Excelente! Problema resuelto', 'Has encontrado la secuencia ganadora.', 'correcto');
                 finalizarPreguntaActual(true);
             },
             onError: ({ aciertosPrevios }) => {

@@ -247,8 +247,8 @@ function generarTarjetaLibroHTML(libro, textoEloPrefijo = 'ELO', prefijoRuta = '
 
     const accionesHTML = linkGumroad
         ? `<div class="tarjeta-acciones">
-               <a href="${hrefFicha}" class="btn-card-ficha">📖 Ver ficha</a>
-               <a href="${linkGumroad}" class="btn-card-gumroad" target="_blank" rel="noopener">⚡ Digital</a>
+               <a href="${hrefFicha}" class="btn-card-ficha">Ver ficha</a>
+               <a href="${linkGumroad}" class="btn-card-gumroad" target="_blank" rel="noopener">Digital</a>
            </div>`
         : '';
 

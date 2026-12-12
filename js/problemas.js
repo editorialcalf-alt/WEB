@@ -181,7 +181,7 @@ function cargarSiguientePuzle() {
 
     document.getElementById('btn-prob-pista').disabled = false;
     document.getElementById('btn-prob-solucion').disabled = false;
-    document.getElementById('btn-prob-solucion').textContent = '👁️ Ver solución';
+    document.getElementById('btn-prob-solucion').textContent = 'Ver solución';
 
     mostrarFeedbackProb('Observa la jugada del rival...', 'Encuentra la mejor continuación táctica.');
     actualizarLibroRelacionado(puzle);
@@ -219,7 +219,7 @@ window.addEventListener('load', async () => {
         onResuelto: ({ errores }) => {
             const limpio = errores === 0 && !estadoProb.pistaUsada && !estadoProb.solucionMostrada;
             mostrarFeedbackProb(
-                '¡Problema resuelto! 🎯',
+                '¡Problema resuelto!',
                 limpio ? 'Impecable, a la primera y sin pistas.' : 'Buen trabajo. Pulsa "Siguiente" para otro reto.',
                 'correcto'
             );
@@ -296,13 +296,13 @@ window.addEventListener('load', async () => {
         mostrarTemasProb(estadoProb.actual);
         if (pista.nivel === 1) {
             mostrarFeedbackProb(
-                `💡 Pista: mueve la pieza en ${pista.from.toUpperCase()}`,
+                `Pista: mueve la pieza en ${pista.from.toUpperCase()}`,
                 'Pulsa "Pista" otra vez si quieres ver también la casilla de destino.',
                 'pista'
             );
         } else {
             mostrarFeedbackProb(
-                `💡 Jugada sugerida: ${pista.from.toUpperCase()} → ${pista.to.toUpperCase()}`,
+                `Jugada sugerida: ${pista.from.toUpperCase()} → ${pista.to.toUpperCase()}`,
                 'Haz el movimiento en el tablero para continuar.',
                 'pista'
             );
@@ -334,7 +334,7 @@ window.addEventListener('load', async () => {
         estadoProb.pistaUsada = false;
         document.getElementById('btn-prob-pista').disabled = false;
         document.getElementById('btn-prob-solucion').disabled = false;
-        document.getElementById('btn-prob-solucion').textContent = '👁️ Ver solución';
+        document.getElementById('btn-prob-solucion').textContent = 'Ver solución';
         mostrarFeedbackProb('Reiniciando posición...', 'Observa la jugada del rival.');
         estadoProb.tablero.reiniciar();
     });

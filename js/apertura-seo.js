@@ -20,7 +20,7 @@ window.addEventListener('load', async () => {
         const link = obtenerLinkGumroadSerie(serieId);
         if (link) {
             btnGumroad.href = link;
-            btnGumroad.textContent = '⚡ Versión Digital (Gumroad)';
+            btnGumroad.textContent = 'Versión Digital (Gumroad)';
         } else {
             btnGumroad.classList.add('oculto');
         }
@@ -49,7 +49,7 @@ window.addEventListener('load', async () => {
             },
             onResuelto: () => {
                 feedbackEl.className = 'feedback-banner correcto';
-                feedbackEl.innerHTML = `<span>¡Puzle resuelto! 🎯</span><span class="feedback-sub">Prueba otro ejercicio o abre el entrenador completo.</span>`;
+                feedbackEl.innerHTML = `<span>¡Puzle resuelto!</span><span class="feedback-sub">Prueba otro ejercicio o abre el entrenador completo.</span>`;
             },
             onError: () => {
                 feedbackEl.className = 'feedback-banner error';
@@ -64,8 +64,8 @@ window.addEventListener('load', async () => {
             if (!p) return;
             feedbackEl.className = 'feedback-banner pista';
             feedbackEl.innerHTML = p.nivel === 1
-                ? `<span>💡 Pista: mueve la pieza en ${p.from.toUpperCase()}</span>`
-                : `<span>💡 Jugada: ${p.from.toUpperCase()} → ${p.to.toUpperCase()}</span>`;
+                ? `<span>Pista: mueve la pieza en ${p.from.toUpperCase()}</span>`
+                : `<span>Jugada: ${p.from.toUpperCase()} → ${p.to.toUpperCase()}</span>`;
         });
 
         btnOtro.addEventListener('click', () => {

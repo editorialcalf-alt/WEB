@@ -42,7 +42,7 @@ window.addEventListener('load', async () => {
         contenedor.innerHTML = `
             <div class="container-detalles">
                 <div style="grid-column: 1/-1; text-align: center; padding: 3rem;">
-                    <h1 style="font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--primary); margin-bottom: 1rem;">📚 Libro no encontrado</h1>
+                    <h1 style="font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--primary); margin-bottom: 1rem;">Libro no encontrado</h1>
                     <p style="color: var(--text-light); margin-bottom: 2rem;">Lo sentimos, no pudimos encontrar el libro que buscas. Vuelve al catálogo e intenta de nuevo.</p>
                     <a href="index.html?tab=catalogo" class="btn-comprar" style="background: var(--primary); color: white;">← Volver al Catálogo</a>
                 </div>
@@ -63,22 +63,22 @@ window.addEventListener('load', async () => {
 
     const btnAmazonHTML = tieneLinkCompra
         ? `<div class="cta-card">
-               <a href="${libroEncontrado.link}" class="btn-comprar" target="_blank" rel="noopener">📖 Comprar en papel (Amazon)</a>
-               <span class="cta-subtext">🔒 Tapa blanda · Pago y envío gestionado por Amazon</span>
+               <a href="${libroEncontrado.link}" class="btn-comprar" target="_blank" rel="noopener">Comprar en papel (Amazon)</a>
+               <span class="cta-subtext">Tapa blanda · Pago y envío gestionado por Amazon</span>
            </div>`
         : `<div class="cta-card">
-               <button class="btn-comprar proximamente" disabled>⏳ Próximamente en Amazon</button>
-               <span class="cta-subtext">📖 Edición en tapa blanda en preparación</span>
+               <button class="btn-comprar proximamente" disabled>Próximamente en Amazon</button>
+               <span class="cta-subtext">Edición en tapa blanda en preparación</span>
            </div>`;
 
     const btnGumroadHTML = linkGumroad
         ? `<div class="cta-card">
-               <a href="${linkGumroad}" class="btn-gumroad" target="_blank" rel="noopener">⚡ Pack Digital Interactivo (Gumroad)</a>
-               <span class="cta-subtext">♟ Packs por nivel o serie completa · HTML offline + PGN</span>
+               <a href="${linkGumroad}" class="btn-gumroad" target="_blank" rel="noopener">Pack Digital (Gumroad)</a>
+               <span class="cta-subtext">Packs por nivel o serie completa · HTML offline + PGN</span>
            </div>`
         : `<div class="cta-card">
-               <button class="btn-gumroad" disabled>⚡ Versión digital (Pronto en Gumroad)</button>
-               <span class="cta-subtext">♟ Edición digital interactiva en preparación</span>
+               <button class="btn-gumroad" disabled>Versión digital (Pronto en Gumroad)</button>
+               <span class="cta-subtext">Edición digital interactiva en preparación</span>
            </div>`;
 
     const btnCompraHTML = `<div class="cta-botones-grid">${btnAmazonHTML}${btnGumroadHTML}</div>`;
@@ -157,19 +157,19 @@ window.addEventListener('load', async () => {
 
                 <div class="datos-tecnicos">
                     <div class="dato-item">
-                        <span class="dato-label">🎯 Nivel</span>
+                        <span class="dato-label">Nivel</span>
                         <span class="dato-valor">${libroEncontrado.nivel}</span>
                     </div>
                     <div class="dato-item">
-                        <span class="dato-label">📈 ELO Sugerido</span>
+                        <span class="dato-label">ELO Sugerido</span>
                         <span class="dato-valor">${eloTexto}</span>
                     </div>
                     <div class="dato-item">
-                        <span class="dato-label">📖 Páginas</span>
+                        <span class="dato-label">Páginas</span>
                         <span class="dato-valor">${paginasTexto}</span>
                     </div>
                     <div class="dato-item">
-                        <span class="dato-label">🧩 Ejercicios</span>
+                        <span class="dato-label">Ejercicios</span>
                         <span class="dato-valor">${problemasTexto}</span>
                     </div>
                 </div>
@@ -178,7 +178,7 @@ window.addEventListener('load', async () => {
 
                 <div style="margin-top: 0.5rem;">
                     <a href="problemas.html?apertura=${encodeURIComponent(libroEncontrado.apertura)}" class="btn-secondary">
-                        ♟ Practicar más problemas gratis de ${libroEncontrado.apertura}
+                        Practicar más problemas gratis de ${libroEncontrado.apertura}
                     </a>
                 </div>
             </div>
@@ -202,7 +202,7 @@ window.addEventListener('load', async () => {
                 feedbackEl.className = 'feedback-texto feedback-correcto';
             },
             onResuelto: () => {
-                feedbackEl.innerText = '¡Puzle completado! 🎯';
+                feedbackEl.innerText = '¡Puzle completado!';
                 feedbackEl.className = 'feedback-texto feedback-correcto';
                 btnReintentar.style.display = 'block';
             },
