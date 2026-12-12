@@ -239,22 +239,35 @@ function recomendarLibrosPorElo(eloEstimado, aperturaPreferida = 'todas', maxLib
     return ordenados.slice(0, maxLibros);
 }
 
-function generarTarjetaLibroHTML(libro, textoEloPrefijo = 'ELO') {
+function generarTarjetaLibroHTML(libro, textoEloPrefijo = 'ELO', prefijoRuta = '') {
     const iconoPieza = obtenerPiezaPorElo(libro.elo, libro.nivel);
     const claseFondo = obtenerClaseFondo(libro.apertura);
+    const linkGumroad = libro.linkGumroad || (typeof obtenerLinkGumroadLibro === 'function' ? obtenerLinkGumroadLibro(libro) : '');
+    const hrefFicha = `${prefijoRuta}libro.html?id=${libro.id}`;
+
+    const accionesHTML = linkGumroad
+        ? `<div class="tarjeta-acciones">
+               <a href="${hrefFicha}" class="btn-card-ficha">📖 Ver ficha</a>
+               <a href="${linkGumroad}" class="btn-card-gumroad" target="_blank" rel="noopener">⚡ Digital</a>
+           </div>`
+        : '';
+
     return `
-        <a href="libro.html?id=${libro.id}" class="tarjeta-libro">
-            <div class="tarjeta-portada tablero-bg ${claseFondo}">
-                <div class="pieza-ajedrez">${iconoPieza}</div>
-            </div>
-            <div class="tarjeta-info">
-                <h3>${libro.titulo}</h3>
-                <div class="etiquetas">
-                    <span class="badge badge-apertura">${libro.apertura}</span>
-                    <span class="badge badge-nivel">${libro.nivel}</span>
-                    ${libro.elo && libro.elo !== '-' ? `<span class="badge badge-elo">${textoEloPrefijo} ${libro.elo}</span>` : ''}
+        <div class="tarjeta-libro">
+            <a href="${hrefFicha}" class="tarjeta-enlace-ficha">
+                <div class="tarjeta-portada tablero-bg ${claseFondo}">
+                    <div class="pieza-ajedrez">${iconoPieza}</div>
                 </div>
-            </div>
-        </a>
+                <div class="tarjeta-info">
+                    <h3>${libro.titulo}</h3>
+                    <div class="etiquetas">
+                        <span class="badge badge-apertura">${libro.apertura}</span>
+                        <span class="badge badge-nivel">${libro.nivel}</span>
+                        ${libro.elo && libro.elo !== '-' ? `<span class="badge badge-elo">${textoEloPrefijo} ${libro.elo}</span>` : ''}
+                    </div>
+                </div>
+            </a>
+            ${accionesHTML}
+        </div>
     `;
 }

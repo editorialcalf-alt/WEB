@@ -325,6 +325,60 @@ p {
     border-color: rgba(184, 149, 106, 0.45);
 }
 
+.tarjeta-enlace-ficha {
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.tarjeta-acciones {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.45rem;
+    padding: 0 1rem 1rem;
+    background: rgba(201, 169, 97, 0.03);
+}
+
+.btn-card-ficha,
+.btn-card-gumroad {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    padding: 0.5rem 0.4rem;
+    border-radius: 5px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-decoration: none;
+    text-align: center;
+    transition: all 0.2s ease;
+    line-height: 1.2;
+}
+
+.btn-card-ficha {
+    background: var(--cream);
+    color: var(--primary);
+    border: 1px solid var(--border);
+}
+
+.btn-card-ficha:hover {
+    border-color: var(--gold);
+    background: rgba(184, 149, 106, 0.12);
+}
+
+.btn-card-gumroad {
+    background: var(--primary);
+    color: #fff;
+    border: 1px solid var(--gold);
+}
+
+.btn-card-gumroad:hover {
+    background: var(--primary-dark);
+    color: var(--accent);
+}
+
 .tarjeta-portada {
     height: 160px;
     display: flex;

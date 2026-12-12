@@ -7,29 +7,11 @@ window.addEventListener('load', async () => {
     const serieId = document.body.dataset.serie;
     if (!apertura) return;
 
-    // 1. Pintar los volúmenes de esta apertura (con ruta ../libro.html)
+    // 1. Pintar los volúmenes de esta apertura (con ruta ../libro.html y botón directo a Gumroad)
     const gridEl = document.getElementById('apertura-libros-grid');
     if (gridEl && typeof catalogoLibros !== 'undefined') {
         const libros = catalogoLibros.filter(l => l.apertura === apertura);
-        gridEl.innerHTML = libros.map(libro => {
-            const iconoPieza = obtenerPiezaPorElo(libro.elo, libro.nivel);
-            const claseFondo = obtenerClaseFondo(libro.apertura);
-            return `
-                <a href="../libro.html?id=${libro.id}" class="tarjeta-libro">
-                    <div class="tarjeta-portada tablero-bg ${claseFondo}">
-                        <div class="pieza-ajedrez">${iconoPieza}</div>
-                    </div>
-                    <div class="tarjeta-info">
-                        <h3>${libro.titulo}</h3>
-                        <div class="etiquetas">
-                            <span class="badge badge-apertura">${libro.apertura}</span>
-                            <span class="badge badge-nivel">${libro.nivel}</span>
-                            ${libro.elo && libro.elo !== '-' ? `<span class="badge badge-elo">ELO ${libro.elo}</span>` : ''}
-                        </div>
-                    </div>
-                </a>
-            `;
-        }).join('');
+        gridEl.innerHTML = libros.map(libro => generarTarjetaLibroHTML(libro, 'ELO', '../')).join('');
     }
 
     // 2. Botón opcional de Pack Digital Gumroad
