@@ -11,6 +11,14 @@ const CALF_TIENDA_CONFIG = {
     gumroadSolitario: "https://editorialcalf.gumroad.com/l/ajedrez-solitario",
     gumroadVision: "https://editorialcalf.gumroad.com/l/vision-a-ciegas",
     gumroadRecorridos: "https://editorialcalf.gumroad.com/l/recorridos-caballo",
+    gumroadEN: {
+        chessMazes: "https://editorialcalf.gumroad.com/l/chess-mazes",
+        solitaireChess: "https://editorialcalf.gumroad.com/l/solitaire-chess",
+        blindfoldChess: "https://editorialcalf.gumroad.com/l/blindfold-chess",
+        knightsTour: "https://editorialcalf.gumroad.com/l/knights-tour",
+        londonSystem: "https://editorialcalf.gumroad.com/l/london-system",
+        caroKann: "https://editorialcalf.gumroad.com/l/caro-kann-en"
+    },
 
     // Enlaces por apertura (usados automáticamente en libro.html y lectores.html)
     gumroadPorApertura: {
