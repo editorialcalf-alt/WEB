@@ -17,7 +17,8 @@ const CALF_TIENDA_CONFIG = {
         blindfoldChess: "https://editorialcalf.gumroad.com/l/blindfold-chess",
         knightsTour: "https://editorialcalf.gumroad.com/l/knights-tour",
         londonSystem: "https://editorialcalf.gumroad.com/l/london-system",
-        caroKann: "https://editorialcalf.gumroad.com/l/caro-kann-en"
+        caroKann: "https://editorialcalf.gumroad.com/l/caro-kann-en",
+        queensGambit: "https://editorialcalf.gumroad.com/l/queens-gambit"
     },
 
     // Enlaces por apertura (usados automáticamente en libro.html y lectores.html)

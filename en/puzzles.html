@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Chess Puzzles by Opening &amp; ELO | Editorial CALF</title>
+    <meta name="description" content="Practice 1,300+ free chess puzzles filtered by opening (London System, Sicilian, Caro-Kann, Queen's Gambit, Italian, Ruy Lopez) and ELO rating with hints and animated solutions.">
+    <link rel="canonical" href="https://editorialcalf-alt.github.io/WEB/en/puzzles.html">
+    <link rel="alternate" hreflang="es" href="https://editorialcalf-alt.github.io/WEB/problemas.html">
+    <link rel="alternate" hreflang="en" href="https://editorialcalf-alt.github.io/WEB/en/puzzles.html">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.css">
+    <link rel="stylesheet" href="../css/base.css?v=20261213b">
+    <link rel="stylesheet" href="../css/entrenamiento.css?v=20261213b">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="logo-container">
+            <a href="index.html" class="logo-link">
+                <div class="logo-text">CALF</div>
+                <div class="logo-subtitle">Chess Publisher</div>
+            </a>
+            <div class="lang-switch" aria-label="Language">
+                <a href="../problemas.html" class="lang-pill">ES</a>
+                <a href="puzzles.html" class="lang-pill active">EN</a>
+            </div>
+        </div>
+
+        <nav class="nav-tabs">
+            <a href="index.html" class="tab-btn">Home</a>
+            <a href="catalog.html" class="tab-btn">Catalog</a>
+            <a href="test.html" class="tab-btn">
+                <span>Level Test</span>
+                <span class="nav-badge">New</span>
+            </a>
+            <a href="puzzles.html" class="tab-btn active">
+                <span>Free Puzzles</span>
+                <span class="nav-badge">Free</span>
+            </a>
+            <a href="games.html" class="tab-btn">
+                <span>Games &amp; Workbooks</span>
+                <span class="nav-badge">New</span>
+            </a>
+            <a href="https://editorialcalf.gumroad.com" target="_blank" rel="noopener" class="tab-btn">Digital Store</a>
+        </nav>
+    </aside>
+
+    <div class="main-content">
+        <div class="container">
+            <header class="page-header">
+                <h2>Free Chess Puzzles by Opening</h2>
+                <p>Train unlimited tactical patterns filtered by your opening repertoire and ELO band. Use hints when stuck or replay the full animated solution.</p>
+            </header>
+
+            <section class="panel-card filtros-entrenamiento">
+                <div class="campo-grupo">
+                    <label for="filtro-prob-apertura">Opening</label>
+                    <select id="filtro-prob-apertura" class="campo-select">
+                        <option value="todas">All Openings</option>
+                    </select>
+                </div>
+
+                <div class="campo-grupo">
+                    <label for="filtro-prob-elo">Difficulty (ELO)</label>
+                    <select id="filtro-prob-elo" class="campo-select">
+                        <option value="todos">All Levels</option>
+                        <option value="300-599">300 - 599 (Beginner)</option>
+                        <option value="600-899">600 - 899 (Beginner)</option>
+                        <option value="900-1199">900 - 1199 (Beginner)</option>
+                        <option value="1200-1499">1200 - 1499 (Intermediate)</option>
+                        <option value="1500-1799">1500 - 1799 (Intermediate)</option>
+                        <option value="1800-2099">1800 - 2099 (Intermediate)</option>
+                        <option value="2100-2399">2100 - 2399 (Advanced)</option>
+                        <option value="2400-2699">2400 - 2699 (Advanced)</option>
+                        <option value="2700+">2700+ (Master)</option>
+                    </select>
+                </div>
+
+                <div id="contador-puzles" class="contador-disponibles">Loading...</div>
+            </section>
+
+            <section class="workspace-puzle">
+                <div class="board-card">
+                    <div class="board-topbar">
+                        <div class="turno-pill">
+                            <span id="prob-turno-dot" class="turno-dot blancas"></span>
+                            <span id="prob-turno-texto">Loading...</span>
+                        </div>
+                        <div class="meta-badges">
+                            <span id="prob-badge-apertura" class="badge badge-apertura">Opening</span>
+                            <span id="prob-badge-elo" class="badge badge-elo">ELO ---</span>
+                        </div>
+                    </div>
+
+                    <div id="tablero-problemas" class="tablero-wrapper"></div>
+
+                    <div class="board-footer-info">
+                        <span id="prob-variante">Loading position...</span>
+                        <span>Drag or click to move</span>
+                    </div>
+                </div>
+
+                <div class="side-panel">
+                    <div class="panel-card">
+                        <div id="prob-feedback" class="feedback-banner">
+                            <span>Loading puzzle database...</span>
+                        </div>
+                        <div id="prob-temas" class="temas-lista oculto"></div>
+                        <div class="acciones-grid" style="margin-top: 1.25rem;">
+                            <button id="btn-prob-pista" class="btn-secondary">Hint</button>
+                            <button id="btn-prob-solucion" class="btn-secondary">Show solution</button>
+                            <button id="btn-prob-reintentar" class="btn-secondary">Retry</button>
+                            <button id="btn-prob-siguiente" class="btn-primary">Next →</button>
+                        </div>
+                    </div>
+
+                    <div class="panel-card" style="padding: 1.25rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.85rem;">
+                            <span style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.8px; font-weight: 700; color: var(--primary);">Your progress</span>
+                            <a href="test.html" style="font-size: 0.8rem; color: var(--gold-dark); font-weight: 600; text-decoration: none;">Not sure of your ELO? Take the Test →</a>
+                        </div>
+                        <div class="stats-mini-grid">
+                            <div class="stat-mini">
+                                <div id="stat-resueltos" class="stat-mini-num">0</div>
+                                <div class="stat-mini-label">Solved</div>
+                            </div>
+                            <div class="stat-mini">
+                                <div id="stat-racha" class="stat-mini-num">0</div>
+                                <div class="stat-mini-label">Streak</div>
+                            </div>
+                            <div class="stat-mini">
+                                <div id="stat-mejor" class="stat-mini-num">0</div>
+                                <div class="stat-mini-label">Best streak</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="caja-libro-relacionado" class="panel-card oculto" style="padding: 1.25rem;">
+                        <div style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.8px; font-weight: 700; color: var(--text-light); margin-bottom: 0.75rem;">
+                            Want to train more from this opening?
+                        </div>
+                        <div id="contenido-libro-relacionado"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 Editorial CALF. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="../posiciones/puzles_data.js?v=20261213b"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+    <script src="../js/utils.js?v=20261213b"></script>
+    <script src="../js/puzles-data.js?v=20261213b"></script>
+    <script src="../js/tablero-puzle.js?v=20261213b"></script>
+    <script src="js/en-catalog-data.js?v=20261213b"></script>
+    <script src="js/free-puzzles.js?v=20261213b"></script>
+</body>
+</html>

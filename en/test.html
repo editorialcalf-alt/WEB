@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Chess Level Test | Estimate Your Tactical ELO - Editorial CALF</title>
+    <meta name="description" content="Take our free 10-puzzle adaptive chess level test. Estimate your tactical ELO in under 5 minutes and get personalized training recommendations.">
+    <link rel="canonical" href="https://editorialcalf-alt.github.io/WEB/en/test.html">
+    <link rel="alternate" hreflang="es" href="https://editorialcalf-alt.github.io/WEB/test.html">
+    <link rel="alternate" hreflang="en" href="https://editorialcalf-alt.github.io/WEB/en/test.html">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.css">
+    <link rel="stylesheet" href="../css/base.css?v=20261213b">
+    <link rel="stylesheet" href="../css/entrenamiento.css?v=20261213b">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="logo-container">
+            <a href="index.html" class="logo-link">
+                <div class="logo-text">CALF</div>
+                <div class="logo-subtitle">Chess Publisher</div>
+            </a>
+            <div class="lang-switch" aria-label="Language">
+                <a href="../test.html" class="lang-pill">ES</a>
+                <a href="test.html" class="lang-pill active">EN</a>
+            </div>
+        </div>
+
+        <nav class="nav-tabs">
+            <a href="index.html" class="tab-btn">Home</a>
+            <a href="catalog.html" class="tab-btn">Catalog</a>
+            <a href="test.html" class="tab-btn active">
+                <span>Level Test</span>
+                <span class="nav-badge">New</span>
+            </a>
+            <a href="puzzles.html" class="tab-btn">
+                <span>Free Puzzles</span>
+                <span class="nav-badge">Free</span>
+            </a>
+            <a href="games.html" class="tab-btn">
+                <span>Games &amp; Workbooks</span>
+                <span class="nav-badge">New</span>
+            </a>
+            <a href="https://editorialcalf.gumroad.com" target="_blank" rel="noopener" class="tab-btn">Digital Store</a>
+        </nav>
+    </aside>
+
+    <div class="main-content">
+        <div class="container">
+            <header class="page-header">
+                <h2>Tactical Level Test</h2>
+                <p>Solve 10 adaptive puzzles. Difficulty automatically adjusts after every position to estimate your tactical ELO and recommend the right Editorial CALF collection for you.</p>
+            </header>
+
+            <!-- PHASE 1: INTRO -->
+            <section id="vista-intro" class="test-intro-grid">
+                <div class="panel-card">
+                    <h3 style="font-family: 'Playfair Display', serif; color: var(--primary); font-size: 1.45rem; margin-bottom: 0.75rem;">How the test works</h3>
+                    <p>In under 5 minutes we evaluate your tactical accuracy using real positions from tournament and online games.</p>
+                    <ul class="test-features">
+                        <li><strong>10 adaptive puzzles:</strong> solve one and difficulty climbs; miss one and it adjusts downward.</li>
+                        <li><strong>One attempt per puzzle:</strong> calculate carefully before moving — drag pieces or click square-to-square.</li>
+                        <li><strong>Instant feedback:</strong> replay the exact winning line and see the tactical motifs after each puzzle.</li>
+                        <li><strong>Personalized recommendation:</strong> finish to receive your estimated ELO and tailored training collections.</li>
+                    </ul>
+                </div>
+
+                <div class="panel-card">
+                    <h3 style="font-family: 'Playfair Display', serif; color: var(--primary); font-size: 1.45rem; margin-bottom: 1.25rem;">Configure your test</h3>
+
+                    <div class="campo-grupo" style="margin-bottom: 1.25rem;">
+                        <label for="test-apertura">Opening focus</label>
+                        <select id="test-apertura" class="campo-select">
+                            <option value="todas">All Openings (Recommended)</option>
+                            <option value="Sistema Londres">London System</option>
+                            <option value="Cuatro Caballos">Four Knights Game</option>
+                            <option value="Siciliana">Sicilian Defense</option>
+                            <option value="Defensa Caro-Kann">Caro-Kann Defense</option>
+                            <option value="Gambito de Dama">Queen's Gambit</option>
+                            <option value="Italiana">Italian Game</option>
+                            <option value="Ruy López">Ruy Lopez</option>
+                        </select>
+                    </div>
+
+                    <div class="campo-grupo" style="margin-bottom: 1.5rem;">
+                        <label>Approximate starting level</label>
+                        <div class="nivel-selector" id="selector-nivel-inicial">
+                            <button type="button" class="nivel-opcion" data-elo="900">
+                                <strong>Beginner</strong>
+                                <span>~900 ELO</span>
+                            </button>
+                            <button type="button" class="nivel-opcion active" data-elo="1400">
+                                <strong>Intermediate</strong>
+                                <span>~1400 ELO</span>
+                            </button>
+                            <button type="button" class="nivel-opcion" data-elo="1900">
+                                <strong>Advanced</strong>
+                                <span>~1900 ELO</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button id="btn-iniciar-test" class="btn-primary" style="width: 100%;" disabled>Loading puzzle database...</button>
+                    <p id="estado-carga-test" style="font-size: 0.82rem; margin: 0.75rem 0 0; text-align: center;"></p>
+                </div>
+            </section>
+
+            <!-- PHASE 2: ACTIVE TEST -->
+            <section id="vista-test" class="oculto">
+                <div class="test-progreso-card">
+                    <div class="test-progreso-top">
+                        <span id="test-contador">Puzzle 1 of 10</span>
+                        <span id="test-aciertos-live">0 solved</span>
+                    </div>
+                    <div class="progreso-barra">
+                        <div id="test-barra-relleno" class="progreso-relleno" style="width: 10%;"></div>
+                    </div>
+                    <div id="test-pasos-dots" class="pasos-dots"></div>
+                </div>
+
+                <div class="workspace-puzle">
+                    <div class="board-card">
+                        <div class="board-topbar">
+                            <div class="turno-pill">
+                                <span id="test-turno-dot" class="turno-dot blancas"></span>
+                                <span id="test-turno-texto">Loading...</span>
+                            </div>
+                            <div class="meta-badges">
+                                <span id="test-badge-apertura" class="badge badge-apertura">Opening</span>
+                                <span id="test-badge-elo" class="badge badge-elo oculto">ELO ---</span>
+                            </div>
+                        </div>
+                        <div id="tablero-test" class="tablero-wrapper"></div>
+                        <div class="board-footer-info">
+                            <span id="test-variante">Preparing position...</span>
+                            <span>Drag or click to move</span>
+                        </div>
+                    </div>
+
+                    <div class="side-panel">
+                        <div class="panel-card">
+                            <div id="test-feedback" class="feedback-banner">
+                                <span>Watch your opponent's move and find the best reply.</span>
+                            </div>
+                            <div id="test-temas" class="temas-lista oculto"></div>
+                            <div class="acciones-grid" style="margin-top: 1.25rem;">
+                                <button id="btn-test-solucion" class="btn-secondary oculto">Show solution</button>
+                                <button id="btn-test-saltar" class="btn-secondary btn-full">Give up / Skip</button>
+                                <button id="btn-test-siguiente" class="btn-primary btn-full oculto">Next puzzle →</button>
+                            </div>
+                        </div>
+
+                        <div class="panel-card" style="padding: 1.25rem;">
+                            <div style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.8px; font-weight: 700; color: var(--primary); margin-bottom: 0.4rem;">
+                                Tactical Checklist
+                            </div>
+                            <p style="font-size: 0.88rem; margin: 0;">
+                                Before moving, always scan in order: <strong>checks, captures, and direct threats</strong>. Double-check your opponent's best defense.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PHASE 3: RESULTS -->
+            <section id="vista-resultados" class="oculto">
+                <div class="resultado-hero">
+                    <div class="resultado-emblema">
+                        <div id="res-pieza" class="pieza-ajedrez">♗</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1.5px; color: rgba(255,255,255,0.65); font-weight: 600;">
+                            Your Estimated Tactical ELO
+                        </div>
+                        <div id="res-elo" class="resultado-elo-num">1450 ELO</div>
+                        <h3 id="res-nivel-titulo">Intermediate Level</h3>
+                        <p id="res-descripcion"></p>
+                        <div class="resultado-badges">
+                            <span id="res-badge-franja" class="badge badge-nivel">Band 1200-1499</span>
+                            <span id="res-badge-aciertos" class="badge badge-elo">0 / 10 Solved</span>
+                        </div>
+                        <div class="resultado-acciones">
+                            <a id="btn-practicar-nivel" href="puzzles.html" class="btn-primary">Practice at My Level</a>
+                            <button id="btn-repetir-test" class="btn-secondary">Retake Test</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 2.5rem;">
+                    <h2>Recommended Collections for Your Level</h2>
+                    <p>Editorial CALF collections matched to your current tactical estimate.</p>
+                    <div id="res-libros-grid" class="grid-libros"></div>
+                </div>
+
+                <div class="panel-card">
+                    <h3 style="font-family: 'Playfair Display', serif; color: var(--primary); font-size: 1.35rem; margin-bottom: 0.35rem;">Breakdown of Your 10 Puzzles</h3>
+                    <p style="margin-bottom: 1rem;">Review the opening and rating of every exercise from your session.</p>
+                    <div id="res-desglose" class="desglose-lista"></div>
+                </div>
+            </section>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 Editorial CALF. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="../posiciones/puzles_data.js?v=20261213b"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+    <script src="../js/utils.js?v=20261213b"></script>
+    <script src="../js/puzles-data.js?v=20261213b"></script>
+    <script src="../js/tablero-puzle.js?v=20261213b"></script>
+    <script src="js/en-catalog-data.js?v=20261213b"></script>
+    <script src="js/level-test.js?v=20261213b"></script>
+</body>
+</html>
