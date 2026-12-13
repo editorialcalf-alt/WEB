@@ -76,7 +76,39 @@ const catalogoLibros = [
     { id: 48, titulo: "Puzles: Ruy López", apertura: "Ruy López", nivel: "Intermedio", elo: "1500-1800", paginas: 148, problemas: 720, descripcion: "148 páginas (296 caras) con 720 problemas. Colección de puzles de la apertura Ruy López.", link: "https://www.amazon.es/dp/B0HVKZD4XJ", linkGumroad: "https://editorialcalf.gumroad.com/l/ruy-lopez" },
     { id: 49, titulo: "Puzles: Ruy López", apertura: "Ruy López", nivel: "Intermedio", elo: "1800-2100", paginas: 148, problemas: 720, descripcion: "148 páginas (296 caras) con 720 problemas. Colección de puzles de la apertura Ruy López.", link: "https://www.amazon.es/dp/B0HVL3FFRJ", linkGumroad: "https://editorialcalf.gumroad.com/l/ruy-lopez" },
     { id: 50, titulo: "Puzles: Ruy López", apertura: "Ruy López", nivel: "Avanzado", elo: "2100-2400", paginas: 148, problemas: 720, descripcion: "148 páginas (296 caras) con 720 problemas. Colección de puzles de la apertura Ruy López.", link: "", linkGumroad: "https://editorialcalf.gumroad.com/l/ruy-lopez" },
-    { id: 51, titulo: "Puzles: Ruy López", apertura: "Ruy López", nivel: "Avanzado", elo: "2400-2700", paginas: 148, problemas: 720, descripcion: "148 páginas (296 caras) con 720 problemas. Colección de puzles de la apertura Ruy López.", link: "", linkGumroad: "https://editorialcalf.gumroad.com/l/ruy-lopez" }
+    { id: 51, titulo: "Puzles: Ruy López", apertura: "Ruy López", nivel: "Avanzado", elo: "2400-2700", paginas: 148, problemas: 720, descripcion: "148 páginas (296 caras) con 720 problemas. Colección de puzles de la apertura Ruy López.", link: "", linkGumroad: "https://editorialcalf.gumroad.com/l/ruy-lopez" },
+
+    // ==========================================
+    // LABERINTOS DE AJEDREZ (4 Volúmenes · 720 retos)
+    // ==========================================
+    { id: 52, titulo: "Laberintos del Caballo: Iniciación", apertura: "Laberintos de Ajedrez", nivel: "Principiante", elo: "0-800", paginas: 52, problemas: 180, descripcion: "Vol. 1 · Niños (6+ años) y principiantes. 180 laberintos progresivos de 3 a 5 jugadas para dominar el salto en L sin pisar casillas vigiladas.", link: "", linkGumroad: "https://editorialcalf.gumroad.com/l/laberintos-ajedrez", demoUrl: "laberintos.html" },
+    { id: 53, titulo: "Laberintos del Caballo: Nivel Club", apertura: "Laberintos de Ajedrez", nivel: "Intermedio", elo: "800-1500", paginas: 52, problemas: 180, descripcion: "Vol. 2 · 180 rutas profundas de caballo de 5 a 8 jugadas rodeando redes cruzadas de alfiles, torres y damas negras.", link: "", linkGumroad: "https://editorialcalf.gumroad.com/l/laberintos-ajedrez", demoUrl: "laberintos.html" },
+    { id: 54, titulo: "Laberintos de Torre y Alfil", apertura: "Laberintos de Ajedrez", nivel: "Intermedio", elo: "600-1400", paginas: 52, problemas: 180, descripcion: "Vol. 3 · 180 laberintos de largo alcance para entrenar columnas, filas, diagonales y rayos X sin regalar piezas.", link: "", linkGumroad: "https://editorialcalf.gumroad.com/l/laberintos-ajedrez", demoUrl: "laberintos.html" },
+    { id: 55, titulo: "Laberintos de Dama y Rey", apertura: "Laberintos de Ajedrez", nivel: "Avanzado", elo: "900-1800", paginas: 52, problemas: 180, descripcion: "Vol. 4 · 180 retos avanzados de escapes de rey bajo fuego cruzado y rutas precisas de dama (3 a 9 jugadas).", link: "", linkGumroad: "https://editorialcalf.gumroad.com/l/laberintos-ajedrez", demoUrl: "laberintos.html" },
+
+    // ==========================================
+    // AJEDREZ SOLITARIO (4 Volúmenes · 720 retos)
+    // ==========================================
+    { id: 56, titulo: "Ajedrez Solitario 4×4: Iniciación", apertura: "Ajedrez Solitario", nivel: "Principiante", elo: "0-800", paginas: 38, problemas: 180, descripcion: "Vol. 1 · Niños (7+ años) y principiantes. 180 cadenas de 3 capturas en tablero 4×4 hasta dejar una sola pieza.", link: "", linkGumroad: "https://editorialcalf.gumroad.com/l/ajedrez-solitario", demoUrl: "solitario.html" },
+    { id: 57, titulo: "Ajedrez Solitario 4×4: Intermedio", apertura: "Ajedrez Solitario", nivel: "Intermedio", elo: "800-1300", paginas: 38, problemas: 180, descripcion: "Vol. 2 · 180 secuencias de 5 piezas (4 capturas) en tablero 4×4 con ramas trampa verificadas.", link: "", linkGumroad: "https://editorialcalf.gumroad.com/l/ajedrez-solitario", demoUrl: "solitario.html" },
+    { id: 58, titulo: "Ajedrez Solitario 5×5: Nivel Club", apertura: "Ajedrez Solitario", nivel: "Intermedio", elo: "1100-1600", paginas: 38, problemas: 180, descripcion: "Vol. 3 · 180 retos en tablero 5×5 con 6 piezas y 5 capturas encadenadas para jugadores de club.", link: "", linkGumroad: "https://editorialcalf.gumroad.com/l/ajedrez-solitario", demoUrl: "solitario.html" },
+    { id: 59, titulo: "Ajedrez Solitario 5×5: Desafío Maestro", apertura: "Ajedrez Solitario", nivel: "Avanzado", elo: "1400-2000", paginas: 38, problemas: 180, descripcion: "Vol. 4 · 180 redes complejas de 7 piezas en 5×5 con múltiples caminos falsos que exigen cálculo profundo.", link: "", linkGumroad: "https://editorialcalf.gumroad.com/l/ajedrez-solitario", demoUrl: "solitario.html" },
+
+    // ==========================================
+    // VISIÓN A CIEGAS Y COORDENADAS (4 Volúmenes · 720 ejercicios)
+    // ==========================================
+    { id: 60, titulo: "Visión a Ciegas: Coordenadas y Colores", apertura: "Visión a Ciegas", nivel: "Principiante", elo: "0-900", paginas: 38, problemas: 180, descripcion: "Vol. 1 · Niños (6+ años) y principiantes. 180 ejercicios de color de casillas, geometría básica y simetría con tablero revelable.", link: "", linkGumroad: "https://editorialcalf.gumroad.com/l/vision-a-ciegas", demoUrl: "vision.html" },
+    { id: 61, titulo: "Visión a Ciegas: Diagonales y Rayos X", apertura: "Visión a Ciegas", nivel: "Intermedio", elo: "800-1400", paginas: 38, problemas: 180, descripcion: "Vol. 2 · 180 ejercicios de cruces de Alfil y Torre, puentes en 2 jugadas y grandes diagonales sin mirar el tablero.", link: "", linkGumroad: "https://editorialcalf.gumroad.com/l/vision-a-ciegas", demoUrl: "vision.html" },
+    { id: 62, titulo: "Visión a Ciegas: Saltos de Caballo", apertura: "Visión a Ciegas", nivel: "Intermedio", elo: "1000-1600", paginas: 38, problemas: 180, descripcion: "Vol. 3 · 180 ejercicios de ataques, saltos intermedios y distancias mínimas de caballo calculados en la mente.", link: "", linkGumroad: "https://editorialcalf.gumroad.com/l/vision-a-ciegas", demoUrl: "vision.html" },
+    { id: 63, titulo: "Visión a Ciegas: Ataques Invisibles", apertura: "Visión a Ciegas", nivel: "Avanzado", elo: "1300-2000", paginas: 38, problemas: 180, descripcion: "Vol. 4 · 180 retos avanzados de horquillas de caballo sin tablero, escapes de rey y ataques combinados.", link: "", linkGumroad: "https://editorialcalf.gumroad.com/l/vision-a-ciegas", demoUrl: "vision.html" },
+
+    // ==========================================
+    // RECORRIDOS DEL CABALLO (4 Volúmenes · 600 recorridos)
+    // ==========================================
+    { id: 64, titulo: "Recorridos del Caballo: Tableros 5×5", apertura: "Recorridos del Caballo", nivel: "Principiante", elo: "0-900", paginas: 60, problemas: 150, descripcion: "Vol. 1 · Niños (7+ años) y principiantes. 150 recorridos guiados de 25 casillas con pistas numeradas.", link: "", linkGumroad: "https://editorialcalf.gumroad.com/l/recorridos-caballo", demoUrl: "recorridos.html" },
+    { id: 65, titulo: "Recorridos del Caballo: Tableros 6×6", apertura: "Recorridos del Caballo", nivel: "Intermedio", elo: "800-1400", paginas: 60, problemas: 150, descripcion: "Vol. 2 · 150 recorridos de 36 casillas para entrenar planificación espacial y salto en L.", link: "", linkGumroad: "https://editorialcalf.gumroad.com/l/recorridos-caballo", demoUrl: "recorridos.html" },
+    { id: 66, titulo: "Recorridos del Caballo: Con Obstáculos", apertura: "Recorridos del Caballo", nivel: "Intermedio", elo: "1000-1600", paginas: 60, problemas: 150, descripcion: "Vol. 3 · 150 tableros 6×6 y 7×7 con casillas bloqueadas formando laberintos lógicos únicos.", link: "", linkGumroad: "https://editorialcalf.gumroad.com/l/recorridos-caballo", demoUrl: "recorridos.html" },
+    { id: 67, titulo: "Recorridos del Caballo: Clásico 8×8", apertura: "Recorridos del Caballo", nivel: "Avanzado", elo: "1200-2000", paginas: 60, problemas: 150, descripcion: "Vol. 4 · 150 recorridos completos en el tablero clásico de 64 casillas con casillas guía.", link: "", linkGumroad: "https://editorialcalf.gumroad.com/l/recorridos-caballo", demoUrl: "recorridos.html" }
 ];
 
 const series = [
@@ -134,6 +166,42 @@ const series = [
         descripcion: 'La apertura favorita de Kasparov. Serie completa de puzles ordenados por complejidad.',
         librosId: [44, 45, 46, 47, 48, 49, 50, 51],
         linkGumroad: 'https://editorialcalf.gumroad.com/l/ruy-lopez',
+        total: 0
+    },
+    {
+        id: 'laberintos-ajedrez',
+        nombre: 'Laberintos de Ajedrez',
+        descripcion: 'Entrena la visión de tablero sin memorizar aperturas: 4 volúmenes progresivos (720 laberintos) para niños 6+ y jugadores de club.',
+        librosId: [52, 53, 54, 55],
+        linkGumroad: 'https://editorialcalf.gumroad.com/l/laberintos-ajedrez',
+        demoUrl: 'laberintos.html',
+        total: 0
+    },
+    {
+        id: 'ajedrez-solitario',
+        nombre: 'Ajedrez Solitario (4×4 y 5×5)',
+        descripcion: 'Cada jugada es una captura hasta dejar una sola pieza. 4 volúmenes progresivos con 720 retos verificados.',
+        librosId: [56, 57, 58, 59],
+        linkGumroad: 'https://editorialcalf.gumroad.com/l/ajedrez-solitario',
+        demoUrl: 'solitario.html',
+        total: 0
+    },
+    {
+        id: 'vision-a-ciegas',
+        nombre: 'Visión a Ciegas y Coordenadas',
+        descripcion: 'Domina las 64 casillas en tu mente: colores, diagonales, saltos de caballo y ataques invisibles en 4 volúmenes (720 ejercicios).',
+        librosId: [60, 61, 62, 63],
+        linkGumroad: 'https://editorialcalf.gumroad.com/l/vision-a-ciegas',
+        demoUrl: 'vision.html',
+        total: 0
+    },
+    {
+        id: 'recorridos-caballo',
+        nombre: 'Recorridos del Caballo',
+        descripcion: 'Visita todas las casillas exactamente una vez con el salto en L. 4 volúmenes (600 recorridos de 5×5 a 8×8).',
+        librosId: [64, 65, 66, 67],
+        linkGumroad: 'https://editorialcalf.gumroad.com/l/recorridos-caballo',
+        demoUrl: 'recorridos.html',
         total: 0
     }
 ];

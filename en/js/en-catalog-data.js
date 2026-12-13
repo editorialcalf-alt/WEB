@@ -135,7 +135,7 @@ const EN_CATALOG_SERIES = [
         bgClass: "bg-siciliana",
         piece: "♖",
         desc: "Sharp asymmetrical attacks, opposite-side castling, and d5/e6 sacrifices across 9 progressive Sicilian Defense volumes.",
-        gumroadUrl: "https://editorialcalf.gumroad.com",
+        gumroadUrl: "https://editorialcalf.gumroad.com/l/sicilian-defense",
         practiceUrl: "puzzles.html?opening=Siciliana",
         price: "€7 / €19 Complete"
     },
@@ -281,3 +281,86 @@ function classifyEloEN(elo) {
         desc: "Sharp calculation and strong pattern recognition. Challenge yourself with our Advanced (2100–2999 ELO) opening volumes and Blindfold Invisible Attacks."
     };
 }
+
+// ==========================================
+// ALL 72 INDIVIDUAL ENGLISH BOOKS (56 Openings + 16 Games & Workbooks)
+// ==========================================
+const EN_CATALOG_BOOKS = (function () {
+    const books = [];
+    const addOpening = (collection, bgClass, gumroadUrl, practiceUrl, vols) => {
+        vols.forEach(([elo, level, puzzles]) => {
+            books.push({
+                title: `Chess Puzzles: ${collection}`,
+                collection,
+                level,
+                elo,
+                puzzles,
+                bgClass,
+                gumroadUrl,
+                practiceUrl,
+                actionLabel: "Practice Free"
+            });
+        });
+    };
+
+    const std9 = (pLast) => [
+        ["300-599", "Beginner", 720],
+        ["600-899", "Beginner", 720],
+        ["900-1199", "Beginner", 720],
+        ["1200-1499", "Intermediate", 720],
+        ["1500-1799", "Intermediate", 720],
+        ["1800-2099", "Intermediate", 720],
+        ["2100-2399", "Advanced", 720],
+        ["2400-2699", "Advanced", 720],
+        ["2700-2999", "Advanced", pLast]
+    ];
+
+    addOpening("London System", "bg-londres", "https://editorialcalf.gumroad.com/l/london-system", "puzzles.html?opening=Sistema+Londres", [
+        ["300-1199", "Beginner", 515],
+        ["1200-1799", "Intermediate", 631],
+        ["1800-2999", "Advanced", 365]
+    ]);
+    addOpening("Caro-Kann Defense", "bg-caro-kann", "https://editorialcalf.gumroad.com/l/caro-kann-en", "puzzles.html?opening=Defensa+Caro-Kann", std9(335));
+    addOpening("Queen's Gambit", "bg-gambito-dama", "https://editorialcalf.gumroad.com/l/queens-gambit", "puzzles.html?opening=Gambito+de+Dama", std9(254));
+    addOpening("Sicilian Defense", "bg-siciliana", "https://editorialcalf.gumroad.com/l/sicilian-defense", "puzzles.html?opening=Siciliana", std9(720));
+    addOpening("Italian Game", "bg-italiana", "https://editorialcalf.gumroad.com", "puzzles.html?opening=Italiana", std9(569));
+    addOpening("Ruy Lopez", "bg-ruy-lopez", "https://editorialcalf.gumroad.com", "puzzles.html?opening=Ruy+L%C3%B3pez", std9(195));
+    addOpening("Four Knights Game", "bg-cuatro-caballos", "https://editorialcalf.gumroad.com", "puzzles.html?opening=Cuatro+Caballos", [
+        ["300-599", "Beginner", 720],
+        ["600-899", "Beginner", 720],
+        ["900-1199", "Beginner", 720],
+        ["1200-1499", "Intermediate", 720],
+        ["1500-1799", "Intermediate", 720],
+        ["1800-2099", "Intermediate", 720],
+        ["2100-2399", "Advanced", 720],
+        ["2400-2699", "Advanced", 529]
+    ]);
+
+    // 16 Creative Games & Workbooks Volumes
+    const creative = [
+        ["Chess Mazes: Knight Beginner", "Chess Mazes", "Beginner", "0-800", 180, "bg-londres", "https://editorialcalf.gumroad.com/l/chess-mazes", "chess-mazes.html"],
+        ["Chess Mazes: Knight Club Level", "Chess Mazes", "Intermediate", "800-1500", 180, "bg-londres", "https://editorialcalf.gumroad.com/l/chess-mazes", "chess-mazes.html"],
+        ["Chess Mazes: Rook & Bishop", "Chess Mazes", "Intermediate", "600-1400", 180, "bg-londres", "https://editorialcalf.gumroad.com/l/chess-mazes", "chess-mazes.html"],
+        ["Chess Mazes: Queen & King", "Chess Mazes", "Advanced", "900-1800", 180, "bg-londres", "https://editorialcalf.gumroad.com/l/chess-mazes", "chess-mazes.html"],
+
+        ["Solitaire Chess 4×4: Beginner", "Solitaire Chess", "Beginner", "0-800", 180, "bg-gambito-dama", "https://editorialcalf.gumroad.com/l/solitaire-chess", "solitaire-chess.html"],
+        ["Solitaire Chess 4×4: Intermediate", "Solitaire Chess", "Intermediate", "800-1300", 180, "bg-gambito-dama", "https://editorialcalf.gumroad.com/l/solitaire-chess", "solitaire-chess.html"],
+        ["Solitaire Chess 5×5: Club Level", "Solitaire Chess", "Intermediate", "1100-1600", 180, "bg-gambito-dama", "https://editorialcalf.gumroad.com/l/solitaire-chess", "solitaire-chess.html"],
+        ["Solitaire Chess 5×5: Master Challenge", "Solitaire Chess", "Advanced", "1400-2000", 180, "bg-gambito-dama", "https://editorialcalf.gumroad.com/l/solitaire-chess", "solitaire-chess.html"],
+
+        ["Blindfold Chess: Coordinates & Colors", "Blindfold Chess", "Beginner", "0-900", 180, "bg-caro-kann", "https://editorialcalf.gumroad.com/l/blindfold-chess", "blindfold-chess.html"],
+        ["Blindfold Chess: Diagonals & X-Rays", "Blindfold Chess", "Intermediate", "800-1400", 180, "bg-caro-kann", "https://editorialcalf.gumroad.com/l/blindfold-chess", "blindfold-chess.html"],
+        ["Blindfold Chess: Knight Jumps", "Blindfold Chess", "Intermediate", "1000-1600", 180, "bg-caro-kann", "https://editorialcalf.gumroad.com/l/blindfold-chess", "blindfold-chess.html"],
+        ["Blindfold Chess: Invisible Attacks", "Blindfold Chess", "Advanced", "1300-2000", 180, "bg-caro-kann", "https://editorialcalf.gumroad.com/l/blindfold-chess", "blindfold-chess.html"],
+
+        ["Knight's Tour: 5×5 Beginner", "Knight's Tour", "Beginner", "0-900", 150, "bg-cuatro-caballos", "https://editorialcalf.gumroad.com/l/knights-tour", "knights-tour.html"],
+        ["Knight's Tour: 6×6 Intermediate", "Knight's Tour", "Intermediate", "800-1400", 150, "bg-cuatro-caballos", "https://editorialcalf.gumroad.com/l/knights-tour", "knights-tour.html"],
+        ["Knight's Tour: Obstacle Boards", "Knight's Tour", "Intermediate", "1000-1600", 150, "bg-cuatro-caballos", "https://editorialcalf.gumroad.com/l/knights-tour", "knights-tour.html"],
+        ["Knight's Tour: Classic 8×8", "Knight's Tour", "Advanced", "1200-2000", 150, "bg-cuatro-caballos", "https://editorialcalf.gumroad.com/l/knights-tour", "knights-tour.html"]
+    ];
+    creative.forEach(([title, collection, level, elo, puzzles, bgClass, gumroadUrl, practiceUrl]) => {
+        books.push({ title, collection, level, elo, puzzles, bgClass, gumroadUrl, practiceUrl, actionLabel: "Try Demo" });
+    });
+
+    return books;
+})();

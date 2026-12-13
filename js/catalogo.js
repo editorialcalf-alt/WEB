@@ -92,14 +92,17 @@ function filtrarResultados() {
             const aperturaSerie = primerLibro ? primerLibro.apertura : serie.nombre;
             const claseFondo = obtenerClaseFondo(aperturaSerie);
 
+            const hrefSerie = serie.demoUrl ? serie.demoUrl : `serie.html?id=${serie.id}`;
+            const piezaSerie = serie.demoUrl ? '♞' : '♚';
+
             return `
-                <a href="serie.html?id=${serie.id}" class="tarjeta-libro" style="border-color: var(--gold);">
+                <a href="${hrefSerie}" class="tarjeta-libro" style="border-color: var(--gold);">
                     <div class="tarjeta-portada tablero-bg ${claseFondo}">
-                        <div class="pieza-ajedrez" style="font-size: 4rem;">📚</div>
+                        <div class="pieza-ajedrez" style="font-size: 4rem;">${piezaSerie}</div>
                     </div>
                     <div class="tarjeta-info">
                         <h3>${serie.nombre}</h3>
-                        <p style="font-size: 0.8rem; margin-bottom: 1rem; flex: 1;">${serie.librosId.length} Volúmenes</p>
+                        <p style="font-size: 0.8rem; margin-bottom: 1rem; flex: 1;">${serie.librosId.length} Volúmenes · ${serie.total.toLocaleString()} retos</p>
                         <div class="etiquetas">
                             <span class="badge badge-apertura">${aperturaSerie}</span>
                             <span class="badge" style="background: var(--primary); color: white;">Serie Completa</span>

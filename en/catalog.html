@@ -4,14 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chess Books &amp; Interactive Workbooks Catalog | Editorial CALF</title>
-    <meta name="description" content="Explore Editorial CALF's complete English catalog: 7 Opening Chess Puzzle Series (37,900+ puzzles) and 4 Creative Chess Collections (Chess Mazes, Solitaire Chess, Blindfold &amp; Knight's Tour).">
+    <meta name="description" content="Explore Editorial CALF's complete English catalog: 56 Opening Chess Puzzle volumes and 16 Creative Chess Workbooks (Chess Mazes, Solitaire Chess, Blindfold &amp; Knight's Tour).">
     <link rel="canonical" href="https://editorialcalf-alt.github.io/WEB/en/catalog.html">
     <link rel="alternate" hreflang="es" href="https://editorialcalf-alt.github.io/WEB/">
     <link rel="alternate" hreflang="en" href="https://editorialcalf-alt.github.io/WEB/en/catalog.html">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/base.css?v=20261213b">
-    <link rel="stylesheet" href="../css/inicio-catalogo.css?v=20261213b">
-    <link rel="stylesheet" href="../css/juegos.css?v=20261213b">
+    <link rel="stylesheet" href="../css/base.css?v=20261213c">
+    <link rel="stylesheet" href="../css/inicio-catalogo.css?v=20261213c">
 </head>
 <body>
 
@@ -47,102 +46,166 @@
     </aside>
 
     <div class="main-content">
-        <main class="container">
-            <section class="hub-hero">
-                <span class="hub-kicker">Editorial CALF · Complete English Catalog</span>
-                <h1>Chess Books &amp; Offline Workbooks</h1>
-                <p class="hub-lead">
-                    Browse all 7 Opening Tactical Puzzle Series (56 volumes · 37,953 puzzles) and all 4 Creative Logic Collections (16 volumes · 2,760 challenges). Filter by category, level, or search term.
-                </p>
-            </section>
+        <main class="screen active">
+            <div class="container">
+                <h2>Chess Catalog</h2>
+                <p>Explore our 72 English volumes — organized by opening, creative collection, and ELO difficulty level.</p>
 
-            <div class="controles-catalogo" style="margin-bottom: 1.75rem;">
-                <div class="filtros-grid">
-                    <input type="text" id="en-search" class="input-busqueda" placeholder="Search opening, Chess Mazes, ELO...">
-                    <select id="en-filter-cat" class="select-filtro">
-                        <option value="all">All Categories (11 Series)</option>
-                        <option value="Opening Series">Opening Puzzle Series (7)</option>
-                        <option value="Games & Workbooks">Games &amp; Workbooks (4)</option>
-                    </select>
-                    <select id="en-filter-lvl" class="select-filtro">
-                        <option value="all">All Levels</option>
-                        <option value="Beginner">Beginner</option>
-                        <option value="Intermediate">Intermediate</option>
-                        <option value="Advanced">Advanced</option>
-                    </select>
+                <div class="controles-catalogo">
+                    <div class="toggle-vista">
+                        <button class="btn-vista active" id="en-btn-books" onclick="setEnView('books')">Individual Books</button>
+                        <button class="btn-vista" id="en-btn-series" onclick="setEnView('series')">Complete Series</button>
+                    </div>
+
+                    <div class="filtros-grid">
+                        <input type="text" id="en-search" class="input-busqueda" placeholder="Search by title, opening, ELO..." oninput="renderEnCatalog()">
+                        <select id="en-filter-col" class="select-filtro" onchange="renderEnCatalog()">
+                            <option value="all">All Collections</option>
+                        </select>
+                        <select id="en-filter-lvl" class="select-filtro" onchange="renderEnCatalog()">
+                            <option value="all">All Levels</option>
+                            <option value="Beginner">Beginner</option>
+                            <option value="Intermediate">Intermediate</option>
+                            <option value="Advanced">Advanced</option>
+                        </select>
+                    </div>
                 </div>
+
+                <div id="en-contenedor-libros" class="grid-libros"></div>
             </div>
 
-            <div id="en-catalog-grid" class="hub-grid"></div>
+            <footer>
+                <p>&copy; 2026 Editorial CALF. All rights reserved.</p>
+            </footer>
         </main>
-
-        <footer>
-            <p>&copy; 2026 Editorial CALF. All rights reserved.</p>
-        </footer>
     </div>
 
-    <script src="js/en-catalog-data.js?v=20261213b"></script>
+    <script src="../js/utils.js?v=20261213c"></script>
+    <script src="js/en-catalog-data.js?v=20261213c"></script>
     <script>
-    (function () {
-        const grid = document.getElementById("en-catalog-grid");
-        const qEl = document.getElementById("en-search");
-        const catEl = document.getElementById("en-filter-cat");
-        const lvlEl = document.getElementById("en-filter-lvl");
+    let enView = "books";
 
-        const HEAD_CLASS = {
-            "bg-londres": "c-lab",
-            "bg-gambito": "c-sol",
-            "bg-carokann": "c-vis",
-            "bg-caballos": "c-rec",
-            "bg-siciliana": "c-rec",
-            "bg-italiana": "c-lab",
-            "bg-ruylopez": "c-vis"
-        };
+    const EN_SERIES_BG = {
+        "bg-londres": "bg-londres",
+        "bg-carokann": "bg-caro-kann",
+        "bg-gambito": "bg-gambito-dama",
+        "bg-siciliana": "bg-siciliana",
+        "bg-italiana": "bg-italiana",
+        "bg-ruylopez": "bg-ruy-lopez",
+        "bg-caballos": "bg-cuatro-caballos"
+    };
 
-        function render() {
-            const q = (qEl.value || "").trim().toLowerCase();
-            const cat = catEl.value;
-            const lvl = lvlEl.value;
+    function getEnPiece(elo, level) {
+        const minE = parseInt(String(elo).split("-")[0], 10);
+        if (!isNaN(minE)) {
+            if (minE < 900) return "♟";
+            if (minE < 1500) return "♞";
+            if (minE < 1800) return "♝";
+            if (minE < 2100) return "♜";
+            if (minE < 2400) return "♛";
+            return "♚";
+        }
+        if (level === "Beginner") return "♟";
+        if (level === "Intermediate") return "♝";
+        return "♜";
+    }
 
-            const items = EN_CATALOG_SERIES.filter(s => {
-                if (cat !== "all" && s.category !== cat) return false;
-                if (lvl !== "all" && !s.levels.includes(lvl)) return false;
-                if (q && !(s.title + " " + s.desc + " " + s.category + " " + s.elo).toLowerCase().includes(q)) return false;
-                return true;
+    function setEnView(mode) {
+        enView = mode;
+        document.getElementById("en-btn-books").classList.toggle("active", mode === "books");
+        document.getElementById("en-btn-series").classList.toggle("active", mode === "series");
+        document.getElementById("en-filter-lvl").style.display = mode === "series" ? "none" : "block";
+        renderEnCatalog();
+    }
+
+    function initEnFilters() {
+        const sel = document.getElementById("en-filter-col");
+        const cols = [...new Set(EN_CATALOG_BOOKS.map(b => b.collection))].sort();
+        cols.forEach(c => {
+            const opt = document.createElement("option");
+            opt.value = c;
+            opt.textContent = c;
+            sel.appendChild(opt);
+        });
+    }
+
+    function renderEnCatalog() {
+        const q = (document.getElementById("en-search").value || "").trim().toLowerCase();
+        const col = document.getElementById("en-filter-col").value;
+        const lvl = document.getElementById("en-filter-lvl").value;
+        const wrap = document.getElementById("en-contenedor-libros");
+
+        if (enView === "books") {
+            let list = EN_CATALOG_BOOKS.filter(b => {
+                const okQ = !q || (b.title + " " + b.collection + " " + b.elo).toLowerCase().includes(q);
+                const okC = col === "all" || b.collection === col;
+                const okL = lvl === "all" || b.level === lvl;
+                return okQ && okC && okL;
             });
-
-            if (!items.length) {
-                grid.innerHTML = '<p style="color:var(--text-light);">No series match your search. Try clearing the filters.</p>';
+            if (!list.length) {
+                wrap.innerHTML = '<p style="grid-column: 1/-1; text-align: center;">No books match these filters.</p>';
                 return;
             }
-
-            grid.innerHTML = items.map(s => `
-                <article class="hub-card">
-                    <div class="hub-card-head ${HEAD_CLASS[s.bgClass] || "c-lab"}">
-                        <div class="hub-card-kicker">${s.category} · ${s.volumes} · ${s.puzzles}</div>
-                        <h2>${s.title}</h2>
-                    </div>
-                    <div class="hub-card-body">
-                        <div class="hub-tags">
-                            <span class="hub-tag">${s.elo}</span>
-                            <span class="hub-tag">${s.price}</span>
-                            <span class="hub-tag">100% Offline</span>
+            list = barajarArray(list);
+            wrap.innerHTML = list.map(b => `
+                <div class="tarjeta-libro">
+                    <a href="${b.practiceUrl}" class="tarjeta-enlace-ficha">
+                        <div class="tarjeta-portada tablero-bg ${b.bgClass}">
+                            <div class="pieza-ajedrez">${getEnPiece(b.elo, b.level)}</div>
                         </div>
-                        <p>${s.desc}</p>
-                        <div class="hub-actions">
-                            <a href="${s.practiceUrl}" class="btn-primary">Try Free Online</a>
-                            <a href="${s.gumroadUrl}" target="_blank" rel="noopener" class="btn-secondary">Digital Pack (Gumroad)</a>
+                        <div class="tarjeta-info">
+                            <h3>${b.title}</h3>
+                            <div class="etiquetas">
+                                <span class="badge badge-apertura">${b.collection}</span>
+                                <span class="badge badge-nivel">${b.level}</span>
+                                <span class="badge badge-elo">ELO ${b.elo}</span>
+                            </div>
                         </div>
+                    </a>
+                    <div class="tarjeta-acciones">
+                        <a href="${b.practiceUrl}" class="btn-card-ficha">${b.actionLabel}</a>
+                        <a href="${b.gumroadUrl}" class="btn-card-gumroad" target="_blank" rel="noopener">Digital</a>
                     </div>
-                </article>
+                </div>
+            `).join("");
+        } else {
+            let list = EN_CATALOG_SERIES.filter(s => {
+                const okQ = !q || (s.title + " " + s.category + " " + s.elo).toLowerCase().includes(q);
+                const okC = col === "all" || s.title.toLowerCase().includes(col.toLowerCase());
+                return okQ && okC;
+            });
+            if (!list.length) {
+                wrap.innerHTML = '<p style="grid-column: 1/-1; text-align: center;">No series match these filters.</p>';
+                return;
+            }
+            wrap.innerHTML = list.map(s => `
+                <div class="tarjeta-libro" style="border-color: var(--gold);">
+                    <a href="${s.practiceUrl}" class="tarjeta-enlace-ficha">
+                        <div class="tarjeta-portada tablero-bg ${EN_SERIES_BG[s.bgClass] || "bg-londres"}">
+                            <div class="pieza-ajedrez" style="font-size: 4rem;">${s.piece}</div>
+                        </div>
+                        <div class="tarjeta-info">
+                            <h3>${s.title}</h3>
+                            <p style="font-size: 0.8rem; margin-bottom: 0.85rem; flex: 1;">${s.volumes} · ${s.puzzles}</p>
+                            <div class="etiquetas">
+                                <span class="badge badge-apertura">${s.category}</span>
+                                <span class="badge" style="background: var(--primary); color: white;">Complete Series</span>
+                            </div>
+                        </div>
+                    </a>
+                    <div class="tarjeta-acciones">
+                        <a href="${s.practiceUrl}" class="btn-card-ficha">Try Free</a>
+                        <a href="${s.gumroadUrl}" class="btn-card-gumroad" target="_blank" rel="noopener">Digital</a>
+                    </div>
+                </div>
             `).join("");
         }
+    }
 
-        qEl.addEventListener("input", render);
-        catEl.addEventListener("change", render);
-        lvlEl.addEventListener("change", render);
-        render();
-    })();
+    window.addEventListener("load", () => {
+        initEnFilters();
+        renderEnCatalog();
+    });
     </script>
 </body>
 </html>

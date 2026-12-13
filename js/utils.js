@@ -19,7 +19,11 @@ const CALF_BG_MAP = {
     "Defensa Caro-Kann": "bg-caro-kann",
     "Gambito de Dama": "bg-gambito-dama",
     "Italiana": "bg-italiana",
-    "Ruy López": "bg-ruy-lopez"
+    "Ruy López": "bg-ruy-lopez",
+    "Laberintos de Ajedrez": "bg-londres",
+    "Ajedrez Solitario": "bg-gambito-dama",
+    "Visión a Ciegas": "bg-caro-kann",
+    "Recorridos del Caballo": "bg-cuatro-caballos"
 };
 
 const CALF_TEMAS_ES = {
@@ -243,11 +247,12 @@ function generarTarjetaLibroHTML(libro, textoEloPrefijo = 'ELO', prefijoRuta = '
     const iconoPieza = obtenerPiezaPorElo(libro.elo, libro.nivel);
     const claseFondo = obtenerClaseFondo(libro.apertura);
     const linkGumroad = libro.linkGumroad || (typeof obtenerLinkGumroadLibro === 'function' ? obtenerLinkGumroadLibro(libro) : '');
-    const hrefFicha = `${prefijoRuta}libro.html?id=${libro.id}`;
+    const hrefFicha = libro.demoUrl ? `${prefijoRuta}${libro.demoUrl}` : `${prefijoRuta}libro.html?id=${libro.id}`;
+    const textoFicha = libro.demoUrl ? 'Probar / Ver' : 'Ver ficha';
 
     const accionesHTML = linkGumroad
         ? `<div class="tarjeta-acciones">
-               <a href="${hrefFicha}" class="btn-card-ficha">Ver ficha</a>
+               <a href="${hrefFicha}" class="btn-card-ficha">${textoFicha}</a>
                <a href="${linkGumroad}" class="btn-card-gumroad" target="_blank" rel="noopener">Digital</a>
            </div>`
         : '';
