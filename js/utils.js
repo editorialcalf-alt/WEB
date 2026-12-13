@@ -92,20 +92,40 @@ function barajarArray(array) {
 function obtenerPiezaPorElo(elo, nivel) {
     if (!elo || elo === '-') {
         switch (nivel) {
-            case 'Principiante': return '♟';
-            case 'Intermedio': return '♝';
-            case 'Avanzado': return '♜';
+            case 'Principiante':
+            case 'Beginner': return '♟';
+            case 'Intermedio':
+            case 'Intermediate': return '♝';
+            case 'Avanzado':
+            case 'Advanced': return '♛';
             default: return '♟';
         }
     }
 
-    const minElo = typeof elo === 'number' ? elo : parseInt(String(elo).split('-')[0], 10);
+    if (typeof elo === 'number') {
+        if (elo < 900) return '♟';
+        if (elo < 1450) return '♞';
+        if (elo < 1800) return '♝';
+        if (elo < 2100) return '♜';
+        if (elo < 2700) return '♛';
+        return '♚';
+    }
 
-    if (minElo < 900) return '♟';
-    if (minElo < 1500) return '♞';
-    if (minElo < 1800) return '♝';
-    if (minElo < 2100) return '♜';
-    if (minElo < 2400) return '♛';
+    const partes = String(elo).split('-').map(s => parseInt(s, 10)).filter(n => !isNaN(n));
+    const minElo = partes[0] ?? 0;
+    const maxElo = partes.length > 1 ? partes[1] : minElo;
+
+    // Rangos amplios de 3 volúmenes (ej. Sistema Londres 300-1199 / 1200-1799 / 1800-2999)
+    if (minElo <= 300 && maxElo <= 1199) return '♟';
+    if (minElo >= 1800 && maxElo >= 2800) return '♛';
+
+    // Escala coherente por nivel real alcanzado (techo del volumen):
+    // 0-900 -> ♟ | 900-1450 -> ♞ | 1450-1799 -> ♝ | 1800-2099 -> ♜ | 2100-2699 -> ♛ | 2700+ -> ♚
+    if (maxElo <= 900) return '♟';
+    if (maxElo <= 1450) return '♞';
+    if (maxElo <= 1799) return '♝';
+    if (maxElo <= 2099) return '♜';
+    if (maxElo <= 2699) return '♛';
     return '♚';
 }
 
