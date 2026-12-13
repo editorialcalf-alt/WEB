@@ -151,7 +151,7 @@ const EN_CATALOG_SERIES = [
         bgClass: "bg-italiana",
         piece: "♗",
         desc: "Direct strikes on f7, Evans Gambit fireworks, Two Knights sacrifices, and Giuoco Piano tactics across 9 ELO volumes.",
-        gumroadUrl: "https://editorialcalf.gumroad.com",
+        gumroadUrl: "https://editorialcalf.gumroad.com/l/italian-game",
         practiceUrl: "puzzles.html?opening=Italiana",
         price: "€7 / €19 Complete"
     },
@@ -323,7 +323,7 @@ const EN_CATALOG_BOOKS = (function () {
     addOpening("Caro-Kann Defense", "bg-caro-kann", "https://editorialcalf.gumroad.com/l/caro-kann-en", "puzzles.html?opening=Defensa+Caro-Kann", std9(335));
     addOpening("Queen's Gambit", "bg-gambito-dama", "https://editorialcalf.gumroad.com/l/queens-gambit", "puzzles.html?opening=Gambito+de+Dama", std9(254));
     addOpening("Sicilian Defense", "bg-siciliana", "https://editorialcalf.gumroad.com/l/sicilian-defense", "puzzles.html?opening=Siciliana", std9(720));
-    addOpening("Italian Game", "bg-italiana", "https://editorialcalf.gumroad.com", "puzzles.html?opening=Italiana", std9(569));
+    addOpening("Italian Game", "bg-italiana", "https://editorialcalf.gumroad.com/l/italian-game", "puzzles.html?opening=Italiana", std9(569));
     addOpening("Ruy Lopez", "bg-ruy-lopez", "https://editorialcalf.gumroad.com", "puzzles.html?opening=Ruy+L%C3%B3pez", std9(195));
     addOpening("Four Knights Game", "bg-cuatro-caballos", "https://editorialcalf.gumroad.com", "puzzles.html?opening=Cuatro+Caballos", [
         ["300-599", "Beginner", 720],

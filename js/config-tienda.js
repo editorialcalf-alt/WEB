@@ -19,7 +19,8 @@ const CALF_TIENDA_CONFIG = {
         londonSystem: "https://editorialcalf.gumroad.com/l/london-system",
         caroKann: "https://editorialcalf.gumroad.com/l/caro-kann-en",
         queensGambit: "https://editorialcalf.gumroad.com/l/queens-gambit",
-        sicilianDefense: "https://editorialcalf.gumroad.com/l/sicilian-defense"
+        sicilianDefense: "https://editorialcalf.gumroad.com/l/sicilian-defense",
+        italianGame: "https://editorialcalf.gumroad.com/l/italian-game"
     },
 
     // Enlaces por apertura (usados automáticamente en libro.html y lectores.html)
