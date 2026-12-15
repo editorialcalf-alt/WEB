@@ -239,28 +239,6 @@
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
-.lks-inline-lang {
-  display: inline-flex;
-  gap: 2px;
-  background: var(--cream, #faf8f3);
-  border: 1px solid var(--border, #e5e1d8);
-  border-radius: 6px;
-  padding: 2px;
-}
-.lks-inline-lang button {
-  border: none;
-  background: transparent;
-  color: var(--primary, #2a3f35);
-  font-size: 0.72rem;
-  font-weight: 800;
-  padding: 0.24rem 0.5rem;
-  border-radius: 4px;
-  cursor: pointer;
-}
-.lks-inline-lang button.active {
-  background: var(--primary, #2a3f35);
-  color: #fff;
-}
 .lks-sound-btn {
   display: inline-flex;
   align-items: center;
@@ -1918,6 +1896,12 @@
         <nav class="nav-tabs">
             <a href="index.html#inicio" class="tab-btn">Inicio</a>
             <a href="index.html" class="tab-btn">Catálogo</a>
+            
+            <a href="lone-knight-survivor.html" class="tab-btn active">
+                <span>Lone Knight Survivor</span>
+                <span class="nav-badge">Recomendado</span>
+            </a>
+            
             <a href="test.html" class="tab-btn">
                 <span>Test de Nivel</span>
                 <span class="nav-badge">Nuevo</span>
@@ -1926,7 +1910,7 @@
                 <span>Problemas Gratis</span>
                 <span class="nav-badge">Gratis</span>
             </a>
-            <a href="juegos.html" class="tab-btn active">
+            <a href="juegos.html" class="tab-btn">
                 <span>Juegos y Cuadernos</span>
                 <span class="nav-badge">Nuevo</span>
             </a>
@@ -1962,10 +1946,6 @@
                         <span class="lks-hud-chip"><span id="lks-lbl-time">Tiempo</span> <strong id="lks-val-time">00:00</strong></span>
                         <span class="lks-hud-chip"><span id="lks-lbl-captures">Capturas</span> <strong id="lks-val-captures">0</strong></span>
                         <span class="lks-hud-chip"><span id="lks-lbl-combo">Combo</span> <strong id="lks-val-combo">x1</strong></span>
-                        <span class="lks-inline-lang" aria-label="Idioma del juego">
-                            <button type="button" data-lks-lang="en">EN</button>
-                            <button type="button" data-lks-lang="es" class="active">ES</button>
-                        </span>
                     </div>
                 </div>
 
@@ -3306,6 +3286,50 @@
     return true;
   }
 
+  function spawnBossCounterPiece(state, boss, targetC, targetR) {
+    const eMap = buildEnemyMap(state.enemies);
+    const allySet = buildAllySet(state);
+    const pendingSet = new Set(state.pendingSpawns.map(s => sqKey(s.c, s.r)));
+    const knightKey = sqKey(targetC, targetR);
+    const typeOrder = boss.bossKey === "empress_queen"
+      ? ["r", "b", "p"]
+      : (boss.bossKey === "twin_castle" ? ["b", "p", "r"] : ["p", "b", "r"]);
+
+    for (let ti = 0; ti < typeOrder.length; ti++) {
+      const type = typeOrder[ti];
+      const cands = [];
+      for (let r = 0; r < boardRows(state); r++) {
+        for (let c = state.activeMin; c <= state.activeMax; c++) {
+          if (state.collapseWarning && state.collapseWarning.col === c) continue;
+          const k = sqKey(c, r);
+          if (k === knightKey || eMap.has(k) || allySet.has(k) || pendingSet.has(k)) continue;
+          const probe = { id: -997, type, c, r, frozenBeats: 0 };
+          const threats = getPieceThreatSquares(probe, state, eMap, allySet, { c: targetC, r: targetR });
+          for (let j = 0; j < threats.length; j++) {
+            if (threats[j][0] === targetC && threats[j][1] === targetR) {
+              cands.push({ c, r });
+              break;
+            }
+          }
+        }
+      }
+      if (cands.length > 0) {
+        const chosen = cands[Math.floor(state.rng() * cands.length)];
+        const sp = {
+          id: state.nextEntityId++,
+          type,
+          c: chosen.c,
+          r: chosen.r,
+          beatsLeft: 1
+        };
+        state.pendingSpawns.push(sp);
+        state.events.push({ type: "boss_counter_spawn", c: sp.c, r: sp.r, piece: sp.type });
+        return sp;
+      }
+    }
+    return null;
+  }
+
   function damageBoss(state, boss, amount, source) {
     if (!boss || !boss.isBoss || boss.hp <= 0) return { killed: false, hpLeft: 0 };
     if (boss.armored) {
@@ -3336,11 +3360,10 @@
     });
 
     if (!killed) {
-      if (boss.bossKey === "iron_rook") {
-        enqueueTelegraphedSpawn(state, "p", 2);
-      } else if (boss.bossKey === "empress_queen") {
-        enqueueTelegraphedSpawn(state, "p", 2);
-        enqueueTelegraphedSpawn(state, "b", 2);
+      if (BOSS_ACT_KEYS.includes(boss.bossKey)) {
+        if (source === "knight") {
+          spawnBossCounterPiece(state, boss, state.knight.c, state.knight.r);
+        }
       } else if (boss.bossKey === "citadel_king") {
         boss.phase = getCitadelPhase(boss);
         if (source === "knight" || boss.r >= 2) {
@@ -4530,6 +4553,7 @@
     }
 
     if (targetBoss) {
+      const wasInDangerBeforeStrike = state.threatMap.has(sqKey(launchC, launchR));
       state.invulnUntilNextBeat = false;
 
       state.combo += 1;
@@ -4564,6 +4588,11 @@
       }
 
       state.threatMap = computeThreatMap(state);
+
+      // En Modo Jefes (3 Jefes): adelanta ligeramente el pulso sin ejecutarlo de golpe, dejando siempre tiempo de reacción
+      if (!hitRes.killed && state.phase === "playing" && BOSS_ACT_KEYS.includes(targetBoss.bossKey)) {
+        state.beatProgress = Math.min(0.85, state.beatProgress + 0.25);
+      }
 
       // Solo comprobar amenazas en la casilla de destino si el Jefe ha muerto y el Caballo aterriza realmente ahí
       if (hitRes.killed && state.phase === "playing") {
@@ -5457,7 +5486,7 @@
       ],
       bossRulesHeading: "Boss Gauntlet Rules (100% Fair)",
       bossRules: [
-        "Jump ONTO a Boss's square (when no other enemy defends it) to deal 1 damage, bounce safely back, and STUN the Boss for 1 beat!",
+        "Jump ONTO a Boss to deal 1 damage & bounce back — each hit spawns an enemy aiming straight at your square and speeds up the beat, so you can land 1–2 hits before repositioning!",
         "Allied Bishop Sniper & Sentinel Rook lasers also deal 1 damage to Bosses; Squire Pawns deal 1 damage on diagonal ambush.",
         "Amber striped squares warn 1 full beat before a Boss fires its Crimson Beam or Castle Dash — always 100% avoidable!",
         "Column collapses pause during Boss fights and wave spawns slow down gently so every fight stays pure skill."
@@ -5789,7 +5818,7 @@
       ],
       bossRulesHeading: "Reglas del Modo Jefes (100% Justo)",
       bossRules: [
-        "Salta SOBRE la casilla del Jefe (si ninguna otra pieza la defiende) para hacer 1 de daño, rebotar seguro y ATURDIRLO 1 pulso.",
+        "Salta SOBRE el Jefe para hacer 1 daño y rebotar: cada golpe invoca una pieza apuntando directo a tu casilla y adelanta el pulso, permitiéndote dar 1–2 golpes antes de reposicionarte.",
         "Los láseres del Alfil Aliado y la Torre Guardiana también hacen 1 daño al Jefe; los Peones Escuderos golpean en diagonal.",
         "Las casillas rayadas en ámbar avisan 1 pulso antes del Rayo Carmesí o Enroque Letal: siempre 100% esquivable.",
         "Los colapsos de columna se pausan durante los combates contra Jefes y las oleadas bajan el ritmo."
@@ -6423,6 +6452,10 @@
       } else if (ev.type === "boss_armor_block") {
         SoundFX.warn();
         spawnFloatingText(ev.c, ev.r, lang === "es" ? "¡ARMADURA! 0 DAÑO" : "ARMORED! 0 DMG", "");
+      } else if (ev.type === "boss_counter_spawn") {
+        SoundFX.warn();
+        markSquareFx(ev.c, ev.r, "fx-boss-hit", 500);
+        spawnFloatingText(ev.c, ev.r, lang === "es" ? "¡CONTRAATAQUE!" : "COUNTER!", "major");
       } else if (ev.type === "npc_clash") {
         markSquareFx(ev.c, ev.r, ev.bossHit ? "fx-boss-hit" : "fx-shock", 320);
       } else if (ev.type === "troop_promote") {
@@ -7480,11 +7513,6 @@
       }
     });
 
-    // Language buttons
-    document.querySelectorAll("[data-lks-lang]").forEach(btn => {
-      btn.classList.toggle("active", btn.getAttribute("data-lks-lang") === lang);
-    });
-
     // Sound button
     const sBtn = $("lks-btn-sound");
     if (sBtn) {
@@ -7686,14 +7714,6 @@
           return;
         }
         initRun(m, false);
-      });
-    });
-
-    document.querySelectorAll("[data-lks-lang]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        lang = btn.getAttribute("data-lks-lang");
-        renderAll();
-        updateFeedbackDefault();
       });
     });
 

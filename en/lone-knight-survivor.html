@@ -21,7 +21,7 @@
             "@type": "WebApplication",
             "name": "Lone Knight Survivor — Editorial CALF",
             "url": "https://editorialcalf-alt.github.io/WEB/en/lone-knight-survivor.html",
-            "description": "Real-time deterministic tactical chess survival game with Boss Gauntlet mode (3 multi-HP Chess Bosses: The Iron Rook, The Twin Castle, and The Empress Queen), 9 permanent upgrades (Lv.1-Lv.3), allied Bishop Sniper, Sentinel Rook, and Squire Pawns, Enemy Range Dampener, Seismic Hoof frost waves, Camel Leap 3x1 jumps, and a dynamic 5x8 to 10x8 board.",
+            "description": "Real-time deterministic tactical chess survival game with Boss Gauntlet mode (3 multi-HP Chess Bosses: The Iron Rook, The Twin Castle, and The Empress Queen), The Siege Line (10x10), The Coliseum Forge, 9 permanent upgrades (Lv.1-Lv.3), allied Bishop Sniper, Sentinel Rook, and Squire Pawns, Enemy Range Dampener, Seismic Hoof frost waves, Camel Leap 3x1 jumps, and a dynamic 5x8 to 10x8 board.",
             "applicationCategory": "GameApplication",
             "operatingSystem": "Any (Web Browser)",
             "inLanguage": "en",
@@ -69,7 +69,7 @@
                     "name": "What is Boss Gauntlet mode?",
                     "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "Boss Gauntlet pits your White Knight against 3 escalating deterministic multi-HP Chess Bosses across 3 Acts: Act 1 The Iron Rook (3 HP, telegraphed Cross Beam), Act 2 The Twin Castle (4 HP armored Black King with Castle Dash rank sweep), and Act 3 The Empress Queen (5 HP alternating Diagonal X-Beam and Orthogonal Cross-Beam). Jumping onto a Boss deals 1 damage with a safe recoil bounce and 1-beat stun, and allied lasers damage Bosses too. Defeating all 3 unlocks Endless Overdrive."
+                        "text": "Boss Gauntlet pits your White Knight against 3 escalating deterministic multi-HP Chess Bosses across 3 Acts: Act 1 The Iron Rook, Act 2 The Twin Castle, and Act 3 The Empress Queen. Jumping onto a Boss deals 1 damage with a safe recoil bounce, and allied lasers damage Bosses too. Defeating all 3 unlocks Endless Overdrive."
                     }
                 },
                 {
@@ -167,6 +167,56 @@
   color: #fde68a;
   box-shadow: 0 2px 8px rgba(142, 27, 27, 0.35);
 }
+.lks-seg-btn.siege-btn.active {
+  background: linear-gradient(135deg, #4c1d18, #23110e);
+  color: #f4d9a0;
+  box-shadow: 0 2px 8px rgba(76, 29, 24, 0.42);
+}
+.lks-seg-btn.forge-btn.active {
+  background: linear-gradient(135deg, #9a3412, #431407);
+  color: #fde68a;
+  box-shadow: 0 2px 8px rgba(154, 52, 18, 0.45);
+}
+/* Coliseum Forge Lava Fissures */
+.lks-sq.lava-tile.light,
+.lks-sq.lava-tile.dark {
+  background: radial-gradient(circle at 50% 50%, #fb923c 0%, #ea580c 45%, #7c2d12 100%) !important;
+  box-shadow: inset 0 0 0 2px #fde047, inset 0 0 14px rgba(124, 45, 18, 0.9);
+  animation: lks-lava-glow 0.9s ease-in-out infinite;
+}
+@keyframes lks-lava-glow {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.18); }
+}
+.lks-lava-badge {
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(67, 20, 7, 0.88);
+  color: #fde047;
+  border: 1px solid #fb923c;
+  font-size: 0.48rem;
+  font-weight: 900;
+  padding: 0 4px;
+  border-radius: 3px;
+  z-index: 6;
+  pointer-events: none;
+  letter-spacing: 0.3px;
+}
+.lks-sq.boss-sq.boss-armored {
+  box-shadow: inset 0 0 0 3.5px #94a3b8, inset 0 0 18px rgba(71, 85, 105, 0.72) !important;
+}
+.lks-boss-tag.armored-tag {
+  background: linear-gradient(135deg, #475569, #1e293b);
+  color: #e2e8f0;
+  border-color: #cbd5e1;
+}
+.lks-boss-tag.vuln-tag {
+  background: linear-gradient(135deg, #d97706, #92400e);
+  color: #fef3c7;
+  border-color: #fde047;
+}
 .lks-hud-strip {
   display: flex;
   flex-wrap: wrap;
@@ -189,28 +239,6 @@
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
-.lks-inline-lang {
-  display: inline-flex;
-  gap: 2px;
-  background: var(--cream, #faf8f3);
-  border: 1px solid var(--border, #e5e1d8);
-  border-radius: 6px;
-  padding: 2px;
-}
-.lks-inline-lang button {
-  border: none;
-  background: transparent;
-  color: var(--primary, #2a3f35);
-  font-size: 0.72rem;
-  font-weight: 800;
-  padding: 0.24rem 0.5rem;
-  border-radius: 4px;
-  cursor: pointer;
-}
-.lks-inline-lang button.active {
-  background: var(--primary, #2a3f35);
-  color: #fff;
-}
 .lks-sound-btn {
   display: inline-flex;
   align-items: center;
@@ -229,6 +257,157 @@
 .lks-sound-btn:hover { border-color: var(--gold, #b8956a); }
 .lks-sound-btn.muted { opacity: 0.62; color: var(--text-light, #666); }
 .lks-sound-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+.lks-music-btn, .lks-fullscreen-btn {
+  width: 34px;
+  height: 31px;
+  justify-content: center;
+  padding: 0;
+  font-size: 1rem;
+}
+.lks-music-btn.active {
+  background: #eaf2eb;
+  border-color: var(--gold, #b8956a);
+  color: var(--primary, #2a3f35);
+}
+.lks-fullscreen-btn { font-size: 1.15rem; }
+
+/* El modo inmersivo ocupa toda la ventana, sin modificar el tamaño normal. */
+.lks-card:fullscreen {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 12px 18px 22px;
+  overflow-y: auto;
+  background: var(--cream, #faf8f3);
+}
+
+.lks-card:fullscreen .lks-controls-bar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+.lks-fs-modes { display: none; }
+.lks-card:fullscreen .lks-fs-modes {
+  display: flex;
+  justify-content: center;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--cream, #faf8f3);
+  padding: 0.5rem 0 0.7rem;
+  margin-bottom: 0.4rem;
+}
+.lks-card:fullscreen .lks-fs-modes .lks-seg-group {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.lks-card:fullscreen .lks-board-frame {
+  width: min(100%, 66vh);
+  max-width: 700px !important;
+  margin: 0 auto;
+}
+.lks-card:fullscreen .lks-btn-grid {
+  max-width: min(100%, 66vh, 700px);
+  margin: 0 auto;
+}
+
+/* Pantalla completa: tablero a la izquierda y mejoras en una columna lateral */
+.lks-fs-body { display: block; }
+.lks-fs-side { display: block; }
+.lks-card:fullscreen .lks-fs-body {
+  display: grid;
+  grid-template-columns: auto minmax(260px, 340px);
+  justify-content: center;
+  gap: 1.1rem;
+  align-items: stretch;
+}
+.lks-card:fullscreen .lks-fs-main {
+  width: min(66vh, 700px);
+}
+.lks-card:fullscreen .lks-fs-side {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.lks-card:fullscreen .lks-fs-side .lks-build-box {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.lks-card:fullscreen .lks-fs-side .lks-build-grid {
+  flex: 1;
+  align-content: start;
+}
+
+/* Pantalla completa: selector de modo y barra de Jefes en la misma fila */
+.lks-card:fullscreen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 1rem;
+  overflow-x: hidden;
+}
+.lks-card:fullscreen > * {
+  flex: 0 0 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+.lks-card:fullscreen .lks-fs-modes {
+  order: -3;
+  flex: 0 1 auto;
+  width: auto;
+  margin-bottom: 0;
+}
+.lks-card:fullscreen .lks-board-top {
+  order: -2;
+  flex: 0 1 auto;
+  min-width: 0;
+  margin-bottom: 0;
+}
+.lks-card:fullscreen .lks-boss-hud {
+  order: -1;
+  flex: 1 1 280px;
+  min-width: 0;
+  margin-bottom: 0;
+}
+.lks-card:fullscreen:not(:has(.lks-boss-hud.show)) .lks-fs-modes {
+  flex: 0 1 auto;
+}
+.lks-card:fullscreen .lks-fs-side .lks-meter-box,
+.lks-card:fullscreen .lks-fs-side .lks-build-box {
+  margin-top: 0;
+}
+.lks-card:fullscreen .lks-fs-side .lks-build-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (max-width: 960px) {
+  .lks-card:fullscreen .lks-fs-body { grid-template-columns: 1fr; }
+}
+
+/* Pantalla completa: botones Empezar/Reiniciar a la izquierda del tablero */
+.lks-card:fullscreen .lks-fs-main {
+  width: min(calc(66vh + 170px), 880px);
+}
+.lks-card:fullscreen .lks-board-stage {
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 0.8rem;
+}
+.lks-card:fullscreen .lks-btn-grid {
+  grid-template-columns: 1fr;
+  flex: 0 0 150px;
+  width: 150px;
+  max-width: none;
+  margin: 0;
+}
+.lks-card:fullscreen .lks-board-frame {
+  flex: 0 0 auto;
+  width: min(66vh, 700px);
+  max-width: 700px !important;
+  margin: 0;
+}
 
 .lks-workspace {
   display: grid;
@@ -348,6 +527,71 @@
   display: grid;
   gap: 4px;
   margin-top: 0.4rem;
+}
+.lks-boss-hp-smooth {
+  position: relative;
+  width: 100%;
+  height: 11px;
+  margin-top: 0.4rem;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(212, 165, 116, 0.48);
+  overflow: hidden;
+}
+.lks-boss-hp-smooth-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #b71c1c 0%, #ef5350 75%, #ffb74d 100%);
+  border-radius: 99px;
+  transition: width 0.2s ease;
+  box-shadow: 0 0 8px rgba(239, 83, 80, 0.6);
+}
+.lks-boss-hp-tick {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgba(255, 243, 214, 0.72);
+  pointer-events: none;
+}
+/* Citadel Siege Fortified Zone (ranks 7 & 8) */
+.lks-sq.siege-zone.light {
+  background: repeating-linear-gradient(
+    -45deg,
+    #4c3631,
+    #4c3631 7px,
+    #3d2a26 7px,
+    #3d2a26 14px
+  );
+}
+.lks-sq.siege-zone.dark {
+  background: repeating-linear-gradient(
+    -45deg,
+    #382521,
+    #382521 7px,
+    #2b1c19 7px,
+    #2b1c19 14px
+  );
+}
+.lks-sq.siege-zone.siege-border {
+  border-bottom: 3px solid #d4a574;
+  box-shadow: inset 0 -5px 10px rgba(212, 165, 116, 0.45);
+}
+.lks-siege-tag {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.46rem;
+  font-weight: 900;
+  letter-spacing: 0.6px;
+  color: rgba(253, 230, 138, 0.78);
+  background: rgba(94, 15, 15, 0.75);
+  border: 1px solid rgba(212, 165, 116, 0.45);
+  padding: 0 4px;
+  border-radius: 3px;
+  text-transform: uppercase;
+  pointer-events: none;
+  z-index: 3;
 }
 .lks-boss-hp-seg {
   height: 9px;
@@ -482,8 +726,10 @@
   position: relative;
   width: 100%;
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
+  gap: 0.6rem;
 }
 .lks-board-frame {
   position: relative;
@@ -746,6 +992,10 @@
   pointer-events: none;
   letter-spacing: 0.3px;
 }
+.lks-ally-tag.troop-tag {
+  background: rgba(30, 86, 60, 0.88);
+  color: #d8f3dc;
+}
 
 /* Column Collapse Warning */
 .lks-sq.collapsing {
@@ -865,6 +1115,64 @@
 @keyframes lks-fx-reclaim {
   0% { box-shadow: inset 0 0 0 16px rgba(184, 149, 106, 0.92); filter: brightness(1.25); }
   100% { box-shadow: inset 0 0 0 0 rgba(184, 149, 106, 0); filter: brightness(1); }
+}
+.lks-sq.fx-shield-hit {
+  animation: lks-fx-shieldhit 1.0s ease-out;
+}
+@keyframes lks-fx-shieldhit {
+  0% { box-shadow: inset 0 0 0 24px rgba(220, 38, 38, 0.95); filter: brightness(1.4); }
+  25% { box-shadow: inset 0 0 0 10px rgba(255, 213, 79, 0.9); filter: brightness(1.15); }
+  50% { box-shadow: inset 0 0 0 18px rgba(220, 38, 38, 0.8); filter: brightness(1.25); }
+  100% { box-shadow: inset 0 0 0 0 rgba(220, 38, 38, 0); filter: brightness(1); }
+}
+.lks-piece-svg.hero-hurt {
+  animation: lks-hero-hurt 0.25s ease-in-out 4;
+  filter: drop-shadow(0 0 8px rgba(220, 38, 38, 0.95));
+}
+@keyframes lks-hero-hurt {
+  0%, 100% { transform: translateX(0) scale(1); opacity: 1; }
+  25% { transform: translateX(-4px) scale(0.92); opacity: 0.45; }
+  75% { transform: translateX(4px) scale(1.06); opacity: 0.85; }
+}
+.lks-shields-wrap.hurt {
+  animation: lks-shield-hud-hurt 0.3s ease-in-out 3;
+}
+@keyframes lks-shield-hud-hurt {
+  0%, 100% { transform: scale(1); filter: none; }
+  50% { transform: scale(1.28); filter: drop-shadow(0 0 6px #dc2626); }
+}
+.lks-hit-flash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  background: radial-gradient(circle, rgba(220, 38, 38, 0.16) 25%, rgba(185, 28, 28, 0.62) 100%);
+  border-radius: 6px;
+}
+.lks-hit-flash.active {
+  animation: lks-hit-flash-anim 1.0s ease-out forwards;
+}
+.lks-hit-flash-badge {
+  background: rgba(142, 27, 27, 0.94);
+  color: #fef3c7;
+  border: 2px solid #ffd54f;
+  padding: 0.42rem 0.95rem;
+  border-radius: 99px;
+  font-size: 0.95rem;
+  font-weight: 900;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+}
+@keyframes lks-hit-flash-anim {
+  0% { opacity: 0; transform: scale(0.96); }
+  12% { opacity: 1; transform: scale(1.02); }
+  75% { opacity: 0.92; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1); }
 }
 
 /* Kill Cam Highlights */
@@ -1447,8 +1755,10 @@
 
 .lks-btn-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: 0.5rem;
+  width: 100%;
+  max-width: 570px;
 }
 .lks-btn {
   padding: 0.58rem 0.75rem;
@@ -1586,6 +1896,10 @@
         <nav class="nav-tabs">
             <a href="index.html" class="tab-btn">Home</a>
             <a href="catalog.html" class="tab-btn">Catalog</a>
+            <a href="lone-knight-survivor.html" class="tab-btn active">
+                <span>Lone Knight Survivor</span>
+                <span class="nav-badge">Recommended</span>
+            </a>
             <a href="test.html" class="tab-btn">
                 <span>Level Test</span>
                 <span class="nav-badge">New</span>
@@ -1594,7 +1908,7 @@
                 <span>Free Puzzles</span>
                 <span class="nav-badge">Free</span>
             </a>
-            <a href="games.html" class="tab-btn active">
+            <a href="games.html" class="tab-btn">
                 <span>Games &amp; Workbooks</span>
                 <span class="nav-badge">New</span>
             </a>
@@ -1609,7 +1923,7 @@
                 <span class="lks-kicker">Editorial CALF · Deterministic Tactical Chess Survival</span>
                 <h1>Lone Knight Survivor</h1>
                 <p class="lks-lead">
-                    Command one lone White Knight against relentless Black waves and 3 deterministic multi-HP Chess Bosses in <strong>Boss Gauntlet</strong> mode (The Iron Rook, The Twin Castle, and The Empress Queen).
+                    Command one lone White Knight against relentless Black waves and 3 deterministic multi-HP Chess Bosses in <strong>Boss Gauntlet</strong> mode (The Iron Rook, The Twin Castle, and The Empress Queen), plus <strong>The Siege Line (10x10)</strong> and <strong>The Coliseum Forge</strong>.
                     Build a permanent loadout across 9 upgrades (Lv.1–Lv.3) with Allied Bishop Snipers, Sentinel Rooks, Squire Pawns, frost shockwaves, and 3x1 Camel leaps as the arena shifts from 5x8 to 10x8.
                 </p>
             </section>
@@ -1618,7 +1932,9 @@
                 <div class="lks-controls-bar">
                     <div class="lks-seg-group" role="tablist" aria-label="Game mode">
                         <button type="button" class="lks-seg-btn active" data-lks-mode="endless">Endless Survival</button>
-                        <button type="button" class="lks-seg-btn boss-btn" data-lks-mode="boss">Boss Gauntlet</button>
+                        <button type="button" class="lks-seg-btn boss-btn" data-lks-mode="boss">Boss Gauntlet · 3 Bosses</button>
+                        <button type="button" class="lks-seg-btn siege-btn" data-lks-mode="siege">The Siege Line (10x10)</button>
+                        <button type="button" class="lks-seg-btn forge-btn" data-lks-mode="forge">The Coliseum Forge</button>
                         <button type="button" class="lks-seg-btn" data-lks-mode="tight">Tight Arena (6x8)</button>
                         <button type="button" class="lks-seg-btn daily-btn" data-lks-mode="daily">Daily Run</button>
                     </div>
@@ -1628,15 +1944,21 @@
                         <span class="lks-hud-chip"><span id="lks-lbl-time">Survived</span> <strong id="lks-val-time">00:00</strong></span>
                         <span class="lks-hud-chip"><span id="lks-lbl-captures">Captures</span> <strong id="lks-val-captures">0</strong></span>
                         <span class="lks-hud-chip"><span id="lks-lbl-combo">Combo</span> <strong id="lks-val-combo">x1</strong></span>
-                        <span class="lks-inline-lang" aria-label="Game UI language">
-                            <button type="button" data-lks-lang="en" class="active">EN</button>
-                            <button type="button" data-lks-lang="es">ES</button>
-                        </span>
                     </div>
                 </div>
 
 <div class="lks-workspace">
   <section class="lks-card">
+    <div class="lks-fs-modes">
+      <div class="lks-seg-group" role="tablist" aria-label="Game mode">
+        <button type="button" class="lks-seg-btn active" data-lks-mode="endless">Endless Survival</button>
+        <button type="button" class="lks-seg-btn boss-btn" data-lks-mode="boss">Boss Gauntlet · 3 Bosses</button>
+        <button type="button" class="lks-seg-btn siege-btn" data-lks-mode="siege">The Siege Line (10x10)</button>
+        <button type="button" class="lks-seg-btn forge-btn" data-lks-mode="forge">The Coliseum Forge</button>
+        <button type="button" class="lks-seg-btn" data-lks-mode="tight">Tight Arena (6x8)</button>
+        <button type="button" class="lks-seg-btn daily-btn" data-lks-mode="daily">Daily Run</button>
+      </div>
+    </div>
     <div class="lks-board-top">
       <div class="lks-status-row">
         <span class="lks-pill pill-dark" id="lks-pill-arena">Arena: 8x8</span>
@@ -1650,7 +1972,11 @@
       </div>
       <div class="lks-status-row">
         <span class="lks-pill pill-seed" id="lks-pill-seed">#END-10001</span>
-        <button type="button" class="lks-sound-btn" id="lks-btn-sound" aria-label="Toggle sound"></button>
+        <button type="button" class="lks-sound-btn" id="lks-btn-sound" aria-label="Sound effects" title="Toggle sound effects"></button>
+        <button type="button" class="lks-sound-btn lks-music-btn" id="lks-btn-music"
+                aria-label="Ambient music" aria-pressed="false" title="Toggle ambient music">♫</button>
+        <button type="button" class="lks-sound-btn lks-fullscreen-btn" id="lks-btn-fullscreen"
+                aria-label="Fullscreen" title="Fullscreen">⛶</button>
       </div>
     </div>
 
@@ -1668,12 +1994,21 @@
       </div>
     </div>
 
+    <div class="lks-fs-body">
+    <div class="lks-fs-main">
     <div class="lks-board-stage">
+
+      <div class="lks-btn-grid">
+        <button type="button" class="lks-btn lks-btn-primary" id="lks-btn-toggle">Start Run</button>
+        <button type="button" class="lks-btn" id="lks-btn-restart">Restart (R)</button>
+      </div>
+
       <div class="lks-board-frame cols-8" id="lks-board-frame">
         <div id="lks-board" class="lks-board" aria-label="Lone Knight Survivor Chessboard"></div>
         <svg id="lks-kill-svg" class="lks-kill-svg" aria-hidden="true"></svg>
         <svg id="lks-beam-svg" class="lks-beam-svg" aria-hidden="true"></svg>
         <div id="lks-fx-layer" class="lks-fx-layer" aria-hidden="true"></div>
+        <div id="lks-hit-flash" class="lks-hit-flash" aria-hidden="true"><span class="lks-hit-flash-badge" id="lks-hit-flash-txt">-1 SHIELD</span></div>
         <div id="lks-buff-overlay" class="lks-buff-overlay" role="dialog" aria-modal="true" aria-labelledby="lks-buff-title">
           <div class="lks-buff-kicker" id="lks-buff-kicker">PERMANENT UPGRADE READY</div>
           <h2 class="lks-buff-title" id="lks-buff-title">Choose 1 Permanent Upgrade</h2>
@@ -1685,7 +2020,8 @@
         </div>
       </div>
     </div>
-
+    </div>
+    <div class="lks-fs-side">
     <div class="lks-meter-box">
       <div class="lks-meter-head">
         <strong id="lks-lbl-meter">Permanent Upgrade Meter</strong>
@@ -1700,6 +2036,9 @@
         <span id="lks-build-count">0 / 9 upgrades</span>
       </div>
       <div class="lks-build-grid" id="lks-build-grid"></div>
+    </div>
+
+    </div>
     </div>
 
     <div class="lks-meta-foot">
@@ -1726,10 +2065,7 @@
         <button type="button" class="lks-btn lks-btn-gold lks-btn-full" id="lks-btn-copy-daily">Copy Daily Result</button>
       </div>
 
-      <div class="lks-btn-grid">
-        <button type="button" class="lks-btn lks-btn-primary" id="lks-btn-toggle">Start Run</button>
-        <button type="button" class="lks-btn" id="lks-btn-restart">Restart (R)</button>
-      </div>
+      
     </div>
 
     <div class="lks-card lks-roster-card">
@@ -1748,7 +2084,7 @@
 
             <section class="seo-faq-section">
                 <h2>Master Real-Time Knight Geometry, Boss Gauntlet &amp; Permanent Builds</h2>
-                <p class="seo-faq-intro">Lone Knight Survivor fuses survivor-style permanent builds with pure chess board vision and 3 deterministic Boss encounters: draft allied White pieces on exact beat timers, stun multi-HP Chess Bosses with safe recoil strikes, freeze threats with Seismic Hoof, and unleash 3x1 Camel leaps.</p>
+                <p class="seo-faq-intro">Lone Knight Survivor fuses survivor-style permanent builds with pure chess board vision and deterministic Boss encounters: draft allied White pieces on exact beat timers, stun multi-HP Chess Bosses with safe recoil strikes, freeze threats with Seismic Hoof, and unleash 3x1 Camel leaps.</p>
                 <div class="seo-faq-list">
                     <details class="seo-faq-item">
                         <summary>How do you play Lone Knight Survivor?</summary>
@@ -1764,11 +2100,11 @@
                     </details>
                     <details class="seo-faq-item">
                         <summary>How does Boss Gauntlet mode work (The Iron Rook, Twin Castle &amp; Empress Queen)?</summary>
-                        <p>Boss Gauntlet features 3 escalating deterministic Acts: Act 1 spawns The Iron Rook (3 HP, 3-beat Step -> Cross Lock -> Cross Beam cycle), Act 2 spawns The Twin Castle (4 HP armored Black King executing a telegraphed Castle Dash rank sweep), and Act 3 culminates in The Empress Queen (5 HP alternating Diagonal X-Beams and Orthogonal Cross-Beams). Landing on a Boss deals 1 damage, bounces your Knight safely back, and stuns the Boss for 1 beat; allied lasers and Squire Pawns also damage Bosses. Clearing all 3 unlocks Endless Overdrive!</p>
+                        <p>Boss Gauntlet features 3 escalating deterministic Acts: Act 1 spawns The Iron Rook (Cross Beam), Act 2 spawns The Twin Castle (armored Black King executing a telegraphed Castle Dash rank sweep), and Act 3 culminates in The Empress Queen (alternating Diagonal X-Beams and Orthogonal Cross-Beams). Landing on a Boss deals 1 damage, bounces your Knight safely back, and triggers a telegraphed counter-spawn (IN 1); allied lasers and Squire Pawns also damage Bosses. Clearing all 3 unlocks Endless Overdrive!</p>
                     </details>
                     <details class="seo-faq-item">
                         <summary>Why is every run 100% fair and deterministic?</summary>
-                        <p>Zero surprise spawns and zero hidden RNG procs: every incoming piece telegraphs for 2 full beats (IN 2 -> IN 1) and never spawns attacking your square, and every permanent upgrade runs on exact live beat or capture counters shown in the Active Build HUD. Daily Run uses a worldwide date-seeded Mulberry32 generator.</p>
+                        <p>Zero surprise spawns and zero hidden RNG procs: every incoming piece telegraphs before appearing and never spawns attacking your square, and every permanent upgrade runs on exact live beat or capture counters shown in the Active Build HUD. Daily Run uses a worldwide date-seeded Mulberry32 generator.</p>
                     </details>
                     <details class="seo-faq-item">
                         <summary>Want more offline chess games and printable workbooks?</summary>
@@ -1808,9 +2144,11 @@
   const DEMO_GOAL_SEC = 90;
 
   const BOSS_DEFS = {
-    iron_rook: { key: "iron_rook", act: 1, type: "r", maxHp: 3, spawnDelaySec: 25, rewardPts: 800 },
-    twin_castle: { key: "twin_castle", act: 2, type: "k", maxHp: 4, spawnDelaySec: 22, rewardPts: 1200 },
-    empress_queen: { key: "empress_queen", act: 3, type: "q", maxHp: 5, spawnDelaySec: 25, rewardPts: 2500 }
+    iron_rook: { key: "iron_rook", act: 1, type: "r", maxHp: 21, spawnDelaySec: 25, rewardPts: 800 },
+    twin_castle: { key: "twin_castle", act: 2, type: "k", maxHp: 28, spawnDelaySec: 22, rewardPts: 1200 },
+    empress_queen: { key: "empress_queen", act: 3, type: "q", maxHp: 35, spawnDelaySec: 25, rewardPts: 2500 },
+    citadel_king: { key: "citadel_king", act: 1, type: "k", maxHp: 15, spawnDelaySec: 25, rewardPts: 4000 },
+    colossus_rook: { key: "colossus_rook", act: 1, type: "r", maxHp: 7, spawnDelaySec: 18, rewardPts: 3500 }
   };
   const BOSS_ACT_KEYS = ["iron_rook", "twin_castle", "empress_queen"];
 
@@ -1839,8 +2177,9 @@
   const DIAG_DIRS = [[-1,-1],[1,-1],[-1,1],[1,1]];
   const QUEEN_DIRS = ORTHO_DIRS.concat(DIAG_DIRS);
 
+  function boardRows(state) { return (state && state.boardRows) || ROWS; }
   function sqKey(c, r) { return r * MAX_COLS + c; }
-  function sqName(c, r) { return (FILES[c] || "?") + (ROWS - r); }
+  function sqName(c, r, state) { return (FILES[c] || "?") + (boardRows(state) - r); }
 
   function hashStr(str) {
     let h = 2166136261 >>> 0;
@@ -1867,7 +2206,7 @@
   }
 
   function isInsideActive(c, r, state) {
-    return r >= 0 && r < ROWS && c >= state.activeMin && c <= state.activeMax;
+    return r >= 0 && r < boardRows(state) && c >= state.activeMin && c <= state.activeMax;
   }
 
   function activeWidth(state) {
@@ -1938,7 +2277,7 @@
     return m;
   }
 
-  function buildAllySet(state) {
+  function buildPermanentAllySet(state) {
     const s = new Set();
     if (!state || !state.allies) return s;
     if (state.allies.bishop) s.add(sqKey(state.allies.bishop.c, state.allies.bishop.r));
@@ -1949,11 +2288,24 @@
     return s;
   }
 
+  function buildAllySet(state) {
+    const s = buildPermanentAllySet(state);
+    if (state && state.allies && state.allies.troops) {
+      for (let i = 0; i < state.allies.troops.length; i++) {
+        s.add(sqKey(state.allies.troops[i].c, state.allies.troops[i].r));
+      }
+    }
+    return s;
+  }
+
   // Exact single-source-of-truth threat calculation for any Black piece
-  function getPieceThreatSquares(enemy, state, enemyMapOpt) {
+  function getPieceThreatSquares(enemy, state, enemyMapOpt, allySetOpt, knightPosOpt) {
     const out = [];
     if ((enemy.frozenBeats && enemy.frozenBeats > 0) || (enemy.stunBeats && enemy.stunBeats > 0)) return out;
     const eMap = enemyMapOpt || buildEnemyMap(state.enemies);
+    const allySet = allySetOpt || buildAllySet(state);
+    const kPos = knightPosOpt || state.knight;
+    const knightKey = kPos ? sqKey(kPos.c, kPos.r) : -1;
     const c = enemy.c, r = enemy.r;
 
     if (enemy.isBoss) {
@@ -1968,9 +2320,11 @@
     const dampLv = (state && state.upgrades && state.upgrades.range_dampener) || 0;
     const rangeCut = dampLv >= 3 ? 2 : (dampLv >= 1 ? 1 : 0);
 
+    const permAllySet = buildPermanentAllySet(state);
+
     if (enemy.type === "p") {
-      if (isInsideActive(c - 1, r + 1, state)) out.push([c - 1, r + 1]);
-      if (isInsideActive(c + 1, r + 1, state)) out.push([c + 1, r + 1]);
+      if (isInsideActive(c - 1, r + 1, state) && !permAllySet.has(sqKey(c - 1, r + 1))) out.push([c - 1, r + 1]);
+      if (isInsideActive(c + 1, r + 1, state) && !permAllySet.has(sqKey(c + 1, r + 1))) out.push([c + 1, r + 1]);
       return out;
     }
 
@@ -1981,9 +2335,11 @@
         for (let step = 1; step <= maxSteps; step++) {
           const tc = c + dc * step, tr = r + dr * step;
           if (!isInsideActive(tc, tr, state)) break;
+          const tk = sqKey(tc, tr);
+          if (permAllySet.has(tk)) break;
           out.push([tc, tr]);
-          const occ = eMap.get(sqKey(tc, tr));
-          if (occ && occ.id !== enemy.id) break;
+          const occ = eMap.get(tk);
+          if ((occ && occ.id !== enemy.id) || allySet.has(tk) || tk === knightKey) break;
         }
       }
       return out;
@@ -1996,9 +2352,11 @@
         for (let step = 1; step <= maxSteps; step++) {
           const tc = c + dc * step, tr = r + dr * step;
           if (!isInsideActive(tc, tr, state)) break;
+          const tk = sqKey(tc, tr);
+          if (permAllySet.has(tk)) break;
           out.push([tc, tr]);
-          const occ = eMap.get(sqKey(tc, tr));
-          if (occ && occ.id !== enemy.id) break;
+          const occ = eMap.get(tk);
+          if ((occ && occ.id !== enemy.id) || allySet.has(tk) || tk === knightKey) break;
         }
       }
       return out;
@@ -2008,7 +2366,7 @@
       // 1-ring 8-way (always minimum 1 square)
       for (let d = 0; d < QUEEN_DIRS.length; d++) {
         const tc = c + QUEEN_DIRS[d][0], tr = r + QUEEN_DIRS[d][1];
-        if (isInsideActive(tc, tr, state)) out.push([tc, tr]);
+        if (isInsideActive(tc, tr, state) && !permAllySet.has(sqKey(tc, tr))) out.push([tc, tr]);
       }
       // Plus 2-square orthogonal cross ONLY when rangeCut === 0 (dampener cuts range from 2 -> 1!)
       if (rangeCut === 0) {
@@ -2017,8 +2375,9 @@
           const c1 = c + dc, r1 = r + dr;
           const c2 = c + dc * 2, r2 = r + dr * 2;
           if (!isInsideActive(c1, r1, state) || !isInsideActive(c2, r2, state)) continue;
-          const occ1 = eMap.get(sqKey(c1, r1));
-          if (occ1 && occ1.id !== enemy.id) continue;
+          const k1 = sqKey(c1, r1);
+          const occ1 = eMap.get(k1);
+          if ((occ1 && occ1.id !== enemy.id) || allySet.has(k1) || k1 === knightKey) continue;
           out.push([c2, r2]);
         }
       }
@@ -2028,15 +2387,16 @@
     return out;
   }
 
-  function computeThreatMap(state, enemiesOverride) {
+  function computeThreatMap(state, enemiesOverride, knightPosOpt) {
     const list = enemiesOverride || state.enemies;
     const eMap = buildEnemyMap(list);
+    const allySet = buildAllySet(state);
     const map = new Map();
     for (let i = 0; i < list.length; i++) {
       const e = list[i];
       if (!isInsideActive(e.c, e.r, state)) continue;
       if ((e.frozenBeats && e.frozenBeats > 0) || (e.stunBeats && e.stunBeats > 0)) continue;
-      const sqs = getPieceThreatSquares(e, state, eMap);
+      const sqs = getPieceThreatSquares(e, state, eMap, allySet, knightPosOpt);
       for (let j = 0; j < sqs.length; j++) {
         const k = sqKey(sqs[j][0], sqs[j][1]);
         let arr = map.get(k);
@@ -2058,6 +2418,9 @@
     }
     let remaining = state.enemies;
     if (captured) {
+      if (captured.isBoss && captured.hp > 1) {
+        return true;
+      }
       remaining = state.enemies.filter(e => e.id !== captured.id);
       if (!captured.isBoss && willNextCaptureTriggerSeismic(state)) {
         // Preview Seismic Hoof 3x3 freeze: adjacent enemies lose threat immediately!
@@ -2067,8 +2430,77 @@
         });
       }
     }
-    const threatMap = computeThreatMap(state, remaining);
+    const threatMap = computeThreatMap(state, remaining, { c: tc, r: tr });
     return !threatMap.has(targetKey);
+  }
+
+  function isCitadelSiegeActive(state) {
+    if (!state || !state.bossState) return false;
+    if (state.mode === "siege" && !state.bossState.overdrive) return true;
+    const ab = state.bossState.activeBoss;
+    const pb = state.bossState.pendingBoss;
+    return !!((ab && ab.bossKey === "citadel_king") || (pb && pb.bossKey === "citadel_king"));
+  }
+
+  function getCitadelPhase(boss) {
+    if (!boss || boss.bossKey !== "citadel_king") return 1;
+    const p1Cut = Math.ceil(boss.maxHp * 2 / 3);
+    const p2Cut = Math.ceil(boss.maxHp / 3);
+    if (boss.hp > p1Cut) return 1;
+    if (boss.hp > p2Cut) return 2;
+    return 3;
+  }
+
+  function getColossusPhase(boss) {
+    if (!boss || boss.bossKey !== "colossus_rook") return 1;
+    if (boss.hp >= 6) return 1;
+    if (boss.hp >= 3) return 2;
+    return 3;
+  }
+
+  function buildLavaSet(state) {
+    const s = new Set();
+    if (!state || !state.lavaTiles) return s;
+    for (let i = 0; i < state.lavaTiles.length; i++) {
+      s.add(sqKey(state.lavaTiles[i].c, state.lavaTiles[i].r));
+    }
+    return s;
+  }
+
+  function addLavaTile(state, c, r, beatsLeft) {
+    if (!state || !state.lavaTiles) return;
+    if (!isInsideActive(c, r, state)) return;
+    const k = sqKey(c, r);
+    for (let i = 0; i < state.lavaTiles.length; i++) {
+      if (sqKey(state.lavaTiles[i].c, state.lavaTiles[i].r) === k) {
+        state.lavaTiles[i].beatsLeft = Math.max(state.lavaTiles[i].beatsLeft, beatsLeft);
+        return;
+      }
+    }
+    state.lavaTiles.push({ c, r, beatsLeft });
+  }
+
+  function spawnForgeFissures(state, count) {
+    if (!state || state.mode !== "forge") return;
+    const eMap = buildEnemyMap(state.enemies);
+    const allySet = buildAllySet(state);
+    const lavaSet = buildLavaSet(state);
+    const kKey = sqKey(state.knight.c, state.knight.r);
+    const cands = [];
+    for (let r = 0; r < boardRows(state); r++) {
+      for (let c = state.activeMin; c <= state.activeMax; c++) {
+        const k = sqKey(c, r);
+        if (k === kKey || eMap.has(k) || allySet.has(k) || lavaSet.has(k)) continue;
+        cands.push({ c, r });
+      }
+    }
+    const n = Math.min(count || 2, cands.length);
+    for (let i = 0; i < n; i++) {
+      const idx = Math.floor(state.rng() * cands.length);
+      const pick = cands.splice(idx, 1)[0];
+      addLavaTile(state, pick.c, pick.r, 3);
+      state.events.push({ type: "lava_fissure", c: pick.c, r: pick.r });
+    }
   }
 
   function getLegalPlayerMoves(state) {
@@ -2076,14 +2508,18 @@
     const kc = state.knight.c, kr = state.knight.r;
     const eMap = buildEnemyMap(state.enemies);
     const allySet = buildAllySet(state);
+    const lavaSet = buildLavaSet(state);
+    const siege = isCitadelSiegeActive(state);
 
     for (let i = 0; i < KNIGHT_DELTAS.length; i++) {
       const tc = kc + KNIGHT_DELTAS[i][0];
       const tr = kr + KNIGHT_DELTAS[i][1];
       if (!isInsideActive(tc, tr, state)) continue;
+      if (siege && tr <= 1) continue;
       const tk = sqKey(tc, tr);
-      if (allySet.has(tk)) continue;
+      if (allySet.has(tk) || lavaSet.has(tk)) continue;
       const occ = eMap.get(tk);
+      if (occ && occ.isBoss && occ.armored) continue;
       moves.push({
         c: tc,
         r: tr,
@@ -2099,9 +2535,11 @@
         const tc = kc + CAMEL_DELTAS[i][0];
         const tr = kr + CAMEL_DELTAS[i][1];
         if (!isInsideActive(tc, tr, state)) continue;
+        if (siege && tr <= 1) continue;
         const tk = sqKey(tc, tr);
-        if (allySet.has(tk)) continue;
+        if (allySet.has(tk) || lavaSet.has(tk)) continue;
         const occ = eMap.get(tk);
+        if (occ && occ.isBoss && occ.armored) continue;
         moves.push({
           c: tc,
           r: tr,
@@ -2125,10 +2563,11 @@
     const edition = (editionOpt === "demo" || (!editionOpt && global.LKS_EDITION === "demo")) ? "demo" : "full";
     const resolvedMode = edition === "demo"
       ? "endless"
-      : ((mode === "tight" || mode === "daily" || mode === "boss") ? mode : "endless");
+      : ((mode === "tight" || mode === "daily" || mode === "boss" || mode === "siege" || mode === "forge") ? mode : "endless");
     const resolvedSeed = String(seed || ("CALF-LKS-" + resolvedMode + "-10001"));
     const rng = createRng(resolvedSeed);
-    const startCols = resolvedMode === "tight" ? 6 : 8;
+    const startCols = resolvedMode === "siege" ? 10 : (resolvedMode === "tight" ? 6 : 8);
+    const startRows = resolvedMode === "siege" ? 10 : ROWS;
     const startKnightC = Math.floor((startCols - 1) / 2);
 
     const upgrades = {};
@@ -2141,6 +2580,7 @@
       rng,
       phase: "ready", // "ready" | "playing" | "paused" | "buff" | "gameover" | "demo_complete" | "boss_victory"
       boardWidthCols: startCols,
+      boardRows: startRows,
       activeMin: 0,
       activeMax: startCols - 1,
       collapsedHistory: [],
@@ -2150,7 +2590,7 @@
       minWidthSeen: startCols,
       maxWidthSeen: startCols,
 
-      knight: { c: startKnightC, r: 6 },
+      knight: { c: startKnightC, r: startRows - 2 },
       lastFrom: null,
       shields: 1,
       invulnUntilNextBeat: false,
@@ -2171,26 +2611,38 @@
       buffThreshold: getUpgradeThreshold(0),
       buffChoices: [],
       buffsPicked: 0,
+      startingDraftsLeft: resolvedMode === "siege" ? 3 : 0,
+      startingDraftTotal: resolvedMode === "siege" ? 3 : 0,
+      isStartingDraft: false,
+      hitStopTimer: 0,
 
       upgrades,
       allies: {
         bishop: null, // { c, r, cd, maxCd }
         rook: null,   // { c, r, cd, maxCd, dir }
         pawns: [],    // [{ id, c, r }]
+        troops: [],   // [{ id, type: "P"|"B"|"R", c, r }] autonomous army in War mode
         pawnCd: 0
       },
+      warLastEnemyHeavyId: 0,
+      warLastAllyHeavyId: 0,
+      warTroopKillCounter: 0,
       spursCounter: 0,
       aegisCounter: 0,
       seismicCounter: 0,
       camelCounter: 0,
 
-      bossState: resolvedMode === "boss"
+      bossState: (resolvedMode === "boss" || resolvedMode === "siege" || resolvedMode === "forge")
         ? {
             act: 1,
             overdrive: false,
             bossesDefeated: 0,
-            spawnTimer: BOSS_DEFS.iron_rook.spawnDelaySec,
-            spawnDuration: BOSS_DEFS.iron_rook.spawnDelaySec,
+            spawnTimer: resolvedMode === "forge"
+              ? BOSS_DEFS.colossus_rook.spawnDelaySec
+              : (resolvedMode === "siege" ? BOSS_DEFS.citadel_king.spawnDelaySec : BOSS_DEFS.iron_rook.spawnDelaySec),
+            spawnDuration: resolvedMode === "forge"
+              ? BOSS_DEFS.colossus_rook.spawnDelaySec
+              : (resolvedMode === "siege" ? BOSS_DEFS.citadel_king.spawnDelaySec : BOSS_DEFS.iron_rook.spawnDelaySec),
             spawnedForAct: false,
             pendingBoss: null,
             activeBoss: null,
@@ -2198,6 +2650,7 @@
           }
         : null,
 
+      lavaTiles: [],
       nextEntityId: 1,
       enemies: [],
       pendingSpawns: [],
@@ -2208,8 +2661,17 @@
 
     state.collapseTimer = nextCollapseInterval(rng, state);
 
-    enqueueTelegraphedSpawn(state, "p", 2);
-    enqueueTelegraphedSpawn(state, "p", 2);
+    if (resolvedMode === "forge") {
+      enqueueTelegraphedSpawn(state, "p", 2);
+      enqueueTelegraphedSpawn(state, "b", 2);
+      spawnForgeFissures(state, 2);
+    } else if (resolvedMode === "siege") {
+      spawnCitadelUnit(state, "p", null, true);
+      spawnCitadelUnit(state, "p", null, true);
+    } else {
+      enqueueTelegraphedSpawn(state, "p", 2);
+      enqueueTelegraphedSpawn(state, "p", 2);
+    }
     state.threatMap = computeThreatMap(state);
     return state;
   }
@@ -2254,6 +2716,9 @@
     const eMap = buildEnemyMap(state.enemies);
     const allySet = buildAllySet(state);
     const pendingSet = new Set(state.pendingSpawns.map(s => sqKey(s.c, s.r)));
+    const pendingBossKey = (state.bossState && state.bossState.pendingBoss)
+      ? sqKey(state.bossState.pendingBoss.c, state.bossState.pendingBoss.r)
+      : -1;
     const knightKey = sqKey(state.knight.c, state.knight.r);
     const cands = [];
 
@@ -2261,9 +2726,9 @@
       for (let c = state.activeMin; c <= state.activeMax; c++) {
         if (state.collapseWarning && state.collapseWarning.col === c) continue;
         const k = sqKey(c, r);
-        if (k === knightKey || eMap.has(k) || pendingSet.has(k) || allySet.has(k)) continue;
+        if (k === knightKey || eMap.has(k) || pendingSet.has(k) || allySet.has(k) || k === pendingBossKey) continue;
         const probe = { id: -999, type, c, r, frozenBeats: 0 };
-        const threats = getPieceThreatSquares(probe, state, eMap);
+        const threats = getPieceThreatSquares(probe, state, eMap, allySet);
         let hitsKnight = false;
         for (let i = 0; i < threats.length; i++) {
           if (threats[i][0] === state.knight.c && threats[i][1] === state.knight.r) {
@@ -2298,30 +2763,37 @@
     return sp;
   }
 
-  function findSafeBackRankSquare(state, preferSide) {
+  function findFreeActiveSquare(state, rowsOrder, preferSide, allowCollapsing) {
     const eMap = buildEnemyMap(state.enemies);
     const allySet = buildAllySet(state);
+    const pendingSet = new Set(state.pendingSpawns.map(s => sqKey(s.c, s.r)));
+    const pendingBossKey = (state.bossState && state.bossState.pendingBoss)
+      ? sqKey(state.bossState.pendingBoss.c, state.bossState.pendingBoss.r)
+      : -1;
     const kKey = sqKey(state.knight.c, state.knight.r);
-    const rowsToTry = [7, 6];
-    for (let ri = 0; ri < rowsToTry.length; ri++) {
-      const r = rowsToTry[ri];
-      const cols = [];
-      for (let c = state.activeMin; c <= state.activeMax; c++) cols.push(c);
-      if (preferSide === "right") cols.reverse();
-      for (let ci = 0; ci < cols.length; ci++) {
-        const c = cols[ci];
-        if (state.collapseWarning && state.collapseWarning.col === c) continue;
-        const k = sqKey(c, r);
-        if (k === kKey || eMap.has(k) || allySet.has(k)) continue;
-        return { c, r };
-      }
+    const maxRows = boardRows(state);
+    let rows = rowsOrder;
+    if (!rows) {
+      rows = [];
+      for (let rr = maxRows - 1; rr >= 0; rr--) rows.push(rr);
     }
-    // Second pass allowing collapsing column if nowhere else
-    for (let r = 7; r >= 5; r--) {
-      for (let c = state.activeMin; c <= state.activeMax; c++) {
-        const k = sqKey(c, r);
-        if (k === kKey || eMap.has(k) || allySet.has(k)) continue;
-        return { c, r };
+    const passes = allowCollapsing ? [false, true] : [false];
+
+    for (let pass = 0; pass < passes.length; pass++) {
+      const ignoreCollapse = passes[pass];
+      for (let ri = 0; ri < rows.length; ri++) {
+        const r = rows[ri];
+        if (r < 0 || r >= maxRows) continue;
+        const cols = [];
+        for (let c = state.activeMin; c <= state.activeMax; c++) cols.push(c);
+        if (preferSide === "right") cols.reverse();
+        for (let ci = 0; ci < cols.length; ci++) {
+          const c = cols[ci];
+          if (!ignoreCollapse && state.collapseWarning && state.collapseWarning.col === c) continue;
+          const k = sqKey(c, r);
+          if (k === kKey || eMap.has(k) || allySet.has(k) || pendingSet.has(k) || k === pendingBossKey) continue;
+          return { c, r };
+        }
       }
     }
     return null;
@@ -2335,16 +2807,21 @@
     const eMap = buildEnemyMap(state.enemies);
     const allySet = buildAllySet(state);
     const pendingSet = new Set(state.pendingSpawns.map(s => sqKey(s.c, s.r)));
+    const pendingBossKey = (state.bossState && state.bossState.pendingBoss)
+      ? sqKey(state.bossState.pendingBoss.c, state.bossState.pendingBoss.r)
+      : -1;
     const kKey = sqKey(state.knight.c, state.knight.r);
     const cands = [];
-    const rows = [5, 6, 4];
+    const maxR = boardRows(state);
+    const rows = [maxR - 3, maxR - 2, maxR - 4];
     for (let ri = 0; ri < rows.length; ri++) {
       const r = rows[ri];
+      if (r < 0 || r >= maxR) continue;
       for (let c = state.activeMin; c <= state.activeMax; c++) {
         if (state.collapseWarning && state.collapseWarning.col === c) continue;
         const k = sqKey(c, r);
-        if (k === kKey || eMap.has(k) || allySet.has(k) || pendingSet.has(k)) continue;
-        cands.push({ c, r, w: r === 5 ? 3 : (r === 6 ? 2 : 1) });
+        if (k === kKey || eMap.has(k) || allySet.has(k) || pendingSet.has(k) || k === pendingBossKey) continue;
+        cands.push({ c, r, w: ri === 0 ? 3 : (ri === 1 ? 2 : 1) });
       }
     }
     if (cands.length === 0) return null;
@@ -2383,24 +2860,40 @@
 
   function getBossCrossSquares(c, r, state) {
     const sqs = [];
-    for (let col = state.activeMin; col <= state.activeMax; col++) {
-      if (col !== c) sqs.push([col, r]);
-    }
-    for (let row = 0; row < ROWS; row++) {
-      if (row !== r) sqs.push([c, row]);
+    const eMap = buildEnemyMap(state.enemies);
+    const allySet = buildAllySet(state);
+    for (let d = 0; d < ORTHO_DIRS.length; d++) {
+      const dc = ORTHO_DIRS[d][0], dr = ORTHO_DIRS[d][1];
+      let step = 1;
+      while (true) {
+        const tc = c + dc * step, tr = r + dr * step;
+        if (!isInsideActive(tc, tr, state)) break;
+        const tk = sqKey(tc, tr);
+        const occ = eMap.get(tk);
+        if (occ && !(occ.c === c && occ.r === r)) break;
+        sqs.push([tc, tr]);
+        if (allySet.has(tk)) break;
+        step += 1;
+      }
     }
     return sqs;
   }
 
   function getBossDiagXSquares(c, r, state) {
     const sqs = [];
+    const eMap = buildEnemyMap(state.enemies);
+    const allySet = buildAllySet(state);
     for (let d = 0; d < DIAG_DIRS.length; d++) {
       const dc = DIAG_DIRS[d][0], dr = DIAG_DIRS[d][1];
       let step = 1;
       while (true) {
         const tc = c + dc * step, tr = r + dr * step;
         if (!isInsideActive(tc, tr, state)) break;
+        const tk = sqKey(tc, tr);
+        const occ = eMap.get(tk);
+        if (occ && !(occ.c === c && occ.r === r)) break;
         sqs.push([tc, tr]);
+        if (allySet.has(tk)) break;
         step += 1;
       }
     }
@@ -2435,21 +2928,26 @@
 
   function getBossBeamSegments(boss, telegraph, state) {
     const segs = [];
-    if (!telegraph) return segs;
-    if (telegraph.kind === "cross") {
-      segs.push({ x1: state.activeMin, y1: boss.r, x2: state.activeMax, y2: boss.r });
-      segs.push({ x1: boss.c, y1: 0, x2: boss.c, y2: ROWS - 1 });
-    } else if (telegraph.kind === "diag_x") {
-      function rayEnd(dc, dr) {
-        let tc = boss.c, tr = boss.r;
-        while (isInsideActive(tc + dc, tr + dr, state)) {
-          tc += dc;
-          tr += dr;
-        }
-        return [tc, tr];
+    if (!telegraph || !telegraph.squares || !telegraph.squares.length) return segs;
+    const sqSet = new Set(telegraph.squares.map(s => sqKey(s[0], s[1])));
+
+    function traceRay(dc, dr) {
+      let tc = boss.c, tr = boss.r;
+      while (sqSet.has(sqKey(tc + dc, tr + dr))) {
+        tc += dc;
+        tr += dr;
       }
-      const nw = rayEnd(-1, -1), se = rayEnd(1, 1);
-      const ne = rayEnd(1, -1), sw = rayEnd(-1, 1);
+      return [tc, tr];
+    }
+
+    if (telegraph.kind === "cross") {
+      const l = traceRay(-1, 0), r = traceRay(1, 0);
+      const u = traceRay(0, -1), d = traceRay(0, 1);
+      if (l[0] !== r[0] || l[1] !== r[1]) segs.push({ x1: l[0], y1: l[1], x2: r[0], y2: r[1] });
+      if (u[0] !== d[0] || u[1] !== d[1]) segs.push({ x1: u[0], y1: u[1], x2: d[0], y2: d[1] });
+    } else if (telegraph.kind === "diag_x") {
+      const nw = traceRay(-1, -1), se = traceRay(1, 1);
+      const ne = traceRay(1, -1), sw = traceRay(-1, 1);
       if (nw[0] !== se[0] || nw[1] !== se[1]) segs.push({ x1: nw[0], y1: nw[1], x2: se[0], y2: se[1] });
       if (ne[0] !== sw[0] || ne[1] !== sw[1]) segs.push({ x1: ne[0], y1: ne[1], x2: sw[0], y2: sw[1] });
     } else if (telegraph.kind === "castle_dash") {
@@ -2461,7 +2959,9 @@
   function enqueueBossSpawn(state, actOpt) {
     if (!state || !state.bossState) return null;
     const act = actOpt || state.bossState.act;
-    const bossKey = BOSS_ACT_KEYS[act - 1];
+    const bossKey = state.mode === "forge"
+      ? "colossus_rook"
+      : (state.mode === "siege" ? "citadel_king" : BOSS_ACT_KEYS[act - 1]);
     const def = BOSS_DEFS[bossKey];
     if (!def) return null;
 
@@ -2473,6 +2973,7 @@
 
     const eMap = buildEnemyMap(state.enemies);
     const allySet = buildAllySet(state);
+    const pendingSet = new Set(state.pendingSpawns.map(s => sqKey(s.c, s.r)));
     const knightKey = sqKey(state.knight.c, state.knight.r);
     const mid = (state.activeMin + state.activeMax) / 2;
     const cands = [];
@@ -2480,7 +2981,7 @@
     for (let r = 0; r <= 1; r++) {
       for (let c = state.activeMin; c <= state.activeMax; c++) {
         const k = sqKey(c, r);
-        if (k === knightKey || eMap.has(k) || allySet.has(k)) continue;
+        if (k === knightKey || eMap.has(k) || allySet.has(k) || pendingSet.has(k)) continue;
         // Avoid spawning already adjacent-threatening the Knight
         const dist = Math.max(Math.abs(c - state.knight.c), Math.abs(r - state.knight.r));
         if (dist <= 1) continue;
@@ -2488,19 +2989,18 @@
       }
     }
     if (cands.length === 0) {
-      for (let r = 0; r <= 2; r++) {
+      for (let r = 0; r < boardRows(state); r++) {
         for (let c = state.activeMin; c <= state.activeMax; c++) {
           const k = sqKey(c, r);
-          if (k === knightKey || allySet.has(k)) continue;
+          if (k === knightKey || eMap.has(k) || allySet.has(k) || pendingSet.has(k)) continue;
           cands.push({ c, r, score: Math.abs(c - mid) + r });
         }
       }
     }
-    cands.sort((a, b) => a.score - b.score || a.r - b.r || a.c - b.c);
-    const chosen = cands[0] || { c: Math.round(mid), r: 0 };
+    if (cands.length === 0) return null;
 
-    // Clear any regular pending spawn on that exact square
-    state.pendingSpawns = state.pendingSpawns.filter(s => !(s.c === chosen.c && s.r === chosen.r));
+    cands.sort((a, b) => a.score - b.score || a.r - b.r || a.c - b.c);
+    const chosen = cands[0];
 
     const pb = {
       id: state.nextEntityId++,
@@ -2518,6 +3018,257 @@
     return pb;
   }
 
+  function spawnCitadelUnit(state, type, nearPos, readyInSiegeZone) {
+    const eMap = buildEnemyMap(state.enemies);
+    const allySet = buildAllySet(state);
+    const pendingSet = new Set(state.pendingSpawns.map(s => sqKey(s.c, s.r)));
+    const pendingBossKey = (state.bossState && state.bossState.pendingBoss)
+      ? sqKey(state.bossState.pendingBoss.c, state.bossState.pendingBoss.r)
+      : -1;
+    const knightKey = sqKey(state.knight.c, state.knight.r);
+    const cands = [];
+
+    if (nearPos) {
+      for (let dr = -2; dr <= 2; dr++) {
+        for (let dc = -2; dc <= 2; dc++) {
+          if (dc === 0 && dr === 0) continue;
+          const dist = Math.max(Math.abs(dc), Math.abs(dr));
+          const c = nearPos.c + dc, r = nearPos.r + dr;
+          if (!isInsideActive(c, r, state)) continue;
+          if (state.collapseWarning && state.collapseWarning.col === c) continue;
+          const k = sqKey(c, r);
+          if (k === knightKey || eMap.has(k) || allySet.has(k) || pendingSet.has(k) || k === pendingBossKey) continue;
+          cands.push({ c, r, score: dist + Math.abs(r - nearPos.r) * 0.2 });
+        }
+      }
+      cands.sort((a, b) => a.score - b.score || a.r - b.r || a.c - b.c);
+      if (cands.length === 0) return null;
+      const pickPool = cands.slice(0, Math.min(4, cands.length));
+      const chosen = pickPool[Math.floor(state.rng() * pickPool.length)];
+      const sp = {
+        id: state.nextEntityId++,
+        type,
+        c: chosen.c,
+        r: chosen.r,
+        beatsLeft: 1
+      };
+      state.pendingSpawns.push(sp);
+      return sp;
+    }
+
+    // Fortified Siege Zone (ranks 7 & 8 -> r = 0, 1): pieces spawn ready to march down!
+    for (let r = 0; r <= 1; r++) {
+      for (let c = state.activeMin; c <= state.activeMax; c++) {
+        if (state.collapseWarning && state.collapseWarning.col === c) continue;
+        const k = sqKey(c, r);
+        if (k === knightKey || eMap.has(k) || allySet.has(k) || pendingSet.has(k) || k === pendingBossKey) continue;
+        cands.push({ c, r, w: r === 1 ? 2 : 3 });
+      }
+    }
+    if (cands.length === 0) return null;
+
+    let totalW = 0;
+    for (let i = 0; i < cands.length; i++) totalW += cands[i].w;
+    let roll = state.rng() * totalW;
+    let chosen = cands[0];
+    for (let i = 0; i < cands.length; i++) {
+      roll -= cands[i].w;
+      if (roll <= 0) { chosen = cands[i]; break; }
+    }
+
+    if (readyInSiegeZone) {
+      const probe = { id: -998, type, c: chosen.c, r: chosen.r, frozenBeats: 0 };
+      const threats = getPieceThreatSquares(probe, state, eMap, allySet);
+      let hitsKnight = false;
+      for (let i = 0; i < threats.length; i++) {
+        if (threats[i][0] === state.knight.c && threats[i][1] === state.knight.r) {
+          hitsKnight = true;
+          break;
+        }
+      }
+      if (!hitsKnight) {
+        const unit = {
+          id: state.nextEntityId++,
+          type,
+          c: chosen.c,
+          r: chosen.r,
+          cd: 1,
+          frozenBeats: 0
+        };
+        state.enemies.push(unit);
+        return unit;
+      }
+    }
+
+    const sp = {
+      id: state.nextEntityId++,
+      type,
+      c: chosen.c,
+      r: chosen.r,
+      beatsLeft: 1
+    };
+    state.pendingSpawns.push(sp);
+    return sp;
+  }
+
+  function launchCitadelReinforcements(state, boss, count) {
+    const phase = getCitadelPhase(boss);
+    const n = count || 2;
+    for (let i = 0; i < n; i++) {
+      const roll = state.rng();
+      let type = "p";
+      if (phase === 1) {
+        type = roll < 0.35 ? "b" : "p";
+      } else if (phase === 2) {
+        type = roll < 0.18 ? "r" : (roll < 0.56 ? "b" : "p");
+      } else {
+        type = roll < 0.42 ? "r" : (roll < 0.82 ? "b" : "p");
+      }
+      spawnCitadelUnit(state, type, null, true);
+    }
+  }
+
+  function spawnWarAllyTroop(state, forcedType) {
+    if (!state || !state.allies || !state.allies.troops) return null;
+    if (state.allies.troops.length >= 5) return null;
+    const maxR = boardRows(state);
+    const eMap = buildEnemyMap(state.enemies);
+    const allySet = buildAllySet(state);
+    const pendingSet = new Set(state.pendingSpawns.map(s => sqKey(s.c, s.r)));
+    const kKey = sqKey(state.knight.c, state.knight.r);
+    const cands = [];
+    for (let r = maxR - 1; r >= maxR - 2; r--) {
+      for (let c = state.activeMin; c <= state.activeMax; c++) {
+        const k = sqKey(c, r);
+        if (k === kKey || eMap.has(k) || allySet.has(k) || pendingSet.has(k)) continue;
+        cands.push({ c, r, w: r === maxR - 1 ? 3 : 2 });
+      }
+    }
+    if (cands.length === 0) return null;
+    let total = 0;
+    for (let i = 0; i < cands.length; i++) total += cands[i].w;
+    let roll = state.rng() * total;
+    let chosen = cands[0];
+    for (let i = 0; i < cands.length; i++) {
+      roll -= cands[i].w;
+      if (roll <= 0) { chosen = cands[i]; break; }
+    }
+    let type = forcedType;
+    if (!type || type === "P") {
+      type = state.rng() < 0.42 ? "R" : "B";
+    }
+    const troop = { id: state.nextEntityId++, type, c: chosen.c, r: chosen.r, cd: 2 };
+    state.allies.troops.push(troop);
+    state.events.push({ type: "ally_deploy", ally: "troop", c: troop.c, r: troop.r });
+    return troop;
+  }
+
+  function awardWarTroopKill(state, enemy) {
+    const pts = Math.round(pieceBasePoints(enemy.type) * 0.5);
+    state.score += pts;
+    state.allyKills += 1;
+    state.warTroopKillCounter = (state.warTroopKillCounter || 0) + 1;
+    if (state.warTroopKillCounter >= 3) {
+      state.warTroopKillCounter = 0;
+      state.buffCharge += 1;
+    }
+    return pts;
+  }
+
+  function stepWarAllies(state) {
+    if (!state || !state.allies || !state.allies.troops || state.allies.troops.length === 0) return;
+    const eMap = buildEnemyMap(state.enemies);
+    const allySet = buildAllySet(state);
+    const knightKey = sqKey(state.knight.c, state.knight.r);
+
+    // Every White Bishop/Rook troop moves on its own 2-beat cadence with massive long range!
+    const heavies = state.allies.troops.slice().sort((a, b) => a.id - b.id);
+    for (let hi = 0; hi < heavies.length; hi++) {
+      if (state.phase !== "playing") return;
+      const chosen = heavies[hi];
+      chosen.cd = (typeof chosen.cd === "number" ? chosen.cd : 2) - 1;
+      if (chosen.cd > 0) continue;
+      chosen.cd = 2;
+
+      const oldK = sqKey(chosen.c, chosen.r);
+      const dirs = chosen.type === "B" ? DIAG_DIRS : ORTHO_DIRS;
+      const maxRange = chosen.type === "B" ? 7 : 8;
+      let bestCap = null;
+      let bestCapDist = Infinity;
+
+      for (let d = 0; d < dirs.length; d++) {
+        const dc = dirs[d][0], dr = dirs[d][1];
+        for (let step = 1; step <= maxRange; step++) {
+          const tc = chosen.c + dc * step, tr = chosen.r + dr * step;
+          if (!isInsideActive(tc, tr, state)) break;
+          const tk = sqKey(tc, tr);
+          if (tk === knightKey || allySet.has(tk)) break;
+          const occ = eMap.get(tk);
+          if (occ) {
+            if (step < bestCapDist) {
+              bestCap = occ;
+              bestCapDist = step;
+            }
+            break;
+          }
+        }
+      }
+
+      if (bestCap) {
+        const tk = sqKey(bestCap.c, bestCap.r);
+        if (bestCap.isBoss) {
+          const hitRes = damageBoss(state, bestCap, 1, "ally_troop");
+          state.events.push({ type: "npc_clash", c: bestCap.c, r: bestCap.r, winner: "white", bossHit: true });
+          if (hitRes.killed) {
+            eMap.delete(tk);
+            allySet.delete(oldK);
+            chosen.c = bestCap.c;
+            chosen.r = bestCap.r;
+            allySet.add(tk);
+          }
+        } else {
+          state.enemies = state.enemies.filter(e => e.id !== bestCap.id);
+          eMap.delete(tk);
+          awardWarTroopKill(state, bestCap);
+          allySet.delete(oldK);
+          chosen.c = bestCap.c;
+          chosen.r = bestCap.r;
+          allySet.add(tk);
+          state.events.push({ type: "npc_clash", c: chosen.c, r: chosen.r, winner: "white" });
+        }
+        continue;
+      }
+
+      let goalC = (state.activeMin + state.activeMax) / 2;
+      let goalR = 2;
+      if (state.enemies.length > 0) {
+        let nearest = state.enemies[0], minD = Infinity;
+        for (let i = 0; i < state.enemies.length; i++) {
+          const e = state.enemies[i];
+          const d = Math.abs(e.c - chosen.c) + Math.abs(e.r - chosen.r);
+          if (d < minD) { minD = d; nearest = e; }
+        }
+        goalC = nearest.c;
+        goalR = nearest.r;
+      }
+      let bestStep = null, bestScore = Infinity;
+      for (let d = 0; d < dirs.length; d++) {
+        const nc = chosen.c + dirs[d][0], nr = chosen.r + dirs[d][1];
+        if (!isInsideActive(nc, nr, state)) continue;
+        const nk = sqKey(nc, nr);
+        if (nk === knightKey || allySet.has(nk) || eMap.has(nk)) continue;
+        const dist = Math.abs(nc - goalC) + Math.abs(nr - goalR);
+        if (dist < bestScore) { bestScore = dist; bestStep = [nc, nr, nk]; }
+      }
+      if (bestStep) {
+        allySet.delete(oldK);
+        chosen.c = bestStep[0];
+        chosen.r = bestStep[1];
+        allySet.add(bestStep[2]);
+      }
+    }
+  }
+
   function triggerFreeUpgradeDraft(state, reason) {
     const choices = buildUpgradeChoices(state);
     if (choices.length === 0) {
@@ -2533,13 +3284,61 @@
     return true;
   }
 
+  function spawnBossCounterPiece(state, boss, targetC, targetR) {
+    const eMap = buildEnemyMap(state.enemies);
+    const allySet = buildAllySet(state);
+    const pendingSet = new Set(state.pendingSpawns.map(s => sqKey(s.c, s.r)));
+    const knightKey = sqKey(targetC, targetR);
+    const typeOrder = boss.bossKey === "empress_queen"
+      ? ["r", "b", "p"]
+      : (boss.bossKey === "twin_castle" ? ["b", "p", "r"] : ["p", "b", "r"]);
+
+    for (let ti = 0; ti < typeOrder.length; ti++) {
+      const type = typeOrder[ti];
+      const cands = [];
+      for (let r = 0; r < boardRows(state); r++) {
+        for (let c = state.activeMin; c <= state.activeMax; c++) {
+          if (state.collapseWarning && state.collapseWarning.col === c) continue;
+          const k = sqKey(c, r);
+          if (k === knightKey || eMap.has(k) || allySet.has(k) || pendingSet.has(k)) continue;
+          const probe = { id: -997, type, c, r, frozenBeats: 0 };
+          const threats = getPieceThreatSquares(probe, state, eMap, allySet, { c: targetC, r: targetR });
+          for (let j = 0; j < threats.length; j++) {
+            if (threats[j][0] === targetC && threats[j][1] === targetR) {
+              cands.push({ c, r });
+              break;
+            }
+          }
+        }
+      }
+      if (cands.length > 0) {
+        const chosen = cands[Math.floor(state.rng() * cands.length)];
+        const sp = {
+          id: state.nextEntityId++,
+          type,
+          c: chosen.c,
+          r: chosen.r,
+          beatsLeft: 1
+        };
+        state.pendingSpawns.push(sp);
+        state.events.push({ type: "boss_counter_spawn", c: sp.c, r: sp.r, piece: sp.type });
+        return sp;
+      }
+    }
+    return null;
+  }
+
   function damageBoss(state, boss, amount, source) {
     if (!boss || !boss.isBoss || boss.hp <= 0) return { killed: false, hpLeft: 0 };
+    if (boss.armored) {
+      state.events.push({ type: "boss_armor_block", c: boss.c, r: boss.r, source: source || "knight" });
+      return { killed: false, hpLeft: boss.hp, blocked: true };
+    }
     const dmg = amount || 1;
     boss.hp = Math.max(0, boss.hp - dmg);
     const killed = boss.hp <= 0;
 
-    if (source === "knight") {
+    if (source === "knight" && boss.bossKey !== "citadel_king" && boss.bossKey !== "colossus_rook") {
       // Stun Boss for 1 beat & clear pending telegraph cleanly!
       boss.stunBeats = Math.max(boss.stunBeats || 0, 1);
       boss.telegraph = null;
@@ -2559,11 +3358,31 @@
     });
 
     if (!killed) {
-      if (boss.bossKey === "iron_rook") {
-        enqueueTelegraphedSpawn(state, "p", 2);
-      } else if (boss.bossKey === "empress_queen") {
-        enqueueTelegraphedSpawn(state, "p", 2);
-        enqueueTelegraphedSpawn(state, "b", 2);
+      if (BOSS_ACT_KEYS.includes(boss.bossKey)) {
+        if (source === "knight") {
+          spawnBossCounterPiece(state, boss, state.knight.c, state.knight.r);
+        }
+      } else if (boss.bossKey === "citadel_king") {
+        boss.phase = getCitadelPhase(boss);
+        if (source === "knight" || boss.r >= 2) {
+          const preferSide = state.knight.c <= (state.activeMin + state.activeMax) / 2 ? "right" : "left";
+          const retreatSq = findFreeActiveSquare(state, [0, 1], preferSide, true);
+          if (retreatSq) {
+            boss.c = retreatSq.c;
+            boss.r = retreatSq.r;
+          }
+          boss.retreatBeats = 2;
+          boss.stunBeats = 0;
+          boss.telegraph = null;
+          launchCitadelReinforcements(state, boss, boss.phase >= 3 ? 2 : 1);
+          state.events.push({
+            type: "boss_citadel_retreat",
+            c: boss.c,
+            r: boss.r,
+            phase: boss.phase,
+            retreatBeats: 2
+          });
+        }
       }
       state.threatMap = computeThreatMap(state);
       return { killed: false, hpLeft: boss.hp };
@@ -2629,6 +3448,22 @@
         captures: state.captures,
         bossesDefeated: state.bossState ? state.bossState.bossesDefeated : 3
       });
+    } else if (boss.bossKey === "citadel_king" || boss.bossKey === "colossus_rook") {
+      state.enemies = [];
+      state.pendingSpawns = [];
+      state.collapseWarning = null;
+      if (state.bossState) {
+        state.bossState.act = 1;
+        state.bossState.conqueredTimeSec = state.elapsedSec;
+      }
+      state.phase = "boss_victory";
+      state.events.push({
+        type: "boss_gauntlet_victory",
+        score: state.score,
+        timeSec: state.elapsedSec,
+        captures: state.captures,
+        bossesDefeated: 1
+      });
     }
 
     state.threatMap = computeThreatMap(state);
@@ -2649,6 +3484,9 @@
       boss.stunBeats -= 1;
       boss.telegraph = null;
       boss.cycleStep = 0;
+      if (boss.bossKey === "colossus_rook" && boss.stunBeats <= 0) {
+        boss.armored = true;
+      }
       return false;
     }
     if (boss.frozenBeats && boss.frozenBeats > 0) {
@@ -2666,6 +3504,221 @@
     }
     const allySet = buildAllySet(state);
     const knightKey = sqKey(state.knight.c, state.knight.r);
+
+    // FORGE MODE BOSS: THE COLOSSUS ROOK (7 HP, 3 Phases, Armored Wall-Charge -> 2-Beat Vulnerable Stun!)
+    if (boss.bossKey === "colossus_rook") {
+      boss.phase = getColossusPhase(boss);
+      boss.armored = true;
+
+      function buildColossusChargeTelegraph(dc, dr) {
+        const sqs = [];
+        let tc = boss.c, tr = boss.r;
+        let destC = boss.c, destR = boss.r;
+        while (true) {
+          const nc = tc + dc, nr = tr + dr;
+          if (!isInsideActive(nc, nr, state)) break;
+          tc = nc; tr = nr;
+          sqs.push([tc, tr]);
+          if (!allySet.has(sqKey(tc, tr))) {
+            destC = tc; destR = tr;
+          }
+        }
+        return {
+          kind: "colossus_charge",
+          dc, dr,
+          destC, destR,
+          squares: sqs
+        };
+      }
+
+      function pickChargeDirTowardKnight(forbidAxis) {
+        const dx = state.knight.c - boss.c;
+        const dy = state.knight.r - boss.r;
+        let dc = 0, dr = 0;
+        if (forbidAxis === "h") {
+          dr = dy >= 0 ? 1 : -1;
+          if (!isInsideActive(boss.c, boss.r + dr, state)) dr = -dr;
+        } else if (forbidAxis === "v") {
+          dc = dx >= 0 ? 1 : -1;
+          if (!isInsideActive(boss.c + dc, boss.r, state)) dc = -dc;
+        } else {
+          if (Math.abs(dx) >= Math.abs(dy)) {
+            dc = dx >= 0 ? 1 : -1;
+            if (!isInsideActive(boss.c + dc, boss.r, state)) { dc = 0; dr = dy >= 0 ? 1 : -1; }
+          } else {
+            dr = dy >= 0 ? 1 : -1;
+            if (!isInsideActive(boss.c, boss.r + dr, state)) { dr = 0; dc = dx >= 0 ? 1 : -1; }
+          }
+        }
+        if (!isInsideActive(boss.c + dc, boss.r + dr, state)) {
+          for (let d = 0; d < ORTHO_DIRS.length; d++) {
+            if (isInsideActive(boss.c + ORTHO_DIRS[d][0], boss.r + ORTHO_DIRS[d][1], state)) {
+              dc = ORTHO_DIRS[d][0]; dr = ORTHO_DIRS[d][1]; break;
+            }
+          }
+        }
+        return [dc, dr];
+      }
+
+      if (!boss.telegraph) {
+        if (boss.c !== state.knight.c && boss.r !== state.knight.r) {
+          const dx = state.knight.c - boss.c;
+          const dy = state.knight.r - boss.r;
+          const stepC = Math.abs(dx) <= Math.abs(dy) ? Math.sign(dx) : 0;
+          const stepR = stepC === 0 ? Math.sign(dy) : 0;
+          for (let s = 0; s < 2; s++) {
+            const nc = boss.c + stepC, nr = boss.r + stepR;
+            if (!isInsideActive(nc, nr, state)) break;
+            const nk = sqKey(nc, nr);
+            if (occSet.has(nk) || allySet.has(nk) || nk === knightKey) break;
+            boss.c = nc; boss.r = nr;
+            if (boss.c === state.knight.c || boss.r === state.knight.r) break;
+          }
+        }
+        const dir = pickChargeDirTowardKnight(null);
+        boss.telegraph = buildColossusChargeTelegraph(dir[0], dir[1]);
+        boss.chargeLeg = 1;
+        state.events.push({
+          type: "boss_telegraph",
+          bossKey: boss.bossKey,
+          kind: "colossus_charge",
+          c: boss.c,
+          r: boss.r
+        });
+        return false;
+      }
+
+      const tele = boss.telegraph;
+      const startC = boss.c, startR = boss.r;
+      let hitKnight = false;
+      const crushedIds = new Set();
+
+      for (let i = 0; i < tele.squares.length; i++) {
+        const sc = tele.squares[i][0], sr = tele.squares[i][1];
+        if (sc === state.knight.c && sr === state.knight.r) hitKnight = true;
+        for (let ei = 0; ei < state.enemies.length; ei++) {
+          const en = state.enemies[ei];
+          if (!en.isBoss && en.c === sc && en.r === sr) crushedIds.add(en.id);
+        }
+      }
+      if (crushedIds.size > 0) {
+        state.enemies = state.enemies.filter(e => !crushedIds.has(e.id));
+      }
+
+      // Phase 3: Leave a burning Lava Trail behind the Colossus!
+      if (boss.phase >= 3) {
+        addLavaTile(state, startC, startR, 3);
+        for (let i = 0; i < tele.squares.length; i++) {
+          const sc = tele.squares[i][0], sr = tele.squares[i][1];
+          if (sc === tele.destC && sr === tele.destR) continue;
+          if (sc === state.knight.c && sr === state.knight.r) continue;
+          if (allySet.has(sqKey(sc, sr))) continue;
+          addLavaTile(state, sc, sr, 3);
+        }
+      }
+
+      boss.c = tele.destC;
+      boss.r = tele.destR;
+
+      state.events.push({
+        type: "boss_beam",
+        bossKey: boss.bossKey,
+        kind: "colossus_charge",
+        beams: [{ x1: startC, y1: startR, x2: boss.c, y2: boss.r }],
+        c: boss.c,
+        r: boss.r
+      });
+
+      if (hitKnight && !wasInvuln && !state.invulnUntilNextBeat) {
+        const outcome = handleKnightHit(state, boss, "boss_beam");
+        if (outcome === "gameover") {
+          boss.telegraph = null;
+          boss.chargeLeg = 0;
+          return true;
+        }
+      }
+
+      // Phase 2 & 3: Double L-Charge!
+      if (boss.phase >= 2 && boss.chargeLeg === 1) {
+        const prevAxis = tele.dc !== 0 ? "h" : "v";
+        const dir2 = pickChargeDirTowardKnight(prevAxis);
+        boss.telegraph = buildColossusChargeTelegraph(dir2[0], dir2[1]);
+        boss.chargeLeg = 2;
+        state.events.push({
+          type: "boss_telegraph",
+          bossKey: boss.bossKey,
+          kind: "colossus_charge",
+          c: boss.c,
+          r: boss.r
+        });
+        return false;
+      }
+
+      // CRASHED INTO WALL -> STUNNED & VULNERABLE FOR 2 BEATS!
+      boss.telegraph = null;
+      boss.chargeLeg = 0;
+      boss.armored = false;
+      boss.stunBeats = 2;
+      state.events.push({
+        type: "boss_colossus_crash",
+        c: boss.c,
+        r: boss.r,
+        phase: boss.phase
+      });
+      return false;
+    }
+
+    // SIEGE MODE BOSS: THE CITADEL KING (3 Phases, 2x / 3x Speed, Guard Summons & 2-Beat Siege Retreat)
+    if (boss.bossKey === "citadel_king") {
+      boss.phase = getCitadelPhase(boss);
+      boss.telegraph = null;
+
+      if (boss.retreatBeats && boss.retreatBeats > 0) {
+        boss.retreatBeats -= 1;
+        launchCitadelReinforcements(state, boss, boss.phase >= 3 ? 2 : 1);
+        state.events.push({
+          type: "boss_citadel_reinforce",
+          c: boss.c,
+          r: boss.r,
+          phase: boss.phase,
+          retreatBeatsLeft: boss.retreatBeats
+        });
+        return false;
+      }
+
+      const steps = boss.phase >= 3 ? 3 : 2;
+      for (let s = 0; s < steps; s++) {
+        let best = null;
+        let bestScore = Infinity;
+        for (let d = 0; d < QUEEN_DIRS.length; d++) {
+          const nc = boss.c + QUEEN_DIRS[d][0], nr = boss.r + QUEEN_DIRS[d][1];
+          if (!isInsideActive(nc, nr, state)) continue;
+          const nk = sqKey(nc, nr);
+          if (occSet.has(nk) || allySet.has(nk) || nk === knightKey) continue;
+          const dx = nc - state.knight.c, dy = nr - state.knight.r;
+          let score = dx * dx + dy * dy + 0.01 * (Math.abs(dx) + Math.abs(dy));
+          if (boss.r <= 1 && nr <= boss.r) score += 25;
+          if (score < bestScore) { bestScore = score; best = [nc, nr]; }
+        }
+        if (!best) break;
+        boss.c = best[0];
+        boss.r = best[1];
+      }
+
+      boss.guardCd = (boss.guardCd || 3) - 1;
+      if (boss.guardCd <= 0) {
+        boss.guardCd = boss.phase >= 3 ? 2 : 3;
+        if (boss.phase === 1) {
+          spawnCitadelUnit(state, "p", { c: boss.c, r: boss.r }, false);
+        } else if (boss.phase === 2) {
+          spawnCitadelUnit(state, state.rng() < 0.5 ? "b" : "p", { c: boss.c, r: boss.r }, false);
+        } else {
+          spawnCitadelUnit(state, state.rng() < 0.45 ? "r" : "b", { c: boss.c, r: boss.r }, false);
+          spawnCitadelUnit(state, "p", { c: boss.c, r: boss.r }, false);
+        }
+      }
+      return false;
+    }
 
     boss.cycleStep = (boss.cycleStep || 0) + 1;
 
@@ -2868,6 +3921,8 @@
     b.maxCd = b.cd;
 
     const eMap = buildEnemyMap(state.enemies);
+    const allySet = buildAllySet(state);
+    const knightKey = sqKey(state.knight.c, state.knight.r);
 
     function scanAxis(dirs) {
       let best = null;
@@ -2879,8 +3934,10 @@
         while (true) {
           const tc = b.c + dc * step, tr = b.r + dr * step;
           if (!isInsideActive(tc, tr, state)) break;
+          const tk = sqKey(tc, tr);
+          if (tk === knightKey || allySet.has(tk)) break;
           if (dr < 0 && step > Math.abs(endR - b.r)) { endC = tc; endR = tr; }
-          const occ = eMap.get(sqKey(tc, tr));
+          const occ = eMap.get(tk);
           if (occ) {
             if (step < bestDist || (step === bestDist && (!best || occ.r > best.r || occ.c < best.c))) {
               best = occ;
@@ -2968,22 +4025,21 @@
     const lv = state.upgrades.allied_rook || 0;
     if (!rk || lv <= 0) return 0;
 
-    // 1. Patrol rank 1 cleanly along active files
+    // 1. Patrol rank 1 cleanly 1 square per beat without jumping over any piece
     const blocked = new Set();
     blocked.add(sqKey(state.knight.c, state.knight.r));
     if (state.allies.bishop) blocked.add(sqKey(state.allies.bishop.c, state.allies.bishop.r));
     for (let i = 0; i < state.allies.pawns.length; i++) blocked.add(sqKey(state.allies.pawns[i].c, state.allies.pawns[i].r));
+    if (state.allies.troops) {
+      for (let i = 0; i < state.allies.troops.length; i++) blocked.add(sqKey(state.allies.troops[i].c, state.allies.troops[i].r));
+    }
     for (let i = 0; i < state.enemies.length; i++) blocked.add(sqKey(state.enemies[i].c, state.enemies[i].r));
 
     function tryPatrol(dir) {
-      let nc = rk.c + dir;
-      while (nc >= state.activeMin && nc <= state.activeMax) {
-        if (!blocked.has(sqKey(nc, rk.r))) {
-          return nc;
-        }
-        nc += dir;
-      }
-      return -1;
+      const nc = rk.c + dir;
+      if (nc < state.activeMin || nc > state.activeMax) return -1;
+      if (blocked.has(sqKey(nc, rk.r))) return -1;
+      return nc;
     }
 
     let nextC = tryPatrol(rk.dir);
@@ -2995,24 +4051,27 @@
       rk.c = nextC;
     }
 
-    // 2. Countdown & fire vertical laser up current file
+    // 2. Countdown & fire vertical laser up current file (blocked by allies & Knight)
     rk.cd -= 1;
     if (rk.cd > 0) return 0;
     rk.cd = rookInterval(lv);
     rk.maxCd = rk.cd;
 
-    const inFile = state.enemies
-      .filter(e => e.c === rk.c && e.r < rk.r)
-      .sort((a, b) => b.r - a.r); // lowest (closest to rank 1) first
+    const eMap = buildEnemyMap(state.enemies);
+    const allySet = buildAllySet(state);
+    const knightKey = sqKey(state.knight.c, state.knight.r);
+    const victims = [];
+    let endR = rk.r;
 
-    let victims = [];
-    let endR = 0;
-    if (lv >= 3) {
-      victims = inFile.slice();
-      endR = 0;
-    } else if (inFile.length > 0) {
-      victims = [inFile[0]];
-      endR = inFile[0].r;
+    for (let rr = rk.r - 1; rr >= 0; rr--) {
+      const tk = sqKey(rk.c, rr);
+      if (tk === knightKey || allySet.has(tk)) break;
+      endR = rr;
+      const occ = eMap.get(tk);
+      if (occ) {
+        victims.push(occ);
+        if (lv < 3) break;
+      }
     }
 
     let totalPts = 0;
@@ -3036,7 +4095,7 @@
     state.events.push({
       type: "ally_laser",
       kind: "rook",
-      beams: [{ x1: rk.c, y1: rk.r, x2: rk.c, y2: endR, hit: victims.length > 0 }],
+      beams: endR < rk.r ? [{ x1: rk.c, y1: rk.r, x2: rk.c, y2: endR, hit: victims.length > 0 }] : [],
       kills: victims.length,
       bossHits,
       pts: totalPts,
@@ -3072,26 +4131,47 @@
   }
 
   function relocateAlliesFromCollapsedCol(state, col) {
+    const preferSide = col < state.activeMin ? "left" : "right";
+
     if (state.allies.bishop && state.allies.bishop.c === col) {
-      const sq = findSafeBackRankSquare(state, col < state.activeMin ? "left" : "right");
+      const sq = findFreeActiveSquare(state, null, preferSide, true);
       if (sq) {
         state.allies.bishop.c = sq.c;
         state.allies.bishop.r = sq.r;
+        state.events.push({ type: "ally_deploy", ally: "bishop", c: sq.c, r: sq.r });
       } else {
-        state.allies.bishop.c = col < state.activeMin ? state.activeMin : state.activeMax;
+        state.allies.bishop = null;
       }
     }
+
     if (state.allies.rook && state.allies.rook.c === col) {
-      const sq = findSafeBackRankSquare(state, col < state.activeMin ? "left" : "right");
+      const sq = findFreeActiveSquare(state, null, preferSide, true);
       if (sq) {
         state.allies.rook.c = sq.c;
         state.allies.rook.r = sq.r;
+        state.events.push({ type: "ally_deploy", ally: "rook", c: sq.c, r: sq.r });
       } else {
-        state.allies.rook.c = col < state.activeMin ? state.activeMin : state.activeMax;
+        state.allies.rook = null;
       }
     }
+
     if (state.allies.pawns.length > 0) {
-      state.allies.pawns = state.allies.pawns.filter(p => p.c !== col);
+      const keptPawns = [];
+      for (let i = 0; i < state.allies.pawns.length; i++) {
+        const p = state.allies.pawns[i];
+        if (p.c !== col) {
+          keptPawns.push(p);
+          continue;
+        }
+        const sq = findFreeActiveSquare(state, [5, 6, 4, 7, 3, 2, 1, 0], preferSide, true);
+        if (sq) {
+          p.c = sq.c;
+          p.r = sq.r;
+          keptPawns.push(p);
+          state.events.push({ type: "ally_deploy", ally: "pawn", c: sq.c, r: sq.r });
+        }
+      }
+      state.allies.pawns = keptPawns;
     }
   }
 
@@ -3113,32 +4193,65 @@
     state.collapseTimer = nextCollapseInterval(state.rng, state);
     state.minWidthSeen = Math.min(state.minWidthSeen, activeWidth(state));
 
+    const preferSide = col < state.activeMin ? "left" : "right";
     const crushedCount = state.enemies.filter(e => !e.isBoss && e.c === col).length;
-    state.enemies.forEach(e => {
-      if (e.isBoss && e.c === col) {
-        e.c = col < state.activeMin ? state.activeMin : state.activeMax;
-        e.telegraph = null;
-      }
-    });
     state.enemies = state.enemies.filter(e => e.isBoss || e.c !== col);
     state.pendingSpawns = state.pendingSpawns.filter(s => s.c !== col);
-    relocateAlliesFromCollapsedCol(state, col);
-    state.events.push({ type: "collapse_seal", col, crushedCount });
+
+    for (let i = 0; i < state.enemies.length; i++) {
+      const e = state.enemies[i];
+      if (e.isBoss && e.c === col) {
+        const sq = findFreeActiveSquare(state, [e.r, 0, 1, 2, 3, 4, 5, 6, 7], preferSide, true);
+        if (sq) {
+          e.c = sq.c;
+          e.r = sq.r;
+        }
+        e.telegraph = null;
+      }
+    }
 
     if (state.knight.c === col) {
       const inwardC = col < state.activeMin ? state.activeMin : state.activeMax;
       if (state.shields > 0) {
         state.shields -= 1;
-        state.knight.c = inwardC;
         state.invulnUntilNextBeat = true;
+        state.hitStopTimer = 1.0;
+
+        const bossOnInward = state.enemies.some(e => e.isBoss && e.c === inwardC && e.r === state.knight.r);
+        if (bossOnInward) {
+          const safeSq = findFreeActiveSquare(state, [state.knight.r, 6, 5, 7, 4, 3, 2, 1, 0], preferSide, true);
+          if (safeSq) {
+            state.knight.c = safeSq.c;
+            state.knight.r = safeSq.r;
+          } else {
+            state.knight.c = inwardC;
+          }
+        } else {
+          state.knight.c = inwardC;
+        }
+
+        const kKey = sqKey(state.knight.c, state.knight.r);
+        if (state.allies.bishop && sqKey(state.allies.bishop.c, state.allies.bishop.r) === kKey) {
+          state.allies.bishop.c = col;
+        }
+        if (state.allies.rook && sqKey(state.allies.rook.c, state.allies.rook.r) === kKey) {
+          state.allies.rook.c = col;
+        }
+        for (let i = 0; i < state.allies.pawns.length; i++) {
+          if (sqKey(state.allies.pawns[i].c, state.allies.pawns[i].r) === kKey) {
+            state.allies.pawns[i].c = col;
+          }
+        }
+
         state.enemies = state.enemies.filter(e => {
+          if (e.isBoss) return true;
           const dist = Math.max(Math.abs(e.c - state.knight.c), Math.abs(e.r - state.knight.r));
           return dist > 1;
         });
         state.threatMap = computeThreatMap(state);
         const attackersAfter = state.threatMap.get(sqKey(state.knight.c, state.knight.r));
         if (attackersAfter && attackersAfter.length > 0) {
-          const atkIds = new Set(attackersAfter.map(a => a.id));
+          const atkIds = new Set(attackersAfter.filter(a => !a.isBoss).map(a => a.id));
           state.enemies = state.enemies.filter(e => !atkIds.has(e.id));
         }
         state.events.push({ type: "shield_break", reason: "collapse", col, c: state.knight.c, r: state.knight.r });
@@ -3154,6 +4267,8 @@
       }
     }
 
+    relocateAlliesFromCollapsedCol(state, col);
+    state.events.push({ type: "collapse_seal", col, crushedCount });
     state.threatMap = computeThreatMap(state);
     return true;
   }
@@ -3210,6 +4325,7 @@
     if (state.shields > 0) {
       state.shields -= 1;
       state.invulnUntilNextBeat = true;
+      state.hitStopTimer = 1.0;
       const kc = state.knight.c, kr = state.knight.r;
       const before = state.enemies.length;
       state.enemies = state.enemies.filter(e => {
@@ -3275,6 +4391,21 @@
 
   function checkAndTriggerUpgradeModal(state) {
     if (state.phase !== "playing") return false;
+
+    if (state.startingDraftsLeft > 0) {
+      const choices = buildUpgradeChoices(state);
+      if (choices.length === 0) {
+        state.startingDraftsLeft = 0;
+        state.isStartingDraft = false;
+        return false;
+      }
+      state.buffChoices = choices;
+      state.isStartingDraft = true;
+      state.phase = "buff";
+      state.events.push({ type: "buff_ready", choices: choices.slice(), starting: true });
+      return true;
+    }
+
     if (state.buffCharge < state.buffThreshold) return false;
 
     state.buffCharge -= state.buffThreshold;
@@ -3291,6 +4422,7 @@
     }
 
     state.buffChoices = choices;
+    state.isStartingDraft = false;
     state.phase = "buff";
     state.events.push({ type: "buff_ready", choices: choices.slice() });
     return true;
@@ -3306,8 +4438,14 @@
     const nextLv = prevLv + 1;
     state.upgrades[upgradeId] = nextLv;
 
-    state.buffsPicked += 1;
-    state.buffThreshold = getUpgradeThreshold(state.buffsPicked);
+    const wasStarting = !!state.isStartingDraft;
+    if (wasStarting) {
+      state.startingDraftsLeft = Math.max(0, (state.startingDraftsLeft || 1) - 1);
+      state.isStartingDraft = false;
+    } else {
+      state.buffsPicked += 1;
+      state.buffThreshold = getUpgradeThreshold(state.buffsPicked);
+    }
     state.buffChoices = [];
     state.phase = "playing";
     state.beatProgress = Math.min(state.beatProgress, 0.25);
@@ -3315,8 +4453,8 @@
     if (upgradeId === "allied_bishop") {
       const iv = bishopInterval(nextLv);
       if (!state.allies.bishop) {
-        const sq = findSafeBackRankSquare(state, "left") || { c: state.activeMin, r: 7 };
-        state.allies.bishop = { c: sq.c, r: sq.r, cd: iv, maxCd: iv };
+        const sq = findFreeActiveSquare(state, null, "left", true);
+        if (sq) state.allies.bishop = { c: sq.c, r: sq.r, cd: iv, maxCd: iv };
       } else {
         state.allies.bishop.maxCd = iv;
         state.allies.bishop.cd = Math.min(state.allies.bishop.cd, iv);
@@ -3324,8 +4462,8 @@
     } else if (upgradeId === "allied_rook") {
       const iv = rookInterval(nextLv);
       if (!state.allies.rook) {
-        const sq = findSafeBackRankSquare(state, "right") || { c: state.activeMax, r: 7 };
-        state.allies.rook = { c: sq.c, r: sq.r, cd: iv, maxCd: iv, dir: -1 };
+        const sq = findFreeActiveSquare(state, null, "right", true);
+        if (sq) state.allies.rook = { c: sq.c, r: sq.r, cd: iv, maxCd: iv, dir: -1 };
       } else {
         state.allies.rook.maxCd = iv;
         state.allies.rook.cd = Math.min(state.allies.rook.cd, iv);
@@ -3366,12 +4504,18 @@
 
     state.threatMap = computeThreatMap(state);
     state.events.push({ type: "upgrade_applied", upgradeId, level: nextLv });
+    if (state.startingDraftsLeft > 0) {
+      checkAndTriggerUpgradeModal(state);
+    }
     return true;
   }
 
   function playerMove(state, tc, tr) {
     if (state.phase === "gameover" || state.phase === "buff" || state.phase === "paused" || state.phase === "demo_complete" || state.phase === "boss_victory") {
       return { ok: false, reason: "inactive" };
+    }
+    if (state.hitStopTimer && state.hitStopTimer > 0) {
+      return { ok: false, reason: "hitstop" };
     }
     if (state.phase === "ready") {
       state.phase = "playing";
@@ -3407,10 +4551,8 @@
     }
 
     if (targetBoss) {
+      const wasInDangerBeforeStrike = state.threatMap.has(sqKey(launchC, launchR));
       state.invulnUntilNextBeat = false;
-      const nonBossEnemies = state.enemies.filter(e => e.id !== targetBoss.id);
-      const otherThreatMap = computeThreatMap(state, nonBossEnemies);
-      const otherAttackers = otherThreatMap.get(sqKey(tc, tr));
 
       state.combo += 1;
       if (state.combo > state.peakCombo) state.peakCombo = state.combo;
@@ -3445,10 +4587,19 @@
 
       state.threatMap = computeThreatMap(state);
 
-      if (otherAttackers && otherAttackers.length > 0 && state.phase === "playing") {
-        const outcome = handleKnightHit(state, otherAttackers[0], "jumped_into_threat");
-        if (outcome === "gameover") {
-          return { ok: true, captured: hitRes.killed ? targetBoss : null, bossHit: hitRes, recoiled: !hitRes.killed, ptsGained: strikePts, outcome: "gameover" };
+      // En Modo Jefes (3 Jefes): adelanta ligeramente el pulso sin ejecutarlo de golpe, dejando siempre tiempo de reacción
+      if (!hitRes.killed && state.phase === "playing" && BOSS_ACT_KEYS.includes(targetBoss.bossKey)) {
+        state.beatProgress = Math.min(0.85, state.beatProgress + 0.25);
+      }
+
+      // Solo comprobar amenazas en la casilla de destino si el Jefe ha muerto y el Caballo aterriza realmente ahí
+      if (hitRes.killed && state.phase === "playing") {
+        const landingAttackers = state.threatMap.get(sqKey(tc, tr));
+        if (landingAttackers && landingAttackers.length > 0) {
+          const outcome = handleKnightHit(state, landingAttackers[0], "jumped_into_threat");
+          if (outcome === "gameover") {
+            return { ok: true, captured: targetBoss, bossHit: hitRes, recoiled: false, ptsGained: strikePts, outcome: "gameover" };
+          }
         }
       }
 
@@ -3614,6 +4765,8 @@
     }
 
     // PHASE 3: Deterministic Enemy March (bottom-to-top; Boss moves in Phase 3.2)
+    const maxR = boardRows(state);
+    const isWarMode = state.mode === "war";
     state.enemies.sort((a, b) => (b.r - a.r) || (a.c - b.c));
     const occSet = new Set();
     for (let i = 0; i < state.enemies.length; i++) {
@@ -3622,6 +4775,20 @@
     const allySet = buildAllySet(state);
     const knightKey = sqKey(state.knight.c, state.knight.r);
     const survivors = [];
+
+
+
+    function tryBlackCaptureWhiteNpc(tk, tc, tr) {
+      if (!isWarMode) return false;
+      const tIdx = state.allies.troops.findIndex(t => sqKey(t.c, t.r) === tk);
+      if (tIdx >= 0) {
+        state.allies.troops.splice(tIdx, 1);
+        allySet.delete(tk);
+        state.events.push({ type: "npc_clash", c: tc, r: tr, winner: "black" });
+        return true;
+      }
+      return false;
+    }
 
     for (let i = 0; i < state.enemies.length; i++) {
       const e = state.enemies[i];
@@ -3640,15 +4807,33 @@
 
       if (e.type === "p") {
         const nr = e.r + 1;
-        if (nr >= ROWS) {
+        if (nr >= maxR) {
           occSet.delete(oldKey);
           continue;
         }
-        const nk = sqKey(e.c, nr);
-        if (!occSet.has(nk) && !allySet.has(nk) && nk !== knightKey) {
-          occSet.delete(oldKey);
-          e.r = nr;
-          occSet.add(nk);
+        let didCapture = false;
+        if (isWarMode) {
+          const dCols = [e.c - 1, e.c + 1];
+          for (let d = 0; d < dCols.length; d++) {
+            const dc = dCols[d];
+            if (!isInsideActive(dc, nr, state)) continue;
+            const dk = sqKey(dc, nr);
+            if (!occSet.has(dk) && dk !== knightKey && tryBlackCaptureWhiteNpc(dk, dc, nr)) {
+              occSet.delete(oldKey);
+              e.c = dc; e.r = nr;
+              occSet.add(dk);
+              didCapture = true;
+              break;
+            }
+          }
+        }
+        if (!didCapture) {
+          const nk = sqKey(e.c, nr);
+          if (!occSet.has(nk) && !allySet.has(nk) && nk !== knightKey) {
+            occSet.delete(oldKey);
+            e.r = nr;
+            occSet.add(nk);
+          }
         }
         survivors.push(e);
         continue;
@@ -3662,9 +4847,49 @@
       }
       e.cd = enemyStepCadence(e.type, state);
 
+      if (isWarMode) {
+        const threatSqs = getPieceThreatSquares(e, state, buildEnemyMap(state.enemies), allySet);
+        let capTarget = null;
+        for (let t = 0; t < threatSqs.length; t++) {
+          const tc = threatSqs[t][0], tr = threatSqs[t][1];
+          const tk = sqKey(tc, tr);
+          if (tk === knightKey || occSet.has(tk)) continue;
+          if (state.allies.troops.some(trp => sqKey(trp.c, trp.r) === tk)) {
+            capTarget = [tc, tr, tk];
+            break;
+          }
+        }
+        if (capTarget && tryBlackCaptureWhiteNpc(capTarget[2], capTarget[0], capTarget[1])) {
+          occSet.delete(oldKey);
+          e.c = capTarget[0]; e.r = capTarget[1];
+          occSet.add(capTarget[2]);
+          survivors.push(e);
+          continue;
+        }
+      }
+
       if (e.type === "b") {
+        if (isWarMode) {
+          let best = null, bestScore = Infinity;
+          for (let d = 0; d < DIAG_DIRS.length; d++) {
+            const nc = e.c + DIAG_DIRS[d][0], nr = e.r + DIAG_DIRS[d][1];
+            if (!isInsideActive(nc, nr, state)) continue;
+            const nk = sqKey(nc, nr);
+            if (occSet.has(nk) || allySet.has(nk) || nk === knightKey) continue;
+            const dx = nc - state.knight.c, dy = nr - state.knight.r;
+            const dist = dx * dx + dy * dy + 0.01 * (Math.abs(dx) + Math.abs(dy));
+            if (dist < bestScore) { bestScore = dist; best = [nc, nr, nk]; }
+          }
+          if (best) {
+            occSet.delete(oldKey);
+            e.c = best[0]; e.r = best[1];
+            occSet.add(best[2]);
+          }
+          survivors.push(e);
+          continue;
+        }
         const nr = e.r + 1;
-        if (nr >= ROWS) {
+        if (nr >= maxR) {
           occSet.delete(oldKey);
           continue;
         }
@@ -3687,8 +4912,8 @@
 
       if (e.type === "r") {
         const centerC = (state.activeMin + state.activeMax) / 2;
-        const goalC = e.r >= 4 ? state.knight.c : centerC;
-        const goalR = e.r < 6 ? Math.min(7, e.r + 2) : state.knight.r;
+        const goalC = e.r >= Math.floor(maxR / 2) ? state.knight.c : centerC;
+        const goalR = e.r < maxR - 2 ? Math.min(maxR - 1, e.r + 2) : state.knight.r;
         let best = null, bestScore = Infinity;
         for (let d = 0; d < ORTHO_DIRS.length; d++) {
           const nc = e.c + ORTHO_DIRS[d][0], nr = e.r + ORTHO_DIRS[d][1];
@@ -3776,10 +5001,11 @@
         let spawnC = Math.max(state.activeMin, Math.min(state.activeMax, pb.c));
         let spawnR = pb.r;
         const desiredKey = sqKey(spawnC, spawnR);
-        if (desiredKey === knightKeyNow || allySetNow.has(desiredKey)) {
-          // Relocate cleanly to nearest safe open square in top ranks
+        let canSpawn = true;
+
+        if (desiredKey === knightKeyNow || allySetNow.has(desiredKey) || activeOcc.has(desiredKey)) {
           let foundSq = null;
-          for (let r = 0; r <= 2 && !foundSq; r++) {
+          for (let r = 0; r < boardRows(state) && !foundSq; r++) {
             for (let c = state.activeMin; c <= state.activeMax; c++) {
               const tk = sqKey(c, r);
               if (tk !== knightKeyNow && !allySetNow.has(tk) && !activeOcc.has(tk)) {
@@ -3788,43 +5014,107 @@
               }
             }
           }
-          if (foundSq) { spawnC = foundSq.c; spawnR = foundSq.r; }
-        } else if (activeOcc.has(desiredKey)) {
-          // Clear any regular enemy standing on the Boss entrance square
-          state.enemies = state.enemies.filter(e => e.isBoss || !(e.c === spawnC && e.r === spawnR));
+          if (foundSq) {
+            spawnC = foundSq.c;
+            spawnR = foundSq.r;
+          } else {
+            pb.beatsLeft = 1;
+            canSpawn = false;
+          }
         }
 
-        const boss = {
-          id: pb.id,
-          isBoss: true,
-          act: pb.act,
-          bossKey: pb.bossKey,
-          type: pb.type,
-          c: spawnC,
-          r: spawnR,
-          hp: pb.maxHp,
-          maxHp: pb.maxHp,
-          cd: 1,
-          cycleStep: 0,
-          cyclesCompleted: 0,
-          patternToggle: 0,
-          stunBeats: 0,
-          frozenBeats: 0,
-          telegraph: null
-        };
-        state.enemies.push(boss);
-        state.bossState.activeBoss = boss;
-        state.bossState.pendingBoss = null;
-        state.events.push({
-          type: "boss_spawned",
-          bossKey: boss.bossKey,
-          act: boss.act,
-          c: boss.c,
-          r: boss.r,
-          hp: boss.hp,
-          maxHp: boss.maxHp
-        });
+        if (pb.bossKey === "citadel_king") {
+          // Citadel King CLEARS the board on arrival & fortifies ranks 7-8!
+          state.enemies = state.enemies.filter(e => e.isBoss);
+          state.pendingSpawns = [];
+          const maxRNow = boardRows(state);
+          const rowsTopDown = [];
+          const rowsBottomUp = [];
+          for (let rr = 2; rr < maxRNow; rr++) rowsTopDown.push(rr);
+          for (let rr = maxRNow - 1; rr >= 2; rr--) rowsBottomUp.push(rr);
+          if (state.knight.r <= 1) {
+            const safeK = findFreeActiveSquare(state, rowsTopDown, "left", true);
+            if (safeK) {
+              state.knight.c = safeK.c;
+              state.knight.r = safeK.r;
+            }
+          }
+          if (state.allies.bishop && state.allies.bishop.r <= 1) {
+            const sq = findFreeActiveSquare(state, rowsBottomUp, "left", true);
+            if (sq) { state.allies.bishop.c = sq.c; state.allies.bishop.r = sq.r; }
+          }
+          if (state.allies.rook && state.allies.rook.r <= 1) {
+            const sq = findFreeActiveSquare(state, rowsBottomUp, "right", true);
+            if (sq) { state.allies.rook.c = sq.c; state.allies.rook.r = sq.r; }
+          }
+          for (let pi = 0; pi < state.allies.pawns.length; pi++) {
+            if (state.allies.pawns[pi].r <= 1) {
+              const sq = findFreeActiveSquare(state, rowsBottomUp, "left", true);
+              if (sq) { state.allies.pawns[pi].c = sq.c; state.allies.pawns[pi].r = sq.r; }
+            }
+          }
+          const midC = Math.round((state.activeMin + state.activeMax) / 2);
+          spawnC = Math.max(state.activeMin, Math.min(state.activeMax, midC));
+          spawnR = 0;
+          canSpawn = true;
+        }
+
+        if (canSpawn) {
+          const boss = {
+            id: pb.id,
+            isBoss: true,
+            act: pb.act,
+            bossKey: pb.bossKey,
+            type: pb.type,
+            c: spawnC,
+            r: spawnR,
+            hp: pb.maxHp,
+            maxHp: pb.maxHp,
+            cd: 1,
+            cycleStep: 0,
+            cyclesCompleted: 0,
+            patternToggle: 0,
+            phase: 1,
+            armored: pb.bossKey === "colossus_rook",
+            chargeLeg: 0,
+            retreatBeats: 0,
+            guardCd: 1,
+            stunBeats: 0,
+            frozenBeats: 0,
+            telegraph: null
+          };
+          state.enemies.push(boss);
+          activeOcc.add(sqKey(spawnC, spawnR));
+          state.bossState.activeBoss = boss;
+          state.bossState.pendingBoss = null;
+          if (boss.bossKey === "citadel_king") {
+            launchCitadelReinforcements(state, boss, 2);
+          }
+          state.events.push({
+            type: "boss_spawned",
+            bossKey: boss.bossKey,
+            act: boss.act,
+            c: boss.c,
+            r: boss.r,
+            hp: boss.hp,
+            maxHp: boss.maxHp
+          });
+        }
       }
+    }
+
+    // PHASE 4.4: Tick Lava Fissures & Spawn Periodic Floor Fissures in Coliseum Forge
+    if (state.lavaTiles && state.lavaTiles.length > 0) {
+      const nextLava = [];
+      for (let li = 0; li < state.lavaTiles.length; li++) {
+        const lt = state.lavaTiles[li];
+        lt.beatsLeft -= 1;
+        if (lt.beatsLeft > 0) nextLava.push(lt);
+      }
+      state.lavaTiles = nextLava;
+    }
+    if (state.mode === "forge" && state.beatCount % 3 === 0) {
+      spawnForgeFissures(state, 2);
     }
 
     // PHASE 4.5: Allied Pieces Fire & Deploy!
@@ -3840,7 +5130,26 @@
     const widthScale = activeWidth(state) / 8;
     const bossFight = isBossActiveOrPending(state);
     const regularCount = state.enemies.filter(e => !e.isBoss).length + state.pendingSpawns.length;
-    if (bossFight) {
+    if (state.mode === "forge") {
+      const maxForgeEnemies = bossFight ? 4 : 6;
+      if (regularCount < maxForgeEnemies && state.beatCount % 3 === 0) {
+        enqueueTelegraphedSpawn(state, state.rng() < 0.35 ? "b" : "p", 2);
+      }
+    } else if (isCitadelSiegeActive(state)) {
+      if (state.bossState && state.bossState.activeBoss) {
+        const bPhase = getCitadelPhase(state.bossState.activeBoss);
+        const maxRegularDuringCitadel = bPhase >= 3 ? 8 : (bPhase === 2 ? 6 : 5);
+        if (regularCount < maxRegularDuringCitadel && state.beatCount % 3 === 0) {
+          launchCitadelReinforcements(state, state.bossState.activeBoss, 1);
+        }
+      } else if (!bossFight) {
+        const maxPreSiege = Math.max(4, Math.round(6 * widthScale));
+        if (regularCount < maxPreSiege && state.beatCount % 2 === 1) {
+          const tUnit = state.elapsedSec >= 12 && state.rng() < 0.35 ? "b" : "p";
+          spawnCitadelUnit(state, tUnit, null, true);
+        }
+      }
+    } else if (bossFight) {
       // Gently slowed waves while a Boss is on the board so fight stays 100% readable & fair!
       const maxRegularDuringBoss = Math.max(3, Math.round(4 * widthScale));
       if (regularCount < maxRegularDuringBoss && state.beatCount % 3 === 0) {
@@ -3877,6 +5186,10 @@
   function advanceClock(state, dtSec) {
     if (state.phase !== "playing") return;
     const dt = Math.min(Math.max(0, dtSec), 0.1);
+    if (state.hitStopTimer && state.hitStopTimer > 0) {
+      state.hitStopTimer = Math.max(0, state.hitStopTimer - dt);
+      return;
+    }
     state.elapsedSec += dt;
 
     // Demo Edition 90-second Victory Goal!
@@ -3887,8 +5200,8 @@
       return;
     }
 
-    // Boss Gauntlet Act Countdown -> Telegraphed Boss Spawn
-    if (state.mode === "boss" && state.bossState && !state.bossState.overdrive && !state.bossState.spawnedForAct) {
+    // Boss Gauntlet / Siege / War Countdown -> Telegraphed Boss Spawn
+    if ((state.mode === "boss" || state.mode === "siege" || state.mode === "forge") && state.bossState && !state.bossState.overdrive && !state.bossState.spawnedForAct) {
       state.bossState.spawnTimer -= dt;
       if (state.bossState.spawnTimer <= 0) {
         state.bossState.spawnTimer = 0;
@@ -3896,8 +5209,8 @@
       }
     }
 
-    // Dynamic Collapse Schedule (paused cleanly while a Boss is alive or pending!)
-    if (!isBossActiveOrPending(state) && !state.collapseWarning && activeWidth(state) > MIN_ACTIVE_COLS) {
+    // Dynamic Collapse Schedule (paused during Bosses & disabled in 10x10 War Mode)
+    if (state.mode !== "siege" && !isBossActiveOrPending(state) && !state.collapseWarning && activeWidth(state) > MIN_ACTIVE_COLS) {
       state.collapseTimer -= dt;
       if (state.collapseTimer <= 0) {
         triggerCollapseWarning(state);
@@ -3929,6 +5242,7 @@
     BOSS_ACT_KEYS,
     ALL_UPGRADE_IDS,
     DEMO_UPGRADE_IDS,
+    boardRows,
     sqKey,
     sqName,
     hashStr,
@@ -3968,9 +5282,13 @@
     sealColumn,
     expandArena,
     buildUpgradeChoices,
+    checkAndTriggerUpgradeModal,
     applyUpgrade,
     applyBuff: applyUpgrade,
     isBossActiveOrPending,
+    isCitadelSiegeActive,
+    getCitadelPhase,
+    getColossusPhase,
     getBossCrossSquares,
     getBossDiagXSquares,
     getBossCastleDashInfo,
@@ -4036,7 +5354,9 @@
         ? "Pawns & Bishops Gauntlet · 90s Goal · Zero login"
         : "Boss Gauntlet · 9 Permanent Upgrades · 5x8 to 10x8",
       modeEndless: EDITION === "demo" ? "Endless Demo (Pawns & Bishops)" : "Endless Survival",
-      modeBoss: EDITION === "demo" ? "Boss Gauntlet — Full Edition (Free)" : "Boss Gauntlet",
+      modeBoss: EDITION === "demo" ? "Boss Gauntlet — Full Edition (Free)" : "Boss Gauntlet · 3 Bosses",
+      modeSiege: EDITION === "demo" ? "The Siege Line (10x10) · Full Edition" : "The Siege Line (10x10)",
+      modeForge: EDITION === "demo" ? "The Coliseum Forge · Full Edition" : "The Coliseum Forge",
       modeTight: EDITION === "demo" ? "Tight Arena (6x8) · Full Edition" : "Tight Arena (6x8)",
       modeDaily: EDITION === "demo" ? "Daily Run · Full Edition" : "Daily Run",
       lblScore: "Score",
@@ -4152,25 +5472,61 @@
       bossNames: {
         iron_rook: "The Iron Rook",
         twin_castle: "The Twin Castle",
-        empress_queen: "The Empress Queen"
+        empress_queen: "The Empress Queen",
+        citadel_king: "The Citadel King",
+        colossus_rook: "The Colossus Rook"
       },
       bossRosterHeading: "Boss Gauntlet (3 Deterministic Acts)",
       bossRoster: [
-        { p: "r", name: "Act 1: The Iron Rook", time: "3 HP · 25s", desc: "3-beat cycle: Step -> Cross Lock -> Full Cross Beam. Reward: +800 pts, +1 Shield & Free Draft.", locked: false },
-        { p: "k", name: "Act 2: The Twin Castle", time: "4 HP · +22s", desc: "Armored King: Step -> Castle Lock -> Rank Sweep Dash (+Bishop every 2nd cycle). Reward: +1,200 pts & +1 Col.", locked: false },
-        { p: "q", name: "Act 3: The Empress Queen", time: "5 HP · +25s", desc: "Alternates Diagonal X-Beam and Orthogonal Cross-Beam! Defeat her to conquer the Gauntlet (+2,500 pts).", locked: false }
+        { p: "r", name: "Act 1: The Iron Rook", time: "21 HP · 25s", desc: "3-beat cycle: Step -> Cross Lock -> Full Cross Beam. Reward: +800 pts, +1 Shield & Free Draft.", locked: false },
+        { p: "k", name: "Act 2: The Twin Castle", time: "28 HP · +22s", desc: "Armored King: Step -> Castle Lock -> Rank Sweep Dash (+Bishop every 2nd cycle). Reward: +1,200 pts & +1 Col.", locked: false },
+        { p: "q", name: "Act 3: The Empress Queen", time: "35 HP · +25s", desc: "Alternates Diagonal X-Beam and Orthogonal Cross-Beam! Defeat her to conquer the Gauntlet (+2,500 pts).", locked: false }
       ],
       bossRulesHeading: "Boss Gauntlet Rules (100% Fair)",
       bossRules: [
-        "Jump ONTO a Boss's square (when no other enemy defends it) to deal 1 damage, bounce safely back, and STUN the Boss for 1 beat!",
+        "Jump ONTO a Boss to deal 1 damage & bounce back — each hit spawns an enemy aiming straight at your square and speeds up the beat, so you can land 1–2 hits before repositioning!",
         "Allied Bishop Sniper & Sentinel Rook lasers also deal 1 damage to Bosses; Squire Pawns deal 1 damage on diagonal ambush.",
         "Amber striped squares warn 1 full beat before a Boss fires its Crimson Beam or Castle Dash — always 100% avoidable!",
         "Column collapses pause during Boss fights and wave spawns slow down gently so every fight stays pure skill."
+      ],
+      siegeRosterHeading: "The Siege Line · The Citadel King",
+      siegeRoster: [
+        { p: "k", name: "Phase 1: Siege Vanguard", time: "15–11 HP", desc: "Clears the board on arrival. Charges at 2x speed, summons Pawn guards nearby & retreats 2 beats on hit.", locked: false },
+        { p: "b", name: "Phase 2: Fortress Guard", time: "10–6 HP", desc: "Maintains 2x pursuit, summons Bishops & Pawns near him and deploys heavier reinforcements from ranks 9–10.", locked: false },
+        { p: "r", name: "Phase 3: Citadel Fury", time: "5–1 HP", desc: "Accelerates to 3x speed per beat, summons Rooks & Bishops nearby and launches double Siege waves!", locked: false }
+      ],
+      siegeRulesHeading: "Siege Line Rules (100% Fair)",
+      siegeRules: [
+        "10x10 Battlefield: Ranks 9 & 10 are a fortified Siege Zone your Knight cannot enter; enemy pieces deploy there ready to march down.",
+        "When The Citadel King arrives, he clears the board and charges at 2x speed (3x in Phase 3) while summoning guards nearby.",
+        "Every time you strike him, he retreats for 2 beats into the forbidden zone launching reinforcements before descending again.",
+        "Allied lasers (Bishop Sniper & Sentinel Rook) and Squire Pawns also damage the Citadel King."
       ],
       bossHudAct: (act, name, sec) => "ACT " + act + " / 3 · " + name + " IN " + Math.max(1, Math.ceil(sec)) + "s",
       bossHudIncoming: (act, name, beats) => "ACT " + act + " / 3 · " + name + " ARRIVING (IN " + beats + ")",
       bossHudActive: (act, name) => "ACT " + act + " / 3 · " + name,
       bossHudOverdrive: "BOSS GAUNTLET CONQUERED (3/3) · ENDLESS OVERDRIVE",
+      siegeHudCountdown: (name, sec) => "THE SIEGE LINE · " + name + " IN " + Math.max(1, Math.ceil(sec)) + "s",
+      siegeHudIncoming: (name, beats) => "THE SIEGE LINE · " + name + " ARRIVING (IN " + beats + ")",
+      siegeHudActive: (name, ph) => "THE SIEGE LINE · " + name + " (PHASE " + ph + "/3)",
+      siegeHudOverdrive: "SIEGE LINE CONQUERED · ENDLESS OVERDRIVE",
+      forgeRosterHeading: "The Coliseum Forge · The Colossus Rook",
+      forgeRoster: [
+        { p: "r", name: "Phase 1: Armored Charge", time: "7–6 HP", desc: "Armored! Locks your row/col, charges to the wall & crashes — becoming STUNNED & VULNERABLE for 2 beats!", locked: false },
+        { p: "r", name: "Phase 2: Double L-Charge", time: "5–3 HP", desc: "Chains a second perpendicular wall charge in an L-shape before crashing and exposing its armor for 2 beats!", locked: false },
+        { p: "r", name: "Phase 3: Molten Trail", time: "2–1 HP", desc: "Double L-Charge now leaves a burning Lava Trail behind it across the Coliseum floor!", locked: false }
+      ],
+      forgeRulesHeading: "Coliseum Forge Rules (100% Fair)",
+      forgeRules: [
+        "Temporary Lava Fissures erupt on the Coliseum floor for 3 beats — your Knight cannot land on active lava.",
+        "The Colossus Rook wears Heavy Armor: you cannot strike it head-on while armored.",
+        "Bait its telegraphed wall charge! When it slams into the wall, its armor shatters for 2 beats so you can jump in and strike!",
+        "Phase 2 chains a Double L-Charge, and Phase 3 leaves a burning Lava Trail behind every charge!"
+      ],
+      forgeHudCountdown: (name, sec) => "THE COLISEUM FORGE · " + name + " IN " + Math.max(1, Math.ceil(sec)) + "s",
+      forgeHudIncoming: (name, beats) => "THE COLISEUM FORGE · " + name + " ARRIVING (IN " + beats + ")",
+      forgeHudActive: (name, ph) => "THE COLISEUM FORGE · " + name + " (PHASE " + ph + "/3)",
+      forgeHudOverdrive: "COLISEUM FORGE CONQUERED · ENDLESS OVERDRIVE",
       bossTelegraph: {
         cross: "LOCKED — CROSS BEAM NEXT BEAT!",
         castle_dash: "LOCKED — CASTLE DASH NEXT BEAT!",
@@ -4178,21 +5534,38 @@
         stunned: "STUNNED (1 BEAT) — TELEGRAPH CLEARED!",
         frozen: "FROZEN BY SEISMIC HOOF — SKIPPING TURN",
         stepping: "CYCLE BEAT 1: STEPPING TOWARD KNIGHT",
-        nextLock: "NEXT BEAT: LOCKING BEAM TARGETS"
+        nextLock: "NEXT BEAT: LOCKING BEAM TARGETS",
+        citadelChase: (ph, spd) => "PHASE " + ph + "/3 · CHARGING AT " + spd + "x SPEED & SUMMONING GUARDS",
+        citadelRetreat: (ph, beats) => "PHASE " + ph + "/3 · RETREATED TO SIEGE ZONE (" + beats + " BEATS) — LAUNCHING REINFORCEMENTS!",
+        colossusArmored: (ph) => "PHASE " + ph + "/3 · ARMORED! LOCKING WALL CHARGE — BAIT IT INTO THE WALL!",
+        colossusCharge: (ph, leg) => "PHASE " + ph + "/3 · CHARGE LOCKED" + (ph >= 2 ? (" (LEG " + leg + "/2)") : "") + " — DODGE THE LINE!",
+        colossusVuln: (beats) => "ARMOR SHATTERED! VULNERABLE FOR " + beats + " BEATS — STRIKE NOW!"
       },
-      alertBossSpawn: (name) => name.toUpperCase() + " HAS ENTERED THE ARENA! Strike it to deal 1 dmg + 1-beat stun!",
+      alertBossSpawn: (name) => name.toUpperCase() + " HAS ENTERED THE ARENA! Strike it to deal 1 dmg!",
       alertBossBeamDanger: "WARNING: Standing in Boss Beam path! Jump clear before the beat completes!",
       alertBossDefeated: (name, pts) => name.toUpperCase() + " DEFEATED! +" + pts.toLocaleString() + " pts + Bonus Reward!",
       alertOverdrive: "ENDLESS OVERDRIVE ENGAGED! Keep your permanent build going as far as you can!",
       fbPlayingTitle: (mode) => EDITION === "demo"
         ? "Free Demo Gauntlet (90s Goal)"
-        : (mode === "boss"
-          ? (state && state.bossState && state.bossState.overdrive ? "Boss Gauntlet · Endless Overdrive" : "Boss Gauntlet Active (3 Acts)")
-          : (mode === "daily" ? "Daily Seeded Run Active" : (mode === "tight" ? "Tight Arena (6x8) Active" : "Endless Survival Active"))),
+        : (mode === "forge"
+          ? (state && state.bossState && state.bossState.overdrive ? "The Coliseum Forge · Endless Overdrive" : "The Coliseum Forge · Colossus Rook (7 HP)")
+          : (mode === "siege"
+            ? (state && state.bossState && state.bossState.overdrive ? "The Siege Line · Endless Overdrive" : "The Siege Line · Citadel King (15 HP)")
+          : (mode === "boss"
+            ? (state && state.bossState && state.bossState.overdrive ? "Boss Gauntlet · Endless Overdrive" : "Boss Gauntlet Active (3 Acts)")
+            : (mode === "daily" ? "Daily Seeded Run Active" : (mode === "tight" ? "Tight Arena (6x8) Active" : "Endless Survival Active"))))),
       fbBossWinTitle: "BOSS GAUNTLET CONQUERED! (3/3 Bosses Slain)",
       fbBossWinSub: "You defeated The Iron Rook, The Twin Castle, and The Empress Queen! Continue in Endless Overdrive or Play Again.",
+      fbSiegeWinTitle: "THE SIEGE LINE CONQUERED! (Citadel King Slain)",
+      fbSiegeWinSub: "You defeated The Citadel King across all 3 phases! Continue in Endless Overdrive or Play Again.",
+      fbForgeWinTitle: "COLISEUM FORGE CONQUERED! (Colossus Rook Slain)",
+      fbForgeWinSub: "You shattered The Colossus Rook across all 3 phases! Continue in Endless Overdrive or Play Again.",
       bossVictoryKicker: "ALL 3 DETERMINISTIC CHESS BOSSES SLAIN",
       bossVictoryTitle: "BOSS GAUNTLET CONQUERED!",
+      siegeVictoryKicker: "CITADEL KING DEFEATED (15 HP · 3 PHASES)",
+      siegeVictoryTitle: "THE SIEGE LINE CONQUERED!",
+      forgeVictoryKicker: "COLOSSUS ROOK SHATTERED (7 HP · 3 PHASES)",
+      forgeVictoryTitle: "COLISEUM FORGE CONQUERED!",
       bossVictorySlainLbl: "Bosses Slain",
       bossVictoryBuildTitle: "Final Permanent Build:",
       bossVictoryNoBuild: "Pure Knight Mastery (0 upgrades)",
@@ -4203,6 +5576,16 @@
       bossCopyText: (timeStr, score, caps, buildStr) =>
         "Lone Knight Survivor - Boss Gauntlet CONQUERED (3/3)\n"
         + "Time: " + timeStr + " | Score: " + score.toLocaleString() + " | Captures: " + caps + " | Bosses Slain: 3/3\n"
+        + "Build: " + (buildStr || "Pure Knight") + "\n"
+        + "Play free: https://editorialcalf-alt.github.io/WEB/en/lone-knight-survivor.html",
+      siegeCopyText: (timeStr, score, caps, buildStr) =>
+        "Lone Knight Survivor - The Siege Line CONQUERED (Citadel King 15 HP)\n"
+        + "Time: " + timeStr + " | Score: " + score.toLocaleString() + " | Captures: " + caps + "\n"
+        + "Build: " + (buildStr || "Pure Knight") + "\n"
+        + "Play free: https://editorialcalf-alt.github.io/WEB/en/lone-knight-survivor.html",
+      forgeCopyText: (timeStr, score, caps, buildStr) =>
+        "Lone Knight Survivor - The Coliseum Forge CONQUERED (Colossus Rook 7 HP)\n"
+        + "Time: " + timeStr + " | Score: " + score.toLocaleString() + " | Captures: " + caps + "\n"
         + "Build: " + (buildStr || "Pure Knight") + "\n"
         + "Play free: https://editorialcalf-alt.github.io/WEB/en/lone-knight-survivor.html",
       demoLockedBossMsg: "Battle 3 deterministic Chess Bosses (Iron Rook, Twin Castle & Empress Queen) in the Full Edition — 100% FREE on Editorial CALF's website!",
@@ -4304,6 +5687,8 @@
         : "Modo Jefes · 9 Mejoras Permanentes · 5x8 a 10x8",
       modeEndless: EDITION === "demo" ? "Demo Infinita (Peones y Alfiles)" : "Supervivencia Infinita",
       modeBoss: EDITION === "demo" ? "Modo Jefes — Ed. Completa (Gratis)" : "Modo Jefes · 3 Jefes",
+      modeSiege: EDITION === "demo" ? "La Línea de Asedio (10x10) · Ed. Completa" : "La Línea de Asedio (10x10)",
+      modeForge: EDITION === "demo" ? "La Fragua del Coliseo · Ed. Completa" : "La Fragua del Coliseo",
       modeTight: EDITION === "demo" ? "Arena Estrecha (6x8) · Ed. Completa" : "Arena Estrecha (6x8)",
       modeDaily: EDITION === "demo" ? "Reto Diario · Ed. Completa" : "Reto Diario",
       lblScore: "Puntos",
@@ -4419,25 +5804,61 @@
       bossNames: {
         iron_rook: "La Torre de Hierro",
         twin_castle: "El Enroque Gemelo",
-        empress_queen: "La Dama Emperatriz"
+        empress_queen: "La Dama Emperatriz",
+        citadel_king: "El Rey de la Ciudadela",
+        colossus_rook: "La Torre Coloso"
       },
       bossRosterHeading: "Modo Jefes (3 Actos Deterministas)",
       bossRoster: [
-        { p: "r", name: "Acto 1: La Torre de Hierro", time: "3 HP · 25s", desc: "Ciclo 3 pulsos: Paso -> Aviso Cruz -> Rayo en Cruz. Premio: +800 pts, +1 Escudo y Mejora Gratis.", locked: false },
-        { p: "k", name: "Acto 2: El Enroque Gemelo", time: "4 HP · +22s", desc: "Rey acorazado: Paso -> Aviso Enroque -> Barrido de fila (+Alfil cada 2 ciclos). Premio: +1.200 pts y +1 Col.", locked: false },
-        { p: "q", name: "Acto 3: La Dama Emperatriz", time: "5 HP · +25s", desc: "Alterna Rayo Diagonal en X y Rayo Ortogonal en Cruz. Véncela para conquistar el Modo Jefes (+2.500 pts).", locked: false }
+        { p: "r", name: "Acto 1: La Torre de Hierro", time: "21 HP · 25s", desc: "Ciclo 3 pulsos: Paso -> Aviso Cruz -> Rayo en Cruz. Premio: +800 pts, +1 Escudo y Mejora Gratis.", locked: false },
+        { p: "k", name: "Acto 2: El Enroque Gemelo", time: "28 HP · +22s", desc: "Rey acorazado: Paso -> Aviso Enroque -> Barrido de fila (+Alfil cada 2 ciclos). Premio: +1.200 pts y +1 Col.", locked: false },
+        { p: "q", name: "Acto 3: La Dama Emperatriz", time: "35 HP · +25s", desc: "Alterna Rayo Diagonal en X y Rayo Ortogonal en Cruz. Véncela para conquistar el Modo Jefes (+2.500 pts).", locked: false }
       ],
       bossRulesHeading: "Reglas del Modo Jefes (100% Justo)",
       bossRules: [
-        "Salta SOBRE la casilla del Jefe (si ninguna otra pieza la defiende) para hacer 1 de daño, rebotar seguro y ATURDIRLO 1 pulso.",
+        "Salta SOBRE el Jefe para hacer 1 daño y rebotar: cada golpe invoca una pieza apuntando directo a tu casilla y adelanta el pulso, permitiéndote dar 1–2 golpes antes de reposicionarte.",
         "Los láseres del Alfil Aliado y la Torre Guardiana también hacen 1 daño al Jefe; los Peones Escuderos golpean en diagonal.",
         "Las casillas rayadas en ámbar avisan 1 pulso antes del Rayo Carmesí o Enroque Letal: siempre 100% esquivable.",
         "Los colapsos de columna se pausan durante los combates contra Jefes y las oleadas bajan el ritmo."
+      ],
+      siegeRosterHeading: "La Línea de Asedio · El Rey de la Ciudadela",
+      siegeRoster: [
+        { p: "k", name: "Fase 1: Vanguardia", time: "15–11 HP", desc: "Limpia el tablero al llegar. Corre a 2x velocidad, invoca Peones guardias cerca suyo y se retira 2 pulsos al recibir golpe.", locked: false },
+        { p: "b", name: "Fase 2: Guardia Real", time: "10–6 HP", desc: "Mantiene persecución 2x, invoca Alfiles y Peones cerca suyo y despliega refuerzos más fuertes desde las filas 9 y 10.", locked: false },
+        { p: "r", name: "Fase 3: Furia de la Ciudadela", time: "5–1 HP", desc: "Acelera a 3x velocidad por pulso, invoca Torres y Alfiles cerca suyo y lanza oleadas dobles de asedio.", locked: false }
+      ],
+      siegeRulesHeading: "Reglas de La Línea de Asedio",
+      siegeRules: [
+        "Tablero 10x10: las filas 9 y 10 forman una zona fortificada que tu Caballo no puede pisar; las piezas enemigas salen ahí listas para bajar.",
+        "Al llegar, el Rey de la Ciudadela limpia el tablero, corre a 2x velocidad (3x en Fase 3) e invoca guardias cerca suyo.",
+        "Cada vez que le golpeas, se retira 2 pulsos a la zona prohibida lanzando refuerzos antes de volver a bajar.",
+        "Los láseres aliados (Alfil Francotirador y Torre Guardiana) y los Peones Escuderos también dañan al Rey."
       ],
       bossHudAct: (act, name, sec) => "ACTO " + act + " / 3 · " + name + " EN " + Math.max(1, Math.ceil(sec)) + "s",
       bossHudIncoming: (act, name, beats) => "ACTO " + act + " / 3 · " + name + " LLEGANDO (IN " + beats + ")",
       bossHudActive: (act, name) => "ACTO " + act + " / 3 · " + name,
       bossHudOverdrive: "MODO JEFES CONQUISTADO (3/3) · SOBRECARGA INFINITA",
+      siegeHudCountdown: (name, sec) => "LA LÍNEA DE ASEDIO · " + name + " EN " + Math.max(1, Math.ceil(sec)) + "s",
+      siegeHudIncoming: (name, beats) => "LA LÍNEA DE ASEDIO · " + name + " LLEGANDO (IN " + beats + ")",
+      siegeHudActive: (name, ph) => "LA LÍNEA DE ASEDIO · " + name + " (FASE " + ph + "/3)",
+      siegeHudOverdrive: "LÍNEA DE ASEDIO CONQUISTADA · SOBRECARGA INFINITA",
+      forgeRosterHeading: "La Fragua del Coliseo · La Torre Coloso",
+      forgeRoster: [
+        { p: "r", name: "Fase 1: Embestida Acorazada", time: "7–6 HP", desc: "Lleva armadura. Te fija en fila/columna, embiste contra el muro y queda ATURDIDA y VULNERABLE 2 pulsos.", locked: false },
+        { p: "r", name: "Fase 2: Doble Embestida en L", time: "5–3 HP", desc: "Encadena una segunda embestida perpendicular en L antes de estrellarse y quedar vulnerable 2 pulsos.", locked: false },
+        { p: "r", name: "Fase 3: Estela de Lava", time: "2–1 HP", desc: "Su doble embestida en L deja ahora una estela ardiente de fisuras de lava por todo el recorrido.", locked: false }
+      ],
+      forgeRulesHeading: "Reglas de La Fragua del Coliseo",
+      forgeRules: [
+        "El suelo abre fisuras de lava temporales durante 3 pulsos: tu Caballo no puede aterrizar sobre lava activa.",
+        "La Torre Coloso lleva armadura pesada: no puedes golpearla de frente mientras esté acorazada.",
+        "Esquiva su embestida telegrafiada: al estrellarse contra el muro queda aturdida y vulnerable 2 pulsos para que saltes a golpearla.",
+        "En Fase 2 hace doble embestida en L y en Fase 3 deja estela de lava ardiente."
+      ],
+      forgeHudCountdown: (name, sec) => "LA FRAGUA DEL COLISEO · " + name + " EN " + Math.max(1, Math.ceil(sec)) + "s",
+      forgeHudIncoming: (name, beats) => "LA FRAGUA DEL COLISEO · " + name + " LLEGANDO (IN " + beats + ")",
+      forgeHudActive: (name, ph) => "LA FRAGUA DEL COLISEO · " + name + " (FASE " + ph + "/3)",
+      forgeHudOverdrive: "FRAGUA DEL COLISEO CONQUISTADA · SOBRECARGA INFINITA",
       bossTelegraph: {
         cross: "FIJADO — RAYO EN CRUZ EN EL SIGUIENTE PULSO",
         castle_dash: "FIJADO — ENROQUE LETAL EN EL SIGUIENTE PULSO",
@@ -4445,21 +5866,38 @@
         stunned: "ATURDIDO (1 PULSO) — ATAQUE CANCELADO",
         frozen: "CONGELADO POR PISADA SÍSMICA — PIERDE TURNO",
         stepping: "PULSO 1: AVANZANDO HACIA EL CABALLO",
-        nextLock: "PRÓXIMO PULSO: FIJANDO OBJETIVOS"
+        nextLock: "PRÓXIMO PULSO: FIJANDO OBJETIVOS",
+        citadelChase: (ph, spd) => "FASE " + ph + "/3 · AVANZA A " + spd + "x VELOCIDAD E INVOCA GUARDIAS",
+        citadelRetreat: (ph, beats) => "FASE " + ph + "/3 · RETIRADO EN ZONA DE ASEDIO (" + beats + " PULSOS) — LANZANDO REFUERZOS",
+        colossusArmored: (ph) => "FASE " + ph + "/3 · ACORAZADA — ESQUIVA SU EMBESTIDA CONTRA EL MURO",
+        colossusCharge: (ph, leg) => "FASE " + ph + "/3 · EMBESTIDA FIJADA" + (ph >= 2 ? (" (TRAMO " + leg + "/2)") : "") + " — ¡APÁRTATE DE LA LÍNEA!",
+        colossusVuln: (beats) => "¡ARMADURA ROTA! VULNERABLE " + beats + " PULSOS — ¡SALTA A GOLPEARLA!"
       },
-      alertBossSpawn: (name) => name.toUpperCase() + " HA ENTRADO EN LA ARENA. Golpéalo para hacer 1 daño y aturdirlo 1 pulso.",
+      alertBossSpawn: (name) => name.toUpperCase() + " HA ENTRADO EN LA ARENA. Golpéalo para hacer 1 daño.",
       alertBossBeamDanger: "AVISO: Estás en la trayectoria del rayo del Jefe. Salta antes de que acabe el pulso.",
       alertBossDefeated: (name, pts) => name.toUpperCase() + " DERROTADO. +" + pts.toLocaleString() + " pts y recompensa especial.",
       alertOverdrive: "SOBRECARGA INFINITA ACTIVADA. Continúa indefinidamente con tu build completa.",
       fbPlayingTitle: (mode) => EDITION === "demo"
         ? "Reto Demo Gratis (Meta 90s)"
-        : (mode === "boss"
-          ? (state && state.bossState && state.bossState.overdrive ? "Modo Jefes · Sobrecarga Infinita" : "Modo Jefes Activo (3 Actos)")
-          : (mode === "daily" ? "Reto Diario Sembrado Activo" : (mode === "tight" ? "Arena Estrecha (6x8) Activa" : "Supervivencia Infinita Activa"))),
+        : (mode === "forge"
+          ? (state && state.bossState && state.bossState.overdrive ? "La Fragua del Coliseo · Sobrecarga Infinita" : "La Fragua del Coliseo · Torre Coloso (7 HP)")
+          : (mode === "siege"
+            ? (state && state.bossState && state.bossState.overdrive ? "La Línea de Asedio · Sobrecarga Infinita" : "La Línea de Asedio · Rey de la Ciudadela (15 HP)")
+          : (mode === "boss"
+            ? (state && state.bossState && state.bossState.overdrive ? "Modo Jefes · Sobrecarga Infinita" : "Modo Jefes Activo (3 Actos)")
+            : (mode === "daily" ? "Reto Diario Sembrado Activo" : (mode === "tight" ? "Arena Estrecha (6x8) Activa" : "Supervivencia Infinita Activa"))))),
       fbBossWinTitle: "MODO JEFES CONQUISTADO (3/3 Jefes Derrotados)",
       fbBossWinSub: "Has vencido a La Torre de Hierro, El Enroque Gemelo y La Dama Emperatriz. Sigue en Sobrecarga Infinita o juega de nuevo.",
+      fbSiegeWinTitle: "LA LÍNEA DE ASEDIO CONQUISTADA (Rey Derrotado)",
+      fbSiegeWinSub: "Has derrotado al Rey de la Ciudadela en sus 3 fases. Sigue en Sobrecarga Infinita o juega de nuevo.",
+      fbForgeWinTitle: "FRAGUA DEL COLISEO CONQUISTADA (Torre Coloso Derrotada)",
+      fbForgeWinSub: "Has destrozado a La Torre Coloso en sus 3 fases. Sigue en Sobrecarga Infinita o juega de nuevo.",
       bossVictoryKicker: "LOS 3 JEFES DE AJEDREZ DERROTADOS",
       bossVictoryTitle: "MODO JEFES CONQUISTADO",
+      siegeVictoryKicker: "REY DE LA CIUDADELA DERROTADO (15 HP · 3 FASES)",
+      siegeVictoryTitle: "LA LÍNEA DE ASEDIO CONQUISTADA",
+      forgeVictoryKicker: "TORRE COLOSO DESTROZADA (7 HP · 3 FASES)",
+      forgeVictoryTitle: "FRAGUA DEL COLISEO CONQUISTADA",
       bossVictorySlainLbl: "Jefes Derrotados",
       bossVictoryBuildTitle: "Build Permanente Final:",
       bossVictoryNoBuild: "Maestría pura de Caballo (0 mejoras)",
@@ -4470,6 +5908,16 @@
       bossCopyText: (timeStr, score, caps, buildStr) =>
         "Lone Knight Survivor - Modo Jefes CONQUISTADO (3/3)\n"
         + "Tiempo: " + timeStr + " | Puntos: " + score.toLocaleString() + " | Capturas: " + caps + " | Jefes: 3/3\n"
+        + "Build: " + (buildStr || "Caballo Puro") + "\n"
+        + "Juega gratis: https://editorialcalf-alt.github.io/WEB/lone-knight-survivor.html",
+      siegeCopyText: (timeStr, score, caps, buildStr) =>
+        "Lone Knight Survivor - La Línea de Asedio CONQUISTADA (Rey de la Ciudadela 15 HP)\n"
+        + "Tiempo: " + timeStr + " | Puntos: " + score.toLocaleString() + " | Capturas: " + caps + "\n"
+        + "Build: " + (buildStr || "Caballo Puro") + "\n"
+        + "Juega gratis: https://editorialcalf-alt.github.io/WEB/lone-knight-survivor.html",
+      forgeCopyText: (timeStr, score, caps, buildStr) =>
+        "Lone Knight Survivor - La Fragua del Coliseo CONQUISTADA (Torre Coloso 7 HP)\n"
+        + "Tiempo: " + timeStr + " | Puntos: " + score.toLocaleString() + " | Capturas: " + caps + "\n"
         + "Build: " + (buildStr || "Caballo Puro") + "\n"
         + "Juega gratis: https://editorialcalf-alt.github.io/WEB/lone-knight-survivor.html",
       demoLockedBossMsg: "Enfréntate a 3 Jefes de Ajedrez deterministas (La Torre de Hierro, El Enroque Gemelo y La Dama Emperatriz) en la Edición Completa — 100% GRATIS en la web de Editorial CALF.",
@@ -4628,6 +6076,113 @@
     };
   })();
 
+  
+  // Música ambiental: melodía suave, acompañamiento y bajo.
+  const AmbientMusic = (function () {
+    let ctx = null;
+    let master = null;
+    let timer = null;
+    let step = 0;
+
+    // Notas de una melodía en La menor.
+    const melody = [
+      440, 523.25, 659.25, 783.99,
+      659.25, 523.25, 587.33, 659.25,
+      440, 523.25, 659.25, 880,
+      783.99, 659.25, 587.33, 523.25
+    ];
+
+    // Acordes de acompañamiento.
+    const chords = [
+      [220, 261.63, 329.63],
+      [174.61, 220, 261.63],
+      [130.81, 164.81, 196],
+      [196, 246.94, 293.66]
+    ];
+
+    function note(freq, start, duration, volume, type) {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc.type = type || "sine";
+      osc.frequency.setValueAtTime(freq, start);
+
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.linearRampToValueAtTime(volume, start + 0.08);
+      gain.gain.setValueAtTime(volume, start + duration * 0.65);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+
+      osc.connect(gain);
+      gain.connect(master);
+
+      osc.start(start);
+      osc.stop(start + duration + 0.02);
+    }
+
+    function playStep() {
+      if (!ctx || !master || ctx.state !== "running") return;
+
+      const now = ctx.currentTime;
+      const position = step % 16;
+      const chord = chords[Math.floor(position / 4)];
+
+      // Melodía principal.
+      note(melody[position], now, 0.75, 0.055, "sine");
+
+      // Acompañamiento: notas suaves del acorde.
+      if (position % 2 === 0) {
+        note(chord[(position / 2) % 3], now, 1.1, 0.025, "triangle");
+      }
+
+      // Bajo al comienzo de cada compás.
+      if (position % 4 === 0) {
+        note(chord[0] / 2, now, 2.0, 0.045, "sine");
+      }
+
+      step++;
+    }
+
+    return {
+      start: function () {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+
+        if (!ctx) {
+          ctx = new AC();
+          master = ctx.createGain();
+          master.gain.value = 0;
+          master.connect(ctx.destination);
+        }
+
+        if (ctx.state === "suspended") {
+          ctx.resume();
+        }
+
+        master.gain.cancelScheduledValues(ctx.currentTime);
+        master.gain.setTargetAtTime(0.65, ctx.currentTime, 0.5);
+
+        if (timer !== null) return;
+
+        step = 0;
+        playStep();
+        timer = window.setInterval(playStep, 650);
+      },
+
+      stop: function () {
+        if (timer !== null) {
+          window.clearInterval(timer);
+          timer = null;
+        }
+
+        if (ctx && master) {
+          master.gain.cancelScheduledValues(ctx.currentTime);
+          master.gain.setTargetAtTime(0, ctx.currentTime, 0.2);
+        }
+      }
+    };
+  })();
+
+
   let lang = DEFAULT_LANG;
   let currentMode = "endless";
   let state = null;
@@ -4639,7 +6194,7 @@
   let hopHighlight = false;
   let transientAlert = null;
 
-  let store = { bestEndless: 0, bestBoss: 0, bestTight: 0, bestDaily: {}, sound: true };
+  let store = { bestEndless: 0, bestBoss: 0, bestSiege: 0, bestForge: 0, bestTight: 0, bestDaily: {}, sound: true, music: false };
   try {
     const raw = localStorage.getItem(STORE_KEY);
     if (raw) {
@@ -4649,6 +6204,8 @@
     }
   } catch (_) {}
   SoundFX.setEnabled(store.sound !== false);
+  // La música no arranca automáticamente al recargar: el navegador exige interacción del usuario.
+  store.music = false;
 
   function saveStore() {
     try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (_) {}
@@ -4671,6 +6228,8 @@
 
   function getModeBest() {
     if (currentMode === "boss") return store.bestBoss || 0;
+    if (currentMode === "siege") return store.bestSiege || 0;
+    if (currentMode === "forge") return store.bestForge || 0;
     if (currentMode === "tight") return store.bestTight || 0;
     if (currentMode === "daily") return (store.bestDaily && store.bestDaily[todayStr()]) || 0;
     return store.bestEndless || 0;
@@ -4679,6 +6238,10 @@
   function recordBest(score) {
     if (currentMode === "boss") {
       if (score > (store.bestBoss || 0)) { store.bestBoss = score; saveStore(); }
+    } else if (currentMode === "siege") {
+      if (score > (store.bestSiege || 0)) { store.bestSiege = score; saveStore(); }
+    } else if (currentMode === "forge") {
+      if (score > (store.bestForge || 0)) { store.bestForge = score; saveStore(); }
     } else if (currentMode === "tight") {
       if (score > (store.bestTight || 0)) { store.bestTight = score; saveStore(); }
     } else if (currentMode === "daily") {
@@ -4695,14 +6258,14 @@
   function makeSeedForMode(mode) {
     if (mode === "daily") return E.getDailySeed(todayStr());
     const n = Math.floor(Math.random() * 89999) + 10000;
-    const tag = EDITION === "demo" ? "DEMO-" : (mode === "boss" ? "BOSS-" : (mode === "tight" ? "TGT-" : "END-"));
+    const tag = EDITION === "demo" ? "DEMO-" : (mode === "forge" ? "FORGE-" : (mode === "siege" ? "SIEGE-" : (mode === "boss" ? "BOSS-" : (mode === "tight" ? "TGT-" : "END-"))));
     return "CALF-LKS-" + tag + n;
   }
 
   function makeDisplaySeed(mode, seed) {
     if (mode === "daily") return "#DAILY-" + todayStr().replace(/-/g, "");
     const parts = seed.split("-");
-    const prefix = EDITION === "demo" ? "DEMO-" : (mode === "boss" ? "BOSS-" : (mode === "tight" ? "TGT-" : "END-"));
+    const prefix = EDITION === "demo" ? "DEMO-" : (mode === "forge" ? "FORGE-" : (mode === "siege" ? "SIEGE-" : (mode === "boss" ? "BOSS-" : (mode === "tight" ? "TGT-" : "END-"))));
     return "#" + prefix + parts[parts.length - 1];
   }
 
@@ -4738,7 +6301,7 @@
     el.className = "lks-float-txt" + (variant ? " " + variant : "");
     el.textContent = text;
     const leftPct = ((c + 0.5) / state.boardWidthCols) * 100;
-    const topPct = ((r + 0.5) / E.ROWS) * 100;
+    const topPct = ((r + 0.5) / E.boardRows(state)) * 100;
     el.style.left = leftPct + "%";
     el.style.top = topPct + "%";
     layer.appendChild(el);
@@ -4755,6 +6318,26 @@
     b.classList.remove("shake");
     void b.offsetWidth;
     b.classList.add("shake");
+  }
+
+  function triggerShieldBreakFx(c, r) {
+    markSquareFx(c, r, "fx-shield-hit", 1020);
+    const flash = $("lks-hit-flash");
+    const flashTxt = $("lks-hit-flash-txt");
+    if (flashTxt) {
+      flashTxt.textContent = lang === "es" ? "¡ESCUDO ROTO! (-1)" : "SHIELD BROKEN! (-1)";
+    }
+    if (flash) {
+      flash.classList.remove("active");
+      void flash.offsetWidth;
+      flash.classList.add("active");
+    }
+    const shWrap = $("lks-shields-pips");
+    if (shWrap) {
+      shWrap.classList.remove("hurt");
+      void shWrap.offsetWidth;
+      shWrap.classList.add("hurt");
+    }
   }
 
   function showDemoCallout(modeKeyOrLabel, isBoss) {
@@ -4851,8 +6434,32 @@
         activeBeams.push({ x1: ev.fromC, y1: ev.fromR, x2: ev.toC, y2: ev.toR, kind: "knight_strike", expires: exp });
         markSquareFx(ev.toC, ev.toR, "fx-boss-hit", 460);
         if (!ev.killed) {
-          spawnFloatingText(ev.toC, ev.toR, "-1 HP · STUNNED!", "major");
+          spawnFloatingText(ev.toC, ev.toR, ev.bossKey === "citadel_king" ? "-1 HP · RETREAT!" : "-1 HP · STUNNED!", "major");
         }
+      } else if (ev.type === "boss_citadel_retreat") {
+        SoundFX.bossTelegraph();
+        markSquareFx(ev.c, ev.r, "fx-boss-hit", 500);
+        spawnFloatingText(ev.c, ev.r, lang === "es" ? "ASEDIO · 2 PULSOS" : "SIEGE · 2 BEATS", "major");
+      } else if (ev.type === "boss_citadel_reinforce") {
+        SoundFX.warn();
+      } else if (ev.type === "boss_colossus_crash") {
+        SoundFX.seal();
+        triggerBoardShake();
+        markSquareFx(ev.c, ev.r, "fx-boss-hit", 650);
+        spawnFloatingText(ev.c, ev.r, lang === "es" ? "¡VULNERABLE 2 PULSOS!" : "VULNERABLE 2 BEATS!", "major");
+      } else if (ev.type === "boss_armor_block") {
+        SoundFX.warn();
+        spawnFloatingText(ev.c, ev.r, lang === "es" ? "¡ARMADURA! 0 DAÑO" : "ARMORED! 0 DMG", "");
+      } else if (ev.type === "boss_counter_spawn") {
+        SoundFX.warn();
+        markSquareFx(ev.c, ev.r, "fx-boss-hit", 500);
+        spawnFloatingText(ev.c, ev.r, lang === "es" ? "¡CONTRAATAQUE!" : "COUNTER!", "major");
+      } else if (ev.type === "npc_clash") {
+        markSquareFx(ev.c, ev.r, ev.bossHit ? "fx-boss-hit" : "fx-shock", 320);
+      } else if (ev.type === "troop_promote") {
+        SoundFX.expand();
+        markSquareFx(ev.c, ev.r, "fx-reclaim", 480);
+        spawnFloatingText(ev.c, ev.r, lang === "es" ? "¡CORONA!" : "PROMOTED!", "major");
       } else if (ev.type === "boss_hit") {
         SoundFX.bossHit();
         triggerBoardShake();
@@ -4869,7 +6476,9 @@
       } else if (ev.type === "boss_gauntlet_victory") {
         SoundFX.victory();
         recordBest(state.score);
-        setFeedback("ok", tx.fbBossWinTitle, tx.fbBossWinSub);
+        if (state.mode === "forge") setFeedback("ok", tx.fbForgeWinTitle, tx.fbForgeWinSub);
+        else if (state.mode === "siege") setFeedback("ok", tx.fbSiegeWinTitle, tx.fbSiegeWinSub);
+        else setFeedback("ok", tx.fbBossWinTitle, tx.fbBossWinSub);
       } else if (ev.type === "overdrive_started") {
         SoundFX.expand();
         transientAlert = { kind: "good", text: tx.alertOverdrive, expires: Date.now() + 2800 };
@@ -4890,7 +6499,7 @@
       } else if (ev.type === "arena_expand") {
         SoundFX.expand();
         if (ev.col >= 0) {
-          for (let rr = 0; rr < E.ROWS; rr++) markSquareFx(ev.col, rr, "fx-reclaim", 560);
+          for (let rr = 0; rr < E.boardRows(state); rr++) markSquareFx(ev.col, rr, "fx-reclaim", 560);
         }
         transientAlert = { kind: "good", text: tx.alertExpanded(ev.width), expires: Date.now() + 2200 };
       } else if (ev.type === "buff_ready") {
@@ -4905,7 +6514,13 @@
       } else if (ev.type === "shield_break") {
         SoundFX.shieldBreak();
         triggerBoardShake();
-        spawnFloatingText(ev.c, ev.r, "SHIELD SAVED!", "major");
+        triggerShieldBreakFx(ev.c, ev.r);
+        spawnFloatingText(ev.c, ev.r, lang === "es" ? "-1 ESCUDO!" : "-1 SHIELD!", "major");
+        transientAlert = {
+          kind: "danger",
+          text: lang === "es" ? "¡DAÑO RECIBIDO! Escudo roto (-1) · Pausa 1s" : "DAMAGE TAKEN! Shield broken (-1) · 1s Pause",
+          expires: Date.now() + 1800
+        };
         setFeedback("warn", tx.fbShieldTitle, tx.fbShieldSub);
       } else if (ev.type === "demo_complete") {
         SoundFX.victory();
@@ -4920,7 +6535,7 @@
           const attackerName = (a.bossKey && tx.bossNames && tx.bossNames[a.bossKey]) || tx.pieces[a.type] || "Enemy";
           setFeedback(
             "err",
-            tx.fbGameOverEnemy(attackerName, E.sqName(a.c, a.r)),
+            tx.fbGameOverEnemy(attackerName, E.sqName(a.c, a.r, state)),
             tx.fbGameOverSub(state.score, fmtTime(state.elapsedSec))
           );
         } else if (state.killCam && state.killCam.type === "collapse") {
@@ -4953,7 +6568,9 @@
     } else if (state.phase === "demo_complete") {
       setFeedback("ok", tx.fbDemoWinTitle, tx.fbDemoWinSub);
     } else if (state.phase === "boss_victory") {
-      setFeedback("ok", tx.fbBossWinTitle, tx.fbBossWinSub);
+      if (state.mode === "forge") setFeedback("ok", tx.fbForgeWinTitle, tx.fbForgeWinSub);
+      else if (state.mode === "siege") setFeedback("ok", tx.fbSiegeWinTitle, tx.fbSiegeWinSub);
+      else setFeedback("ok", tx.fbBossWinTitle, tx.fbBossWinSub);
     } else if (state.phase === "playing" || state.phase === "buff") {
       setFeedback("ok", tx.fbPlayingTitle(state.mode), tx.fbPlayingSub);
     }
@@ -4979,9 +6596,10 @@
     for (let i = 0; i < activeBeams.length; i++) {
       const bm = activeBeams[i];
       const x1 = ((bm.x1 + 0.5) / cols) * 100;
-      const y1 = ((bm.y1 + 0.5) / E.ROWS) * 100;
+      const rows = E.boardRows(state);
+      const y1 = ((bm.y1 + 0.5) / rows) * 100;
       const x2 = ((bm.x2 + 0.5) / cols) * 100;
-      const y2 = ((bm.y2 + 0.5) / E.ROWS) * 100;
+      const y2 = ((bm.y2 + 0.5) / rows) * 100;
       let outer = bm.kind === "rook" ? "#2e7d32" : "#b8956a";
       let inner = bm.kind === "rook" ? "#c8f7c5" : "#fff3c4";
       let wOuter = 3.0, wInner = 1.25;
@@ -5010,9 +6628,10 @@
     const a = state.killCam.attacker;
     const cols = state.boardWidthCols;
     const x1 = ((a.c + 0.5) / cols) * 100;
-    const y1 = ((a.r + 0.5) / E.ROWS) * 100;
+    const rows = E.boardRows(state);
+    const y1 = ((a.r + 0.5) / rows) * 100;
     const x2 = ((state.killCam.knightC + 0.5) / cols) * 100;
-    const y2 = ((state.killCam.knightR + 0.5) / E.ROWS) * 100;
+    const y2 = ((state.killCam.knightR + 0.5) / rows) * 100;
     svg.setAttribute("viewBox", "0 0 100 100");
     svg.setAttribute("preserveAspectRatio", "none");
     svg.innerHTML =
@@ -5028,11 +6647,14 @@
     if (!boardEl || !state) return;
 
     const cols = state.boardWidthCols;
+    const rows = E.boardRows(state);
     if (frameEl) frameEl.className = "lks-board-frame cols-" + cols;
     boardEl.style.gridTemplateColumns = "repeat(" + cols + ", 1fr)";
-    boardEl.style.aspectRatio = cols + " / " + E.ROWS;
+    boardEl.style.gridTemplateRows = "repeat(" + rows + ", 1fr)";
+    boardEl.style.aspectRatio = cols + " / " + rows;
 
-    const legalMoves = (state.phase === "ready" || state.phase === "playing") ? E.getLegalPlayerMoves(state) : [];
+    const inHitStop = !!(state.hitStopTimer && state.hitStopTimer > 0);
+    const legalMoves = (!inHitStop && (state.phase === "ready" || state.phase === "playing")) ? E.getLegalPlayerMoves(state) : [];
     const legalMap = new Map();
     for (let i = 0; i < legalMoves.length; i++) {
       legalMap.set(E.sqKey(legalMoves[i].c, legalMoves[i].r), legalMoves[i]);
@@ -5066,19 +6688,33 @@
     }
     for (let i = 0; i < state.allies.pawns.length; i++) {
       const p = state.allies.pawns[i];
-      allyMap.set(E.sqKey(p.c, p.r), { kind: "P", cd: 0 });
+      allyMap.set(E.sqKey(p.c, p.r), { kind: "P", cd: 0, isTroop: false });
+    }
+    if (state.allies.troops) {
+      for (let i = 0; i < state.allies.troops.length; i++) {
+        const trp = state.allies.troops[i];
+        allyMap.set(E.sqKey(trp.c, trp.r), { kind: trp.type, cd: 0, isTroop: true });
+      }
     }
 
     const camelReady = E.isCamelLeapReady(state);
+    const siegeActive = E.isCitadelSiegeActive(state);
+    const lavaMap = new Map();
+    if (state.lavaTiles) {
+      for (let li = 0; li < state.lavaTiles.length; li++) {
+        lavaMap.set(E.sqKey(state.lavaTiles[li].c, state.lavaTiles[li].r), state.lavaTiles[li]);
+      }
+    }
     const now = Date.now();
     const frag = document.createDocumentFragment();
 
-    for (let r = 0; r < E.ROWS; r++) {
+    for (let r = 0; r < rows; r++) {
       for (let c = 0; c < cols; c++) {
         const k = E.sqKey(c, r);
         const sq = document.createElement("div");
         const isLight = (c + r) % 2 === 0;
         const isSealed = c < state.activeMin || c > state.activeMax;
+        const isSiegeZone = !isSealed && siegeActive && r <= 1;
         const isCollapsing = !isSealed && state.collapseWarning && state.collapseWarning.col === c;
         const isDanger = !isSealed && state.threatMap.has(k);
         const isBossTele = !isSealed && bossTeleSet.has(k);
@@ -5086,10 +6722,16 @@
         const isHero = state.knight.c === c && state.knight.r === r;
         const en = enemyMap.get(k);
         const ally = allyMap.get(k);
+        const lava = lavaMap.get(k);
         const moveInfo = legalMap.get(k);
 
         let cls = "lks-sq " + (isLight ? "light" : "dark");
         if (isSealed) cls += " sealed";
+        if (lava && !isSealed) cls += " lava-tile";
+        if (isSiegeZone) {
+          cls += " siege-zone";
+          if (r === 1) cls += " siege-border";
+        }
         if (isDanger) cls += " danger";
         if (isBossTele) cls += " boss-telegraph";
         if (isDashTarget) cls += " boss-dash-target";
@@ -5097,6 +6739,7 @@
         if (en && en.isBoss) {
           cls += " boss-sq";
           if (en.stunBeats > 0) cls += " boss-stunned";
+          else if (en.armored) cls += " boss-armored";
           else if (en.telegraph) cls += " boss-charging";
         }
         if (en && en.frozenBeats > 0) cls += " enemy-frozen";
@@ -5136,10 +6779,10 @@
         if (c === 0) {
           const cr = document.createElement("span");
           cr.className = "lks-coord-r";
-          cr.textContent = String(E.ROWS - r);
+          cr.textContent = String(rows - r);
           sq.appendChild(cr);
         }
-        if (r === E.ROWS - 1) {
+        if (r === rows - 1) {
           const cf = document.createElement("span");
           cf.className = "lks-coord-f";
           cf.textContent = E.FILES[c];
@@ -5157,11 +6800,25 @@
           continue;
         }
 
+        if (isSiegeZone && r === 0 && !en && !pendingBoss && !pendingMap.get(k)) {
+          const sg = document.createElement("span");
+          sg.className = "lks-siege-tag";
+          sg.textContent = lang === "es" ? "ASEDIO" : "SIEGE";
+          sq.appendChild(sg);
+        }
+
         if (isCollapsing && r === 0) {
           const cb = document.createElement("span");
           cb.className = "lks-collapse-badge";
           cb.textContent = "T-" + state.collapseWarning.beatsLeft;
           sq.appendChild(cb);
+        }
+
+        if (lava && !isSealed && !en && !isHero) {
+          const lb = document.createElement("span");
+          lb.className = "lks-lava-badge";
+          lb.textContent = "LAVA " + lava.beatsLeft;
+          sq.appendChild(lb);
         }
 
         if (isDashTarget && !en && !isHero) {
@@ -5203,10 +6860,10 @@
           wrap.innerHTML = PIECE_SVGS[ally.kind] || "";
           sq.appendChild(wrap);
           const tag = document.createElement("span");
-          tag.className = "lks-ally-tag";
-          tag.textContent = ally.kind === "P" ? "GUARD" : "ALLY";
+          tag.className = "lks-ally-tag" + (ally.isTroop ? " troop-tag" : "");
+          tag.textContent = ally.isTroop ? (lang === "es" ? "TROPA" : "TROOP") : (ally.kind === "P" ? "GUARD" : "ALLY");
           sq.appendChild(tag);
-          if (ally.kind === "B" || ally.kind === "R") {
+          if (!ally.isTroop && (ally.kind === "B" || ally.kind === "R")) {
             const cd = document.createElement("span");
             cd.className = "lks-ally-cd" + (ally.cd <= 1 ? " imminent" : "");
             cd.textContent = String(ally.cd);
@@ -5222,8 +6879,18 @@
           sq.appendChild(wrap);
           if (en.isBoss) {
             const bt = document.createElement("span");
-            bt.className = "lks-boss-tag";
-            bt.textContent = en.stunBeats > 0 ? "STUN" : "BOSS";
+            if (en.bossKey === "colossus_rook") {
+              if (en.stunBeats > 0) {
+                bt.className = "lks-boss-tag vuln-tag";
+                bt.textContent = "VULN " + en.stunBeats;
+              } else {
+                bt.className = "lks-boss-tag armored-tag";
+                bt.textContent = lang === "es" ? "ARMAD." : "ARMOR";
+              }
+            } else {
+              bt.className = "lks-boss-tag";
+              bt.textContent = en.stunBeats > 0 ? "STUN" : (en.bossKey === "citadel_king" ? ("F" + E.getCitadelPhase(en) + (en.retreatBeats > 0 ? "·R" + en.retreatBeats : "")) : "BOSS");
+            }
             sq.appendChild(bt);
             const bhp = document.createElement("span");
             bhp.className = "lks-boss-hp-badge";
@@ -5245,7 +6912,7 @@
         // Hero (White Knight)
         if (isHero) {
           const wrap = document.createElement("div");
-          wrap.className = "lks-piece-svg" + (hopHighlight ? " hero-hop" : "");
+          wrap.className = "lks-piece-svg" + (inHitStop ? " hero-hurt" : (hopHighlight ? " hero-hop" : ""));
           wrap.innerHTML = PIECE_SVGS["N"];
           sq.appendChild(wrap);
         }
@@ -5358,20 +7025,22 @@
   function renderBossHud() {
     const hud = $("lks-boss-hud");
     if (!hud || !state) return;
-    if (state.mode !== "boss" || !state.bossState) {
+    if ((state.mode !== "boss" && state.mode !== "siege" && state.mode !== "forge") || !state.bossState) {
       hud.className = "lks-boss-hud";
       hud.innerHTML = "";
       return;
     }
     const tx = t();
     const bs = state.bossState;
+    const isSiege = state.mode === "siege";
+    const isForge = state.mode === "forge";
 
     if (bs.overdrive) {
       hud.className = "lks-boss-hud show boss-overdrive";
       hud.innerHTML =
         '<div class="lks-boss-hud-top">'
-        + '<span class="lks-boss-title">' + ICON_SVGS.crown + '<span>' + escapeHtml(tx.bossHudOverdrive) + '</span></span>'
-        + '<span class="lks-boss-hp-txt">3 / 3</span>'
+        + '<span class="lks-boss-title">' + ICON_SVGS.crown + '<span>' + escapeHtml(isForge ? tx.forgeHudOverdrive : (isSiege ? tx.siegeHudOverdrive : tx.bossHudOverdrive)) + '</span></span>'
+        + '<span class="lks-boss-hp-txt">' + ((isSiege || isForge) ? '1 / 1' : '3 / 3') + '</span>'
         + '</div>';
       return;
     }
@@ -5379,13 +7048,53 @@
     if (bs.activeBoss) {
       const b = bs.activeBoss;
       const bName = (tx.bossNames && tx.bossNames[b.bossKey]) || b.bossKey;
-      let segs = "";
-      for (let i = 0; i < b.maxHp; i++) {
-        segs += '<div class="lks-boss-hp-seg' + (i < b.hp ? ' filled' : '') + '"></div>';
+      let hpBarHtml = "";
+      if (b.maxHp <= 10) {
+        let segs = "";
+        for (let i = 0; i < b.maxHp; i++) {
+          segs += '<div class="lks-boss-hp-seg' + (i < b.hp ? ' filled' : '') + '"></div>';
+        }
+        hpBarHtml = '<div class="lks-boss-hp-bar" style="grid-template-columns:repeat(' + b.maxHp + ',1fr);">' + segs + '</div>';
+      } else {
+        const hpPct = Math.max(0, Math.min(100, (b.hp / b.maxHp) * 100));
+        const ticks = b.bossKey === "citadel_king"
+          ? '<div class="lks-boss-hp-tick" style="left:33.33%;"></div><div class="lks-boss-hp-tick" style="left:66.66%;"></div>'
+          : '';
+        hpBarHtml = '<div class="lks-boss-hp-smooth"><div class="lks-boss-hp-smooth-fill" style="width:' + hpPct.toFixed(1) + '%;"></div>' + ticks + '</div>';
       }
+
       let teleText = tx.bossTelegraph.stepping;
       let teleCls = "lks-boss-telegraph-txt";
-      if (b.stunBeats > 0) {
+      let titleStr = tx.bossHudActive(b.act, bName);
+      if (b.bossKey === "colossus_rook") {
+        const ph = E.getColossusPhase(b);
+        titleStr = tx.forgeHudActive(bName, ph);
+        if (b.stunBeats > 0) {
+          teleText = tx.bossTelegraph.colossusVuln(b.stunBeats);
+          teleCls += " stunned";
+        } else if (b.frozenBeats > 0) {
+          teleText = tx.bossTelegraph.frozen;
+          teleCls += " stunned";
+        } else if (b.telegraph) {
+          teleText = tx.bossTelegraph.colossusCharge(ph, b.chargeLeg || 1);
+          teleCls += " locked";
+        } else {
+          teleText = tx.bossTelegraph.colossusArmored(ph);
+        }
+      } else if (b.bossKey === "citadel_king") {
+        const ph = E.getCitadelPhase(b);
+        const spd = ph >= 3 ? 3 : 2;
+        titleStr = tx.siegeHudActive(bName, ph);
+        if (b.frozenBeats > 0) {
+          teleText = tx.bossTelegraph.frozen;
+          teleCls += " stunned";
+        } else if (b.retreatBeats > 0) {
+          teleText = tx.bossTelegraph.citadelRetreat(ph, b.retreatBeats);
+          teleCls += " locked";
+        } else {
+          teleText = tx.bossTelegraph.citadelChase(ph, spd);
+        }
+      } else if (b.stunBeats > 0) {
         teleText = tx.bossTelegraph.stunned;
         teleCls += " stunned";
       } else if (b.frozenBeats > 0) {
@@ -5401,21 +7110,24 @@
       hud.className = "lks-boss-hud show boss-active";
       hud.innerHTML =
         '<div class="lks-boss-hud-top">'
-        + '<span class="lks-boss-title">' + ICON_SVGS.crown + '<span>' + escapeHtml(tx.bossHudActive(b.act, bName)) + '</span></span>'
+        + '<span class="lks-boss-title">' + ICON_SVGS.crown + '<span>' + escapeHtml(titleStr) + '</span></span>'
         + '<span class="lks-boss-hp-txt">' + b.hp + ' / ' + b.maxHp + ' HP</span>'
         + '</div>'
-        + '<div class="lks-boss-hp-bar" style="grid-template-columns:repeat(' + b.maxHp + ',1fr);">' + segs + '</div>'
+        + hpBarHtml
         + '<div class="' + teleCls + '">' + escapeHtml(teleText) + '</div>';
       return;
     }
 
-    const actKey = E.BOSS_ACT_KEYS[bs.act - 1] || "iron_rook";
+    const actKey = isForge ? "colossus_rook" : (isSiege ? "citadel_king" : (E.BOSS_ACT_KEYS[bs.act - 1] || "iron_rook"));
     const actName = (tx.bossNames && tx.bossNames[actKey]) || actKey;
     if (bs.pendingBoss) {
+      const incTitle = isForge
+        ? tx.forgeHudIncoming(actName, bs.pendingBoss.beatsLeft)
+        : (isSiege ? tx.siegeHudIncoming(actName, bs.pendingBoss.beatsLeft) : tx.bossHudIncoming(bs.act, actName, bs.pendingBoss.beatsLeft));
       hud.className = "lks-boss-hud show boss-active";
       hud.innerHTML =
         '<div class="lks-boss-hud-top">'
-        + '<span class="lks-boss-title">' + ICON_SVGS.crown + '<span>' + escapeHtml(tx.bossHudIncoming(bs.act, actName, bs.pendingBoss.beatsLeft)) + '</span></span>'
+        + '<span class="lks-boss-title">' + ICON_SVGS.crown + '<span>' + escapeHtml(incTitle) + '</span></span>'
         + '<span class="lks-boss-hp-txt">' + bs.pendingBoss.maxHp + ' HP</span>'
         + '</div>'
         + '<div class="lks-boss-prog-track"><div class="lks-boss-prog-fill" style="width:100%;"></div></div>';
@@ -5424,11 +7136,14 @@
 
     const dur = Math.max(1, bs.spawnDuration || 25);
     const pct = Math.min(100, Math.max(0, ((dur - bs.spawnTimer) / dur) * 100));
+    const cdTitle = isForge
+      ? tx.forgeHudCountdown(actName, bs.spawnTimer)
+      : (isSiege ? tx.siegeHudCountdown(actName, bs.spawnTimer) : tx.bossHudAct(bs.act, actName, bs.spawnTimer));
     hud.className = "lks-boss-hud show";
     hud.innerHTML =
       '<div class="lks-boss-hud-top">'
-      + '<span class="lks-boss-title">' + ICON_SVGS.crown + '<span>' + escapeHtml(tx.bossHudAct(bs.act, actName, bs.spawnTimer)) + '</span></span>'
-      + '<span class="lks-boss-hp-txt">' + bs.bossesDefeated + ' / 3</span>'
+      + '<span class="lks-boss-title">' + ICON_SVGS.crown + '<span>' + escapeHtml(cdTitle) + '</span></span>'
+      + '<span class="lks-boss-hp-txt">' + (isForge ? '7 HP' : (isSiege ? '15 HP' : (bs.bossesDefeated + ' / 3'))) + '</span>'
       + '</div>'
       + '<div class="lks-boss-prog-track"><div class="lks-boss-prog-fill" style="width:' + pct.toFixed(1) + '%;"></div></div>';
   }
@@ -5444,6 +7159,8 @@
     const tx = t();
 
     if (state.phase === "boss_victory") {
+      const isSiege = state.mode === "siege";
+      const isForge = state.mode === "forge";
       const buildItems = E.ALL_UPGRADE_IDS
         .filter(id => (state.upgrades[id] || 0) > 0)
         .map(id => (tx.upgrades[id] ? tx.upgrades[id].short : id) + " Lv." + state.upgrades[id]);
@@ -5451,12 +7168,12 @@
       const timeStr = fmtTime(state.bossState ? state.bossState.conqueredTimeSec : state.elapsedSec);
 
       box.innerHTML =
-        '<div class="lks-buff-kicker" style="color:#8e1b1b;">' + escapeHtml(tx.bossVictoryKicker) + '</div>'
-        + '<h2 id="lks-demo-title">' + escapeHtml(tx.bossVictoryTitle) + '</h2>'
+        '<div class="lks-buff-kicker" style="color:#8e1b1b;">' + escapeHtml(isForge ? tx.forgeVictoryKicker : (isSiege ? tx.siegeVictoryKicker : tx.bossVictoryKicker)) + '</div>'
+        + '<h2 id="lks-demo-title">' + escapeHtml(isForge ? tx.forgeVictoryTitle : (isSiege ? tx.siegeVictoryTitle : tx.bossVictoryTitle)) + '</h2>'
         + '<div class="lks-demo-stats">'
         + '<div class="lks-demo-stat"><span>' + escapeHtml(tx.sumTime) + '</span><strong>' + timeStr + '</strong></div>'
         + '<div class="lks-demo-stat"><span>' + escapeHtml(tx.sumScore) + '</span><strong>' + state.score.toLocaleString() + '</strong></div>'
-        + '<div class="lks-demo-stat"><span>' + escapeHtml(tx.bossVictorySlainLbl) + '</span><strong>3 / 3</strong></div>'
+        + '<div class="lks-demo-stat"><span>' + escapeHtml(tx.bossVictorySlainLbl) + '</span><strong>' + ((isSiege || isForge) ? '1 / 1' : '3 / 3') + '</strong></div>'
         + '</div>'
         + '<div class="lks-demo-unlocks">'
         + '<strong>' + escapeHtml(tx.bossVictoryBuildTitle) + '</strong>'
@@ -5472,7 +7189,9 @@
       const copyBtn = $("lks-btn-boss-copy");
       if (copyBtn) {
         copyBtn.addEventListener("click", () => {
-          const txt = tx.bossCopyText(timeStr, state.score, state.captures, buildStr);
+          const txt = isForge
+            ? tx.forgeCopyText(timeStr, state.score, state.captures, buildStr)
+            : (isSiege ? tx.siegeCopyText(timeStr, state.score, state.captures, buildStr) : tx.bossCopyText(timeStr, state.score, state.captures, buildStr));
           const done = () => {
             copyBtn.textContent = tx.bossVictoryCopied;
             setTimeout(() => { copyBtn.textContent = t().bossVictoryCopy; }, 1800);
@@ -5494,7 +7213,7 @@
         });
       }
       const repBtn = $("lks-btn-boss-replay");
-      if (repBtn) repBtn.addEventListener("click", () => initRun("boss", false));
+      if (repBtn) repBtn.addEventListener("click", () => initRun(isForge ? "forge" : (isSiege ? "siege" : "boss"), false));
       return;
     }
 
@@ -5533,7 +7252,7 @@
     setTxt("lks-pill-seed", state.displaySeed || "");
 
     const w = E.activeWidth(state);
-    setTxt("lks-pill-arena", tx.lblArena + ": " + w + "x8");
+    setTxt("lks-pill-arena", tx.lblArena + ": " + w + "x" + E.boardRows(state));
 
     // Shields pips
     const shEl = $("lks-shields-pips");
@@ -5711,7 +7430,13 @@
     }
     const tx = t();
     const setTxt = (id, v) => { const el = $(id); if (el) el.textContent = v; };
-    setTxt("lks-buff-kicker", tx.buffKicker);
+    if (state.isStartingDraft) {
+      const pickNum = (state.startingDraftTotal || 3) - (state.startingDraftsLeft || 1) + 1;
+      const totNum = state.startingDraftTotal || 3;
+      setTxt("lks-buff-kicker", (lang === "es" ? "MEJORA INICIAL " : "STARTING UPGRADE ") + pickNum + " / " + totNum);
+    } else {
+      setTxt("lks-buff-kicker", tx.buffKicker);
+    }
     setTxt("lks-buff-title", tx.buffTitle);
     setTxt("lks-buff-sub", tx.buffSub);
 
@@ -5776,17 +7501,14 @@
       const m = btn.getAttribute("data-lks-mode");
       if (m === "endless") btn.textContent = tx.modeEndless;
       else if (m === "boss") btn.textContent = tx.modeBoss;
+      else if (m === "siege") btn.textContent = tx.modeSiege;
+      else if (m === "forge") btn.textContent = tx.modeForge;
       else if (m === "tight") btn.textContent = tx.modeTight;
       else if (m === "daily") btn.textContent = tx.modeDaily;
       btn.classList.toggle("active", m === currentMode);
       if (EDITION === "demo" && m !== "endless") {
         btn.classList.add("demo-locked");
       }
-    });
-
-    // Language buttons
-    document.querySelectorAll("[data-lks-lang]").forEach(btn => {
-      btn.classList.toggle("active", btn.getAttribute("data-lks-lang") === lang);
     });
 
     // Sound button
@@ -5796,12 +7518,21 @@
       sBtn.classList.toggle("muted", !on);
       sBtn.innerHTML = (on ? ICON_SVGS.soundOn : ICON_SVGS.soundOff) + "<span>" + (on ? tx.soundOn : tx.soundOff) + "</span>";
     }
+    const musicBtn = $("lks-btn-music");
+    if (musicBtn) {
+      musicBtn.classList.toggle("active", store.music === true);
+      musicBtn.setAttribute("aria-pressed", store.music === true ? "true" : "false");
+      musicBtn.textContent = store.music === true ? "♫" : "♪";
+      musicBtn.title = store.music === true ? (lang === "es" ? "Desactivar música ambiental" : "Mute ambient music") : (lang === "es" ? "Activar música ambiental" : "Play ambient music");
+    }
 
-    // Roster list (switches dynamically to Boss Roster in Boss Gauntlet mode!)
+    // Roster list (switches dynamically for Boss Gauntlet and Siege Line modes!)
     const isBossMode = currentMode === "boss" && EDITION === "full";
-    setTxt("lks-roster-heading", isBossMode ? tx.bossRosterHeading : tx.rosterHeading);
-    setTxt("lks-rules-heading", isBossMode ? tx.bossRulesHeading : tx.rulesHeading);
-    const rosterList = isBossMode ? tx.bossRoster : tx.roster;
+    const isSiegeMode = currentMode === "siege" && EDITION === "full";
+    const isForgeMode = currentMode === "forge" && EDITION === "full";
+    setTxt("lks-roster-heading", isForgeMode ? tx.forgeRosterHeading : (isSiegeMode ? tx.siegeRosterHeading : (isBossMode ? tx.bossRosterHeading : tx.rosterHeading)));
+    setTxt("lks-rules-heading", isForgeMode ? tx.forgeRulesHeading : (isSiegeMode ? tx.siegeRulesHeading : (isBossMode ? tx.bossRulesHeading : tx.rulesHeading)));
+    const rosterList = isForgeMode ? tx.forgeRoster : (isSiegeMode ? tx.siegeRoster : (isBossMode ? tx.bossRoster : tx.roster));
     const rosterEl = $("lks-roster-list");
     if (rosterEl) {
       rosterEl.innerHTML = rosterList.map(item =>
@@ -5815,7 +7546,7 @@
     }
 
     // Rules list
-    const rulesList = isBossMode ? tx.bossRules : tx.rules;
+    const rulesList = isForgeMode ? tx.forgeRules : (isSiegeMode ? tx.siegeRules : (isBossMode ? tx.bossRules : tx.rules));
     const rulesEl = $("lks-rules-list");
     if (rulesEl) {
       rulesEl.innerHTML = rulesList.map(r => "<li>" + escapeHtml(r) + "</li>").join("");
@@ -5868,6 +7599,8 @@
     if (!state) return;
     if (state.phase === "ready") {
       state.phase = "playing";
+      E.checkAndTriggerUpgradeModal(state);
+      processEvents();
       updateFeedbackDefault();
       renderAll();
     } else if (state.phase === "playing") {
@@ -5936,11 +7669,13 @@
       const prevBeat = state.beatCount;
       const prevWarn = state.collapseWarning ? state.collapseWarning.beatsLeft : -1;
       const prevPhase = state.phase;
+      const wasHitStop = !!(state.hitStopTimer && state.hitStopTimer > 0);
       E.advanceClock(state, dt);
+      const nowHitStop = !!(state.hitStopTimer && state.hitStopTimer > 0);
       const hadEvents = state.events.length > 0;
       if (hadEvents) processEvents();
 
-      if (state.beatCount !== prevBeat || prevWarn !== (state.collapseWarning ? state.collapseWarning.beatsLeft : -1) || state.phase !== prevPhase || hadEvents) {
+      if (state.beatCount !== prevBeat || prevWarn !== (state.collapseWarning ? state.collapseWarning.beatsLeft : -1) || state.phase !== prevPhase || wasHitStop !== nowHitStop || hadEvents) {
         renderBoard();
         renderBuffModal();
         renderDemoOverlay();
@@ -5968,8 +7703,8 @@
       btn.addEventListener("click", () => {
         const m = btn.getAttribute("data-lks-mode");
         if (EDITION === "demo" && m !== "endless") {
-          if (m === "boss") {
-            showDemoCallout("Boss Gauntlet", true);
+          if (m === "boss" || m === "siege" || m === "forge") {
+            showDemoCallout(m === "forge" ? "The Coliseum Forge" : (m === "siege" ? "The Siege Line" : "Boss Gauntlet"), true);
           } else {
             const label = m === "tight" ? "Tight Arena (6x8)" : "Daily Run";
             showDemoCallout(label, false);
@@ -5977,14 +7712,6 @@
           return;
         }
         initRun(m, false);
-      });
-    });
-
-    document.querySelectorAll("[data-lks-lang]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        lang = btn.getAttribute("data-lks-lang");
-        renderAll();
-        updateFeedbackDefault();
       });
     });
 
@@ -6007,6 +7734,42 @@
         renderStaticTexts();
         if (next) SoundFX.move(false);
       });
+    }
+
+    const musicBtn = $("lks-btn-music");
+    if (musicBtn) {
+      musicBtn.addEventListener("click", () => {
+        store.music = store.music !== true;
+        if (store.music) AmbientMusic.start();
+        else AmbientMusic.stop();
+        saveStore();
+        renderStaticTexts();
+      });
+    }
+
+    const fullscreenBtn = $("lks-btn-fullscreen");
+    const gameSection = document.querySelector(".lks-workspace > .lks-card");
+    function refreshFullscreenButton() {
+      const active = document.fullscreenElement === gameSection;
+      if (!fullscreenBtn) return;
+      fullscreenBtn.textContent = active ? "⤢" : "⛶";
+      fullscreenBtn.title = active ? (lang === "es" ? "Salir de pantalla completa" : "Exit fullscreen") : (lang === "es" ? "Pantalla completa" : "Fullscreen");
+      fullscreenBtn.setAttribute("aria-label", fullscreenBtn.title);
+    }
+    if (fullscreenBtn && gameSection) {
+      fullscreenBtn.addEventListener("click", async () => {
+        try {
+          if (document.fullscreenElement === gameSection) {
+            await document.exitFullscreen();
+          } else if (gameSection.requestFullscreen) {
+            await gameSection.requestFullscreen();
+          }
+        } catch (error) {
+          console.warn("No se pudo activar la pantalla completa:", error);
+        }
+        refreshFullscreenButton();
+      });
+      document.addEventListener("fullscreenchange", refreshFullscreenButton);
     }
 
     document.addEventListener("keydown", (ev) => {
