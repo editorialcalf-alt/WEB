@@ -167,7 +167,7 @@ const EN_CATALOG_SERIES = [
         bgClass: "bg-ruylopez",
         piece: "♔",
         desc: "Classic Spanish Opening tactics on e5, f7, and the kingside from beginner traps to master-level combinations.",
-        gumroadUrl: "https://editorialcalf.gumroad.com",
+        gumroadUrl: "https://editorialcalf.gumroad.com/l/ruy-lopez-en",
         practiceUrl: "puzzles.html?opening=Ruy+L%C3%B3pez",
         price: "€7 / €19 Complete"
     },
@@ -183,7 +183,7 @@ const EN_CATALOG_SERIES = [
         bgClass: "bg-caballos",
         piece: "♘",
         desc: "Fast open-game tactics on e5, f7, and active b5/g5 pins across 8 progressive volumes.",
-        gumroadUrl: "https://editorialcalf.gumroad.com",
+        gumroadUrl: "https://editorialcalf.gumroad.com/l/four-knights",
         practiceUrl: "puzzles.html?opening=Cuatro+Caballos",
         price: "€7 / €19 Complete"
     },
@@ -324,8 +324,8 @@ const EN_CATALOG_BOOKS = (function () {
     addOpening("Queen's Gambit", "bg-gambito-dama", "https://editorialcalf.gumroad.com/l/queens-gambit", "puzzles.html?opening=Gambito+de+Dama", std9(254));
     addOpening("Sicilian Defense", "bg-siciliana", "https://editorialcalf.gumroad.com/l/sicilian-defense", "puzzles.html?opening=Siciliana", std9(720));
     addOpening("Italian Game", "bg-italiana", "https://editorialcalf.gumroad.com/l/italian-game", "puzzles.html?opening=Italiana", std9(569));
-    addOpening("Ruy Lopez", "bg-ruy-lopez", "https://editorialcalf.gumroad.com", "puzzles.html?opening=Ruy+L%C3%B3pez", std9(195));
-    addOpening("Four Knights Game", "bg-cuatro-caballos", "https://editorialcalf.gumroad.com", "puzzles.html?opening=Cuatro+Caballos", [
+    addOpening("Ruy Lopez", "bg-ruy-lopez", "https://editorialcalf.gumroad.com/l/ruy-lopez-en", "puzzles.html?opening=Ruy+L%C3%B3pez", std9(195));
+    addOpening("Four Knights Game", "bg-cuatro-caballos", "https://editorialcalf.gumroad.com/l/four-knights", "puzzles.html?opening=Cuatro+Caballos", [
         ["300-599", "Beginner", 720],
         ["600-899", "Beginner", 720],
         ["900-1199", "Beginner", 720],
