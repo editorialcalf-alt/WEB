@@ -35,6 +35,7 @@ window.addEventListener('load', async () => {
                         </div>
                         <div class="enlaces-libro">
                             <a href="${b.gumroadUrl}" target="_blank" rel="noopener" class="btn-comprar-gumroad">${gumroadLabel}</a>
+                            ${b.amazonUrl ? `<a href="${b.amazonUrl}" target="_blank" rel="noopener" class="btn-ver-libro">Paperback (Amazon)</a>` : ''}
                             <a href="${practiceHref}" class="btn-ver-libro">Practice Free</a>
                         </div>
                     </div>

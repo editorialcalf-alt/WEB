@@ -88,6 +88,7 @@ const EN_CATALOG_SERIES = [
         piece: "♗",
         desc: "Thematic kingside attacks on h7, Greek gift sacrifices, e5 breaks, and h-file tactics across 3 progressive ELO volumes (HTML + PGN).",
         gumroadUrl: "https://editorialcalf.gumroad.com/l/london-system",
+        amazonUrl: "https://www.amazon.com/dp/B0HW6QGTWK",
         practiceUrl: "puzzles.html?opening=Sistema+Londres",
         price: "€6 / €12 Complete"
     },
@@ -200,6 +201,7 @@ const EN_CATALOG_SERIES = [
         piece: "♘",
         desc: "Stop hanging pieces in 1 move. Guide your white piece to the star avoiding every attacked square (Kids 6+ to Club).",
         gumroadUrl: "https://editorialcalf.gumroad.com/l/chess-mazes",
+        amazonUrl: "https://www.amazon.com/dp/B0HW6PKKQD",
         practiceUrl: "chess-mazes.html",
         price: "€5 / €12 Bundle"
     },
@@ -288,7 +290,7 @@ function classifyEloEN(elo) {
 const EN_CATALOG_BOOKS = (function () {
     const books = [];
     const addOpening = (collection, bgClass, gumroadUrl, practiceUrl, vols) => {
-        vols.forEach(([elo, level, puzzles]) => {
+        vols.forEach(([elo, level, puzzles, amazonUrl]) => {
             books.push({
                 title: `Chess Puzzles: ${collection}`,
                 collection,
@@ -297,6 +299,7 @@ const EN_CATALOG_BOOKS = (function () {
                 puzzles,
                 bgClass,
                 gumroadUrl,
+                amazonUrl: amazonUrl || "",
                 practiceUrl,
                 actionLabel: "Practice Free"
             });
@@ -317,7 +320,7 @@ const EN_CATALOG_BOOKS = (function () {
 
     addOpening("London System", "bg-londres", "https://editorialcalf.gumroad.com/l/london-system", "puzzles.html?opening=Sistema+Londres", [
         ["300-1199", "Beginner", 515],
-        ["1200-1799", "Intermediate", 631],
+        ["1200-1799", "Intermediate", 631, "https://www.amazon.com/dp/B0HW6QGTWK"],
         ["1800-2999", "Advanced", 365]
     ]);
     addOpening("Caro-Kann Defense", "bg-caro-kann", "https://editorialcalf.gumroad.com/l/caro-kann-en", "puzzles.html?opening=Defensa+Caro-Kann", std9(335));
@@ -338,10 +341,10 @@ const EN_CATALOG_BOOKS = (function () {
 
     // 16 Creative Games & Workbooks Volumes
     const creative = [
-        ["Chess Mazes: Knight Beginner", "Chess Mazes", "Beginner", "0-800", 180, "bg-londres", "https://editorialcalf.gumroad.com/l/chess-mazes", "chess-mazes.html"],
-        ["Chess Mazes: Knight Club Level", "Chess Mazes", "Intermediate", "800-1500", 180, "bg-londres", "https://editorialcalf.gumroad.com/l/chess-mazes", "chess-mazes.html"],
-        ["Chess Mazes: Rook & Bishop", "Chess Mazes", "Intermediate", "600-1400", 180, "bg-londres", "https://editorialcalf.gumroad.com/l/chess-mazes", "chess-mazes.html"],
-        ["Chess Mazes: Queen & King", "Chess Mazes", "Advanced", "900-1800", 180, "bg-londres", "https://editorialcalf.gumroad.com/l/chess-mazes", "chess-mazes.html"],
+        ["Chess Mazes: Knight Beginner", "Chess Mazes", "Beginner", "0-800", 180, "bg-londres", "https://editorialcalf.gumroad.com/l/chess-mazes", "chess-mazes.html", "https://www.amazon.com/dp/B0HW6PKKQD"],
+        ["Chess Mazes: Knight Club Level", "Chess Mazes", "Intermediate", "800-1500", 180, "bg-londres", "https://editorialcalf.gumroad.com/l/chess-mazes", "chess-mazes.html", "https://www.amazon.com/dp/B0HW6PKKQD"],
+        ["Chess Mazes: Rook & Bishop", "Chess Mazes", "Intermediate", "600-1400", 180, "bg-londres", "https://editorialcalf.gumroad.com/l/chess-mazes", "chess-mazes.html", "https://www.amazon.com/dp/B0HW6PKKQD"],
+        ["Chess Mazes: Queen & King", "Chess Mazes", "Advanced", "900-1800", 180, "bg-londres", "https://editorialcalf.gumroad.com/l/chess-mazes", "chess-mazes.html", "https://www.amazon.com/dp/B0HW6PKKQD"],
 
         ["Solitaire Chess 4×4: Beginner", "Solitaire Chess", "Beginner", "0-800", 180, "bg-gambito-dama", "https://editorialcalf.gumroad.com/l/solitaire-chess", "solitaire-chess.html"],
         ["Solitaire Chess 4×4: Intermediate", "Solitaire Chess", "Intermediate", "800-1300", 180, "bg-gambito-dama", "https://editorialcalf.gumroad.com/l/solitaire-chess", "solitaire-chess.html"],
@@ -358,8 +361,8 @@ const EN_CATALOG_BOOKS = (function () {
         ["Knight's Tour: Obstacle Boards", "Knight's Tour", "Intermediate", "1000-1600", 150, "bg-cuatro-caballos", "https://editorialcalf.gumroad.com/l/knights-tour", "knights-tour.html"],
         ["Knight's Tour: Classic 8×8", "Knight's Tour", "Advanced", "1200-2000", 150, "bg-cuatro-caballos", "https://editorialcalf.gumroad.com/l/knights-tour", "knights-tour.html"]
     ];
-    creative.forEach(([title, collection, level, elo, puzzles, bgClass, gumroadUrl, practiceUrl]) => {
-        books.push({ title, collection, level, elo, puzzles, bgClass, gumroadUrl, practiceUrl, actionLabel: "Try Demo" });
+    creative.forEach(([title, collection, level, elo, puzzles, bgClass, gumroadUrl, practiceUrl, amazonUrl]) => {
+        books.push({ title, collection, level, elo, puzzles, bgClass, gumroadUrl, amazonUrl: amazonUrl || "", practiceUrl, actionLabel: "Try Demo" });
     });
 
     return books;
