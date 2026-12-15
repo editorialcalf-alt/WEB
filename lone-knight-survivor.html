@@ -1,0 +1,3317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lone Knight Survivor — Juego Táctico de Supervivencia en Ajedrez Gratis | Editorial CALF</title>
+    <meta name="description" content="Controla un Caballo blanco contra oleadas de piezas negras en un tablero que se encoge y expande en tiempo real. Supervivencia táctica 100% determinista con mejoras y Reto Diario gratis.">
+    <link rel="canonical" href="https://editorialcalf-alt.github.io/WEB/lone-knight-survivor.html">
+    <link rel="alternate" hreflang="es" href="https://editorialcalf-alt.github.io/WEB/lone-knight-survivor.html">
+    <link rel="alternate" hreflang="en" href="https://editorialcalf-alt.github.io/WEB/en/lone-knight-survivor.html">
+    <link rel="alternate" hreflang="x-default" href="https://editorialcalf-alt.github.io/WEB/en/lone-knight-survivor.html">
+    <meta property="og:title" content="Lone Knight Survivor — Supervivencia Táctica de Ajedrez | Editorial CALF">
+    <meta property="og:description" content="Esquiva casillas de ataque rojas, captura piezas negras para desbloquear mejoras deterministas y domina un tablero dinámico de 5 a 10 columnas.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://editorialcalf-alt.github.io/WEB/lone-knight-survivor.html">
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "WebApplication",
+            "name": "Lone Knight Survivor — Editorial CALF",
+            "url": "https://editorialcalf-alt.github.io/WEB/lone-knight-survivor.html",
+            "description": "Juego táctico determinista de supervivencia en ajedrez en tiempo real: salta con tu Caballo blanco evitando zonas de ataque rojas, captura piezas negras para elegir mejoras y sobrevive en un tablero que se encoge hasta 5 columnas y se expande hasta 10x8.",
+            "applicationCategory": "GameApplication",
+            "operatingSystem": "Any (Web Browser)",
+            "inLanguage": "es",
+            "isAccessibleForFree": true,
+            "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "EUR"
+            },
+            "publisher": {
+                "@type": "Organization",
+                "name": "Editorial CALF",
+                "url": "https://editorialcalf-alt.github.io/WEB/"
+            }
+        },
+        {
+            "@type": "FAQPage",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": "¿Cómo se juega a Lone Knight Survivor?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Haz clic o toca cualquier casilla legal resaltada para saltar con tu Caballo blanco al instante. Mantente fuera de las casillas rojas atacadas cuando venza el pulso global, captura piezas negras para cargar mejoras y esquiva las columnas en colapso."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "¿Cómo funciona el tablero que se encoge y expande?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Cada 22 a 28 segundos una columna exterior muestra una alerta de 3 pulsos antes de sellarse en piedra impenetrable (hasta un mínimo de 5 columnas activas). Elegir la mejora Expandir Arena o capturar una Dama negra recupera columnas selladas o amplía el tablero hasta 10x8."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "¿Es 100% justo y determinista?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Sí. Cada pieza entrante avisa 2 pulsos antes (IN 2 -> IN 1) y jamás aparece atacando tu casilla actual. En el Reto Diario, el generador Mulberry32 sembrado por fecha ofrece la misma secuencia exacta a todos los jugadores."
+                    }
+                }
+            ]
+        }
+    ]
+}
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/base.css?v=20261213f">
+    <link rel="stylesheet" href="css/juegos.css?v=20261213f">
+    <style>
+.lks-hero {
+    margin-bottom: 1.6rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border);
+}
+.lks-kicker {
+    display: inline-block;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 1.8px;
+    font-weight: 700;
+    color: var(--gold-dark);
+    margin-bottom: 0.45rem;
+}
+.lks-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.95rem, 3.5vw, 2.75rem);
+    color: var(--primary);
+    line-height: 1.18;
+    margin-bottom: 0.6rem;
+}
+.lks-lead {
+    font-size: 1.01rem;
+    color: var(--text-light);
+    max-width: 800px;
+}
+.lks-game-section { margin-bottom: 2.6rem; }
+
+.lks-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  border: 1px solid var(--border, #e5e1d8);
+  border-radius: 12px;
+  padding: 0.8rem 1rem;
+  margin-bottom: 1.15rem;
+  box-shadow: 0 4px 14px rgba(26, 26, 26, 0.04);
+}
+.lks-seg-group {
+  display: inline-flex;
+  background: var(--cream, #faf8f3);
+  border: 1px solid var(--border, #e5e1d8);
+  border-radius: 8px;
+  padding: 3px;
+  gap: 3px;
+  flex-wrap: wrap;
+}
+.lks-seg-btn {
+  border: none;
+  background: transparent;
+  color: var(--primary, #2a3f35);
+  font-family: inherit;
+  font-size: 0.81rem;
+  font-weight: 700;
+  padding: 0.44rem 0.78rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  white-space: nowrap;
+}
+.lks-seg-btn:hover { background: rgba(184, 149, 106, 0.16); }
+.lks-seg-btn.active {
+  background: var(--primary, #2a3f35);
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(42, 63, 53, 0.22);
+}
+.lks-seg-btn.daily-btn.active {
+  background: linear-gradient(135deg, #b8956a, #967244);
+  color: #fff;
+}
+.lks-hud-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+}
+.lks-hud-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34rem;
+  background: var(--cream, #faf8f3);
+  border: 1px solid var(--border, #e5e1d8);
+  border-radius: 7px;
+  padding: 0.35rem 0.62rem;
+  font-size: 0.77rem;
+  color: var(--text-light, #5d5d5d);
+}
+.lks-hud-chip strong {
+  color: var(--primary, #2a3f35);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.lks-inline-lang {
+  display: inline-flex;
+  gap: 2px;
+  background: var(--cream, #faf8f3);
+  border: 1px solid var(--border, #e5e1d8);
+  border-radius: 6px;
+  padding: 2px;
+}
+.lks-inline-lang button {
+  border: none;
+  background: transparent;
+  color: var(--primary, #2a3f35);
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 0.24rem 0.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.lks-inline-lang button.active {
+  background: var(--primary, #2a3f35);
+  color: #fff;
+}
+.lks-sound-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border: 1px solid var(--border, #e5e1d8);
+  background: var(--cream, #faf8f3);
+  color: var(--primary, #2a3f35);
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.34rem 0.62rem;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.lks-sound-btn:hover { border-color: var(--gold, #b8956a); }
+.lks-sound-btn.muted { opacity: 0.62; color: var(--text-light, #666); }
+.lks-sound-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+.lks-workspace {
+  display: grid;
+  grid-template-columns: minmax(300px, 570px) minmax(270px, 1fr);
+  gap: 1.35rem;
+  align-items: start;
+}
+.lks-card {
+  background: #fff;
+  border: 1px solid var(--border, #e5e1d8);
+  border-radius: 12px;
+  padding: 1.05rem;
+  box-shadow: 0 4px 16px rgba(26, 26, 26, 0.05);
+}
+.lks-board-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.6rem;
+}
+.lks-status-row {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.lks-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.64rem;
+  border-radius: 99px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  background: var(--cream, #faf8f3);
+  border: 1px solid var(--border, #e5e1d8);
+  color: var(--primary, #2a3f35);
+  font-variant-numeric: tabular-nums;
+}
+.lks-pill.pill-dark { background: var(--primary, #2a3f35); color: #fff; border-color: var(--primary, #2a3f35); }
+.lks-pill.pill-gold { background: #fbf4e6; border-color: #d4a574; color: #7a582b; }
+.lks-pill.pill-chrono { background: #e3f5f8; border-color: #2b8ea3; color: #165e6d; }
+.lks-pill.pill-queen { background: #fdf0d5; border-color: #b8956a; color: #6e4910; }
+.lks-pill.pill-seed {
+  font-family: ui-monospace, Consolas, monospace;
+  font-weight: 700;
+  font-size: 0.7rem;
+  color: var(--text-light, #5d5d5d);
+}
+.lks-shields-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.lks-shield-pip {
+  width: 14px;
+  height: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ccc6b9;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+.lks-shield-pip.active { color: #b8956a; transform: scale(1.06); }
+.lks-shield-pip svg { width: 14px; height: 14px; }
+
+/* Alert banner (collapse warnings, danger, chrono) */
+.lks-alert-banner {
+  min-height: 30px;
+  margin-bottom: 0.55rem;
+  padding: 0.34rem 0.72rem;
+  border-radius: 7px;
+  font-size: 0.79rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  background: var(--cream, #faf8f3);
+  border: 1px solid var(--border, #e5e1d8);
+  color: var(--primary, #2a3f35);
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+.lks-alert-banner.warn {
+  background: #fff4e0;
+  border-color: #e69a28;
+  color: #8a4b00;
+  animation: lks-banner-pulse 0.85s ease-in-out infinite;
+}
+.lks-alert-banner.danger {
+  background: #fde8e8;
+  border-color: #c62828;
+  color: #9e1b1b;
+  animation: lks-banner-pulse 0.55s ease-in-out infinite;
+}
+.lks-alert-banner.good {
+  background: #eaf6ec;
+  border-color: #2e7d32;
+  color: #1e5b22;
+}
+.lks-alert-banner.chrono {
+  background: #e3f5f8;
+  border-color: #2b8ea3;
+  color: #145866;
+}
+@keyframes lks-banner-pulse {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(0.94); }
+}
+
+/* Global Metronome Beat Bar */
+.lks-beat-wrap {
+  margin-bottom: 0.65rem;
+}
+.lks-beat-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-light, #5d5d5d);
+  margin-bottom: 0.28rem;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+.lks-beat-head strong {
+  color: var(--primary, #2a3f35);
+  font-variant-numeric: tabular-nums;
+}
+.lks-beat-track {
+  width: 100%;
+  height: 10px;
+  background: #eae6dc;
+  border-radius: 99px;
+  overflow: hidden;
+  border: 1px solid #d9d3c6;
+  position: relative;
+}
+.lks-beat-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #2a3f35 0%, #b8956a 100%);
+  border-radius: 99px;
+  transform-origin: left center;
+  will-change: width;
+}
+.lks-beat-track.in-danger .lks-beat-fill {
+  background: linear-gradient(90deg, #e06d06 0%, #c62828 100%);
+}
+.lks-beat-track.chrono .lks-beat-fill {
+  background: linear-gradient(90deg, #1b6d7e 0%, #4dc0d4 100%);
+}
+
+/* Board container & dynamic aspect ratio */
+.lks-board-stage {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.lks-board-frame {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  transition: max-width 0.25s ease;
+}
+.lks-board-frame.cols-6 { max-width: 410px; }
+.lks-board-frame.cols-7 { max-width: 465px; }
+.lks-board-frame.cols-8 { max-width: 520px; }
+.lks-board-frame.cols-9 { max-width: 555px; }
+.lks-board-frame.cols-10 { max-width: 570px; }
+
+.lks-board {
+  width: 100%;
+  aspect-ratio: 8 / 8;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  border: 3px solid #212121;
+  border-radius: 6px;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  position: relative;
+  background: #212121;
+}
+.lks-board.shake {
+  animation: lks-shake 0.32s ease;
+}
+@keyframes lks-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(3px); }
+}
+
+.lks-sq {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: default;
+  overflow: hidden;
+  transition: background-color 0.12s ease, box-shadow 0.12s ease;
+}
+.lks-sq.light { background: #f0d9b5; }
+.lks-sq.dark { background: #b58863; }
+
+/* Sealed / Collapsed stone columns */
+.lks-sq.sealed.light {
+  background: repeating-linear-gradient(
+    -45deg,
+    #2f3337,
+    #2f3337 6px,
+    #26292d 6px,
+    #26292d 12px
+  );
+}
+.lks-sq.sealed.dark {
+  background: repeating-linear-gradient(
+    -45deg,
+    #24272b,
+    #24272b 6px,
+    #1c1f22 6px,
+    #1c1f22 12px
+  );
+}
+.lks-sq.sealed::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+}
+.lks-sealed-tag {
+  font-size: 0.55rem;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  color: rgba(255, 255, 255, 0.35);
+  text-transform: uppercase;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Crimson Danger Attack Overlay */
+.lks-sq.danger::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      45deg,
+      rgba(205, 34, 34, 0.44),
+      rgba(205, 34, 34, 0.44) 6px,
+      rgba(175, 22, 22, 0.34) 6px,
+      rgba(175, 22, 22, 0.34) 12px
+    );
+  box-shadow: inset 0 0 0 2px rgba(198, 40, 40, 0.78);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Column Collapse Warning */
+.lks-sq.collapsing {
+  box-shadow: inset 0 0 0 3px #e65100, inset 0 0 18px rgba(230, 81, 0, 0.5) !important;
+  animation: lks-col-hazard 0.75s ease-in-out infinite;
+}
+@keyframes lks-col-hazard {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.14); }
+}
+.lks-collapse-badge {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #c62828;
+  color: #fff;
+  font-size: 0.62rem;
+  font-weight: 900;
+  padding: 1px 5px;
+  border-radius: 3px;
+  z-index: 9;
+  pointer-events: none;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.45);
+}
+
+/* Knight / Queen Origin Trail */
+.lks-sq.last-from {
+  box-shadow: inset 0 0 0 3px rgba(184, 149, 106, 0.65);
+}
+
+/* Player Square Highlights */
+.lks-sq.hero-sq {
+  box-shadow: inset 0 0 0 3px #2a3f35, inset 0 0 16px rgba(42, 63, 53, 0.35);
+}
+.lks-sq.hero-sq.queen-form {
+  box-shadow: inset 0 0 0 4px #c59b57, inset 0 0 22px rgba(212, 165, 116, 0.68);
+}
+.lks-sq.hero-sq.danger {
+  box-shadow: inset 0 0 0 4px #b71c1c, inset 0 0 24px rgba(198, 40, 40, 0.85) !important;
+  animation: lks-hero-danger 0.45s ease-in-out infinite;
+}
+@keyframes lks-hero-danger {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.18); }
+}
+
+/* Legal Move Indicators */
+.lks-sq.legal-move { cursor: pointer; }
+.lks-sq.legal-safe:hover {
+  box-shadow: inset 0 0 0 4px #2e7d32, inset 0 0 18px rgba(46, 125, 50, 0.42);
+}
+.lks-sq.legal-capture:hover {
+  box-shadow: inset 0 0 0 4px #b8956a, inset 0 0 20px rgba(184, 149, 106, 0.55);
+}
+.lks-sq.legal-danger:hover {
+  box-shadow: inset 0 0 0 4px #d84315, inset 0 0 20px rgba(216, 67, 21, 0.55);
+}
+
+.lks-move-dot {
+  width: 30%;
+  height: 30%;
+  border-radius: 50%;
+  background: rgba(34, 114, 58, 0.78);
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  z-index: 6;
+  pointer-events: none;
+  transition: transform 0.12s ease;
+}
+.lks-sq.legal-move:hover .lks-move-dot { transform: scale(1.22); }
+.lks-move-dot.danger-dot {
+  background: rgba(216, 67, 21, 0.72);
+  border-color: #ffd180;
+}
+
+.lks-capture-ring {
+  position: absolute;
+  inset: 6%;
+  border-radius: 50%;
+  border: 4px solid #2e7d32;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.72);
+  z-index: 6;
+  pointer-events: none;
+}
+.lks-capture-ring.danger-ring {
+  border-color: #e65100;
+  border-style: dashed;
+}
+
+/* Shockwave / Purge / Shield FX */
+.lks-sq.fx-shock {
+  animation: lks-fx-gold 0.38s ease-out;
+}
+@keyframes lks-fx-gold {
+  0% { box-shadow: inset 0 0 0 18px rgba(212, 165, 116, 0.95); }
+  100% { box-shadow: inset 0 0 0 0 rgba(212, 165, 116, 0); }
+}
+.lks-sq.fx-purge {
+  animation: lks-fx-teal 0.42s ease-out;
+}
+@keyframes lks-fx-teal {
+  0% { box-shadow: inset 0 0 0 18px rgba(46, 125, 50, 0.88); }
+  100% { box-shadow: inset 0 0 0 0 rgba(46, 125, 50, 0); }
+}
+.lks-sq.fx-reclaim {
+  animation: lks-fx-reclaim 0.55s ease-out;
+}
+@keyframes lks-fx-reclaim {
+  0% { box-shadow: inset 0 0 0 16px rgba(184, 149, 106, 0.92); filter: brightness(1.25); }
+  100% { box-shadow: inset 0 0 0 0 rgba(184, 149, 106, 0); filter: brightness(1); }
+}
+
+/* Kill Cam Highlights */
+.lks-sq.kill-victim {
+  box-shadow: inset 0 0 0 5px #8e0000, inset 0 0 28px rgba(198, 40, 40, 0.88) !important;
+  z-index: 4;
+}
+.lks-sq.kill-attacker {
+  box-shadow: inset 0 0 0 5px #ffd54f, inset 0 0 24px rgba(198, 40, 40, 0.72) !important;
+  z-index: 4;
+}
+
+/* Pieces & Spawns */
+.lks-piece-svg {
+  width: 84%;
+  height: 84%;
+  position: relative;
+  z-index: 5;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.26));
+}
+.lks-piece-svg.hero-hop {
+  animation: lks-hop 0.16s cubic-bezier(0.2, 0.9, 0.3, 1.15);
+}
+@keyframes lks-hop {
+  0% { transform: scale(1.24) translateY(-10%); }
+  100% { transform: scale(1) translateY(0); }
+}
+.lks-piece-svg.spawn-ghost {
+  opacity: 0.44;
+  filter: drop-shadow(0 0 4px rgba(230, 138, 0, 0.65));
+  animation: lks-ghost-pulse 0.85s ease-in-out infinite;
+}
+@keyframes lks-ghost-pulse {
+  0%, 100% { opacity: 0.35; transform: scale(0.92); }
+  50% { opacity: 0.62; transform: scale(1.0); }
+}
+.lks-spawn-badge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  background: #e68a00;
+  color: #fff;
+  font-size: 0.56rem;
+  font-weight: 900;
+  padding: 1px 4px;
+  border-radius: 3px;
+  z-index: 8;
+  pointer-events: none;
+  letter-spacing: 0.2px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.35);
+}
+.lks-spawn-badge.imminent {
+  background: #c62828;
+}
+.lks-enemy-cd {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  background: rgba(26, 26, 26, 0.72);
+  color: #f5e6c8;
+  font-size: 0.52rem;
+  font-weight: 800;
+  padding: 0 3px;
+  border-radius: 3px;
+  z-index: 7;
+  pointer-events: none;
+}
+
+.lks-coord-f, .lks-coord-r {
+  position: absolute;
+  font-size: 0.58rem;
+  font-weight: 800;
+  pointer-events: none;
+  opacity: 0.76;
+  z-index: 3;
+}
+.lks-sq.light .lks-coord-f, .lks-sq.light .lks-coord-r { color: #8c6239; }
+.lks-sq.dark .lks-coord-f, .lks-sq.dark .lks-coord-r { color: #f0d9b5; }
+.lks-sq.sealed .lks-coord-f, .lks-sq.sealed .lks-coord-r { color: rgba(255, 255, 255, 0.45); }
+.lks-coord-f { bottom: 1px; right: 3px; }
+.lks-coord-r { top: 1px; left: 3px; }
+
+/* Floating Score Popups & Kill Cam SVG Layer */
+.lks-fx-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 15;
+  overflow: hidden;
+}
+.lks-float-txt {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-size: 0.82rem;
+  font-weight: 900;
+  color: #fff;
+  background: rgba(29, 43, 36, 0.9);
+  border: 1px solid #d4a574;
+  padding: 2px 7px;
+  border-radius: 99px;
+  white-space: nowrap;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+  animation: lks-float-up 0.92s ease-out forwards;
+}
+.lks-float-txt.major {
+  background: linear-gradient(135deg, #b8956a, #8d6738);
+  color: #fff;
+  border-color: #fff3d6;
+  font-size: 0.88rem;
+}
+@keyframes lks-float-up {
+  0% { opacity: 1; transform: translate(-50%, -35%) scale(0.92); }
+  20% { opacity: 1; transform: translate(-50%, -65%) scale(1.06); }
+  100% { opacity: 0; transform: translate(-50%, -145%) scale(0.95); }
+}
+
+.lks-kill-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 14;
+}
+
+/* Buff Selector Overlay (Semi-transparent so player can read the board!) */
+.lks-buff-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(22, 34, 28, 0.86);
+  backdrop-filter: blur(2px);
+  z-index: 25;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+  border-radius: 6px;
+}
+.lks-buff-overlay.open { display: flex; }
+.lks-buff-kicker {
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #e6c78c;
+  margin-bottom: 0.25rem;
+}
+.lks-buff-title {
+  font-family: Georgia, "Playfair Display", serif;
+  color: #fff;
+  font-size: 1.28rem;
+  margin-bottom: 0.25rem;
+  text-align: center;
+}
+.lks-buff-sub {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.78);
+  margin-bottom: 0.85rem;
+  text-align: center;
+}
+.lks-buff-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.65rem;
+  width: 100%;
+  max-width: 490px;
+}
+.lks-buff-card {
+  background: #faf8f3;
+  border: 2px solid #b8956a;
+  border-radius: 10px;
+  padding: 0.75rem 0.65rem;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+  color: #1a1a1a;
+  font-family: inherit;
+}
+.lks-buff-card:hover, .lks-buff-card:focus {
+  transform: translateY(-3px);
+  border-color: #2a3f35;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+  outline: none;
+}
+.lks-buff-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.lks-buff-ico {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: #2a3f35;
+  color: #e6c78c;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.lks-buff-ico svg { width: 17px; height: 17px; }
+.lks-buff-key {
+  font-size: 0.68rem;
+  font-weight: 900;
+  background: #e9e3d5;
+  color: #2a3f35;
+  border: 1px solid #c9bfa9;
+  border-radius: 4px;
+  padding: 1px 6px;
+}
+.lks-buff-name {
+  font-weight: 800;
+  font-size: 0.84rem;
+  color: #1f2e2a;
+  line-height: 1.22;
+}
+.lks-buff-desc {
+  font-size: 0.72rem;
+  color: #555;
+  line-height: 1.35;
+}
+
+/* Buff Charge Bar under board */
+.lks-meter-box {
+  margin-top: 0.72rem;
+  background: var(--cream, #faf8f3);
+  border: 1px solid var(--border, #e5e1d8);
+  border-radius: 9px;
+  padding: 0.58rem 0.75rem;
+}
+.lks-meter-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+  margin-bottom: 0.36rem;
+}
+.lks-meter-head strong { color: var(--primary, #2a3f35); }
+.lks-meter-head span { color: var(--text-light, #666); font-variant-numeric: tabular-nums; font-weight: 700; }
+.lks-meter-pips {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+}
+.lks-meter-pip {
+  height: 8px;
+  border-radius: 99px;
+  background: #e2ddd0;
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+.lks-meter-pip.filled {
+  background: linear-gradient(90deg, #b8956a, #d4a574);
+  box-shadow: 0 1px 4px rgba(184, 149, 106, 0.45);
+}
+
+.lks-meta-foot {
+  margin-top: 0.65rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--border, #e5e1d8);
+  font-size: 0.74rem;
+  color: var(--text-light, #666);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+/* Right Column: Controls, Kill Cam Summary, Piece Guide */
+.lks-side {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+.lks-feedback {
+  background: var(--cream, #faf8f3);
+  border: 1px solid var(--border, #e5e1d8);
+  border-left: 4px solid var(--primary, #2a3f35);
+  border-radius: 9px;
+  padding: 0.78rem 0.88rem;
+  margin-bottom: 0.85rem;
+}
+.lks-feedback.ok { background: #edf7ed; border-left-color: #2e7d32; }
+.lks-feedback.warn { background: #fff8e6; border-left-color: #d9822b; }
+.lks-feedback.err { background: #fdecea; border-left-color: #c62828; }
+.lks-feedback-title {
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: var(--primary, #2a3f35);
+  margin-bottom: 0.22rem;
+}
+.lks-feedback.err .lks-feedback-title { color: #9e1b1b; }
+.lks-feedback.ok .lks-feedback-title { color: #1e5b22; }
+.lks-feedback-sub {
+  font-size: 0.8rem;
+  color: var(--text-light, #555);
+  line-height: 1.42;
+}
+
+.lks-summary-grid {
+  display: none;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.45rem;
+  margin-bottom: 0.85rem;
+}
+.lks-summary-grid.show { display: grid; }
+.lks-sum-cell {
+  background: var(--cream, #faf8f3);
+  border: 1px solid var(--border, #e5e1d8);
+  border-radius: 7px;
+  padding: 0.42rem 0.58rem;
+}
+.lks-sum-cell span {
+  display: block;
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--text-light, #666);
+}
+.lks-sum-cell strong {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--primary, #2a3f35);
+  font-variant-numeric: tabular-nums;
+}
+
+.lks-btn-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+.lks-btn {
+  padding: 0.58rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--border, #d8d3c6);
+  background: var(--cream, #faf8f3);
+  color: var(--primary, #2a3f35);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-align: center;
+}
+.lks-btn:hover:not(:disabled) {
+  border-color: var(--gold, #b8956a);
+  background: #f4efe3;
+}
+.lks-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.lks-btn-primary {
+  background: var(--primary, #2a3f35);
+  border-color: var(--primary, #2a3f35);
+  color: #fff;
+}
+.lks-btn-primary:hover:not(:disabled) {
+  background: #1f3028;
+  border-color: #1f3028;
+}
+.lks-btn-gold {
+  background: linear-gradient(135deg, #b8956a, #967244);
+  border-color: #967244;
+  color: #fff;
+}
+.lks-btn-gold:hover:not(:disabled) { filter: brightness(1.06); }
+.lks-btn-full { grid-column: 1 / -1; }
+.lks-copy-wrap { display: none; margin-bottom: 0.55rem; }
+.lks-copy-wrap.show { display: block; }
+
+.lks-roster-card h3 {
+  font-family: Georgia, "Playfair Display", serif;
+  font-size: 1rem;
+  color: var(--primary, #2a3f35);
+  margin-bottom: 0.55rem;
+}
+.lks-roster-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+.lks-roster-row {
+  display: flex;
+  align-items: center;
+  gap: 0.58rem;
+  padding: 0.44rem 0.55rem;
+  background: var(--cream, #faf8f3);
+  border: 1px solid var(--border, #e5e1d8);
+  border-radius: 8px;
+}
+.lks-roster-ico {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+}
+.lks-roster-info {
+  flex: 1;
+  min-width: 0;
+}
+.lks-roster-name {
+  font-size: 0.79rem;
+  font-weight: 800;
+  color: var(--primary, #2a3f35);
+  display: flex;
+  justify-content: space-between;
+  gap: 0.35rem;
+}
+.lks-roster-time {
+  font-size: 0.67rem;
+  font-weight: 700;
+  color: #8d6738;
+  background: #f5ead6;
+  padding: 0 5px;
+  border-radius: 4px;
+}
+.lks-roster-desc {
+  font-size: 0.72rem;
+  color: var(--text-light, #5d5d5d);
+  line-height: 1.32;
+}
+
+.lks-rules-card h3 {
+  font-family: Georgia, "Playfair Display", serif;
+  font-size: 0.98rem;
+  color: var(--primary, #2a3f35);
+  margin-bottom: 0.45rem;
+}
+.lks-rules-card ul {
+  padding-left: 1.05rem;
+  font-size: 0.78rem;
+  color: var(--text-light, #555);
+  display: flex;
+  flex-direction: column;
+  gap: 0.34rem;
+  line-height: 1.4;
+}
+
+@media (max-width: 960px) {
+  .lks-workspace { grid-template-columns: 1fr; }
+  .lks-board-frame { margin: 0 auto; }
+}
+@media (max-width: 540px) {
+  .lks-buff-grid { grid-template-columns: 1fr; }
+  .lks-buff-card { padding: 0.58rem 0.65rem; }
+  .lks-buff-overlay { justify-content: flex-start; overflow-y: auto; }
+}
+
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="logo-container">
+            <a href="index.html" class="logo-link">
+                <div class="logo-text">CALF</div>
+                <div class="logo-subtitle">Editorial de Ajedrez</div>
+            </a>
+            <div class="lang-switch" aria-label="Idioma">
+                <a href="lone-knight-survivor.html" class="lang-pill active">ES</a>
+                <a href="en/lone-knight-survivor.html" class="lang-pill">EN</a>
+            </div>
+        </div>
+        <nav class="nav-tabs">
+            <a href="index.html#inicio" class="tab-btn">Inicio</a>
+            <a href="index.html" class="tab-btn">Catálogo</a>
+            <a href="test.html" class="tab-btn">
+                <span>Test de Nivel</span>
+                <span class="nav-badge">Nuevo</span>
+            </a>
+            <a href="problemas.html" class="tab-btn">
+                <span>Problemas Gratis</span>
+                <span class="nav-badge">Gratis</span>
+            </a>
+            <a href="juegos.html" class="tab-btn active">
+                <span>Juegos y Cuadernos</span>
+                <span class="nav-badge">Nuevo</span>
+            </a>
+            <a href="https://editorialcalf.gumroad.com" target="_blank" rel="noopener" class="tab-btn">Tienda Digital</a>
+        </nav>
+    </aside>
+
+    <div class="main-content">
+        <main class="container">
+            <a href="juegos.html" class="hub-breadcrumb">← Volver a Juegos y Cuadernos</a>
+            <section class="lks-hero">
+                <span class="lks-kicker">Editorial CALF · Supervivencia Táctica Determinista</span>
+                <h1>Lone Knight Survivor</h1>
+                <p class="lks-lead">
+                    Dirige un único Caballo blanco frente a oleadas de piezas negras que avanzan al ritmo de un pulso global visible.
+                    Lee las amenazas rojas en tiempo real, captura piezas para activar mejoras tácticas y adáptate mientras las columnas exteriores colapsan en piedra — o expande la arena hasta 10x8.
+                </p>
+            </section>
+
+            <section class="lks-game-section" aria-label="Juego interactivo Lone Knight Survivor">
+                <div class="lks-controls-bar">
+                    <div class="lks-seg-group" role="tablist" aria-label="Modo de juego">
+                        <button type="button" class="lks-seg-btn active" data-lks-mode="endless">Supervivencia Infinita</button>
+                        <button type="button" class="lks-seg-btn" data-lks-mode="tight">Arena Estrecha (6x8)</button>
+                        <button type="button" class="lks-seg-btn daily-btn" data-lks-mode="daily">Reto Diario</button>
+                    </div>
+                    <div class="lks-hud-strip">
+                        <span class="lks-hud-chip"><span id="lks-lbl-score">Puntos</span> <strong id="lks-val-score">0</strong></span>
+                        <span class="lks-hud-chip"><span id="lks-lbl-best">Récord</span> <strong id="lks-val-best">0</strong></span>
+                        <span class="lks-hud-chip"><span id="lks-lbl-time">Tiempo</span> <strong id="lks-val-time">00:00</strong></span>
+                        <span class="lks-hud-chip"><span id="lks-lbl-captures">Capturas</span> <strong id="lks-val-captures">0</strong></span>
+                        <span class="lks-hud-chip"><span id="lks-lbl-combo">Combo</span> <strong id="lks-val-combo">x1</strong></span>
+                        <span class="lks-inline-lang" aria-label="Idioma del juego">
+                            <button type="button" data-lks-lang="en">EN</button>
+                            <button type="button" data-lks-lang="es" class="active">ES</button>
+                        </span>
+                    </div>
+                </div>
+
+<div class="lks-workspace">
+  <section class="lks-card">
+    <div class="lks-board-top">
+      <div class="lks-status-row">
+        <span class="lks-pill pill-dark" id="lks-pill-arena">Arena: 8x8</span>
+        <span class="lks-pill pill-gold">
+          <span id="lks-lbl-shields">Shields</span>
+          <span class="lks-shields-wrap" id="lks-shields-pips"></span>
+        </span>
+        <span class="lks-pill pill-queen" id="lks-pill-queen" style="display:none;">Queen: 4</span>
+        <span class="lks-pill pill-chrono" id="lks-pill-chrono" style="display:none;">Chrono 6.0s</span>
+      </div>
+      <div class="lks-status-row">
+        <span class="lks-pill pill-seed" id="lks-pill-seed">#END-10001</span>
+        <button type="button" class="lks-sound-btn" id="lks-btn-sound" aria-label="Toggle sound"></button>
+      </div>
+    </div>
+
+    <div class="lks-alert-banner" id="lks-alert-banner" role="status">Click any highlighted square or press Start Run to begin.</div>
+
+    <div class="lks-beat-wrap">
+      <div class="lks-beat-head">
+        <span id="lks-lbl-beat">Global Beat</span>
+        <strong id="lks-beat-tempo">1.45s / beat</strong>
+      </div>
+      <div class="lks-beat-track" id="lks-beat-track">
+        <div class="lks-beat-fill" id="lks-beat-fill"></div>
+      </div>
+    </div>
+
+    <div class="lks-board-stage">
+      <div class="lks-board-frame cols-8" id="lks-board-frame">
+        <div id="lks-board" class="lks-board" aria-label="Lone Knight Survivor Chessboard"></div>
+        <svg id="lks-kill-svg" class="lks-kill-svg" aria-hidden="true"></svg>
+        <div id="lks-fx-layer" class="lks-fx-layer" aria-hidden="true"></div>
+        <div id="lks-buff-overlay" class="lks-buff-overlay" role="dialog" aria-modal="true" aria-labelledby="lks-buff-title">
+          <div class="lks-buff-kicker" id="lks-buff-kicker">TACTICAL BUFF READY</div>
+          <h2 class="lks-buff-title" id="lks-buff-title">Choose 1 Deterministic Upgrade</h2>
+          <div class="lks-buff-sub" id="lks-buff-sub">Clock paused safely · Click a card or press keys 1, 2, or 3</div>
+          <div class="lks-buff-grid" id="lks-buff-grid"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lks-meter-box">
+      <div class="lks-meter-head">
+        <strong id="lks-lbl-meter">Tactical Buff Meter</strong>
+        <span id="lks-meter-count">0 / 5 captures</span>
+      </div>
+      <div class="lks-meter-pips" id="lks-meter-pips"></div>
+    </div>
+
+    <div class="lks-meta-foot">
+      <span id="lks-foot-left">Deterministic Mulberry32 · Zero unfair RNG</span>
+      <span id="lks-foot-right">Keys: Space Pause · R Restart · 1/2/3 Buffs</span>
+    </div>
+  </section>
+
+  <section class="lks-side">
+    <div class="lks-card">
+      <div id="lks-feedback" class="lks-feedback"></div>
+
+      <div id="lks-summary-grid" class="lks-summary-grid">
+        <div class="lks-sum-cell"><span id="lks-sum-lbl-score">Final Score</span><strong id="lks-sum-score">0</strong></div>
+        <div class="lks-sum-cell"><span id="lks-sum-lbl-time">Survived</span><strong id="lks-sum-time">00:00</strong></div>
+        <div class="lks-sum-cell"><span id="lks-sum-lbl-caps">Captures</span><strong id="lks-sum-caps">0</strong></div>
+        <div class="lks-sum-cell"><span id="lks-sum-lbl-width">Arena Width</span><strong id="lks-sum-width">8-8 cols</strong></div>
+      </div>
+
+      <div id="lks-copy-wrap" class="lks-copy-wrap">
+        <button type="button" class="lks-btn lks-btn-gold lks-btn-full" id="lks-btn-copy-daily">Copy Daily Result</button>
+      </div>
+
+      <div class="lks-btn-grid">
+        <button type="button" class="lks-btn lks-btn-primary" id="lks-btn-toggle">Start Run</button>
+        <button type="button" class="lks-btn" id="lks-btn-restart">Restart (R)</button>
+      </div>
+    </div>
+
+    <div class="lks-card lks-roster-card">
+      <h3 id="lks-roster-heading">Enemy Roster &amp; Rewards</h3>
+      <div class="lks-roster-list" id="lks-roster-list"></div>
+    </div>
+
+    <div class="lks-card lks-rules-card">
+      <h3 id="lks-rules-heading">Survival Rules (100% Fair)</h3>
+      <ul id="lks-rules-list"></ul>
+    </div>
+  </section>
+</div>
+
+            </section>
+
+            <section class="seo-faq-section">
+                <h2>Domina la Geometría del Caballo y la Visión de Amenazas</h2>
+                <p class="seo-faq-intro">Lone Knight Survivor combina supervivencia táctica con visión de tablero real: calcular saltos en L seguros, leer rayos cruzados de alfiles, torres y damas, y decidir cuándo cazar piezas de élite bajo presión de tiempo.</p>
+                <div class="seo-faq-list">
+                    <details class="seo-faq-item">
+                        <summary>¿Cómo se juega a Lone Knight Survivor?</summary>
+                        <p>Haz clic o toca cualquier casilla legal resaltada para mover tu Caballo blanco al instante. Evita quedarte en casillas atacadas en rojo al sonar el pulso global y no saltes a casillas defendidas salvo que quieras gastar un Escudo Égida. Captura piezas negras para encadenar combos y llenar el medidor de mejoras de 5 capturas.</p>
+                    </details>
+                    <details class="seo-faq-item">
+                        <summary>¿Cómo funciona el tablero dinámico que se encoge y expande?</summary>
+                        <p>Cada 22 a 28 segundos una columna exterior muestra una alerta de 3 pulsos antes de sellarse en piedra impenetrable (nunca menos de 5 columnas activas). Elige la mejora Expandir Arena (+1 Col) o captura una Dama negra de élite para recuperar columnas selladas o ampliar el tablero hasta 10x8.</p>
+                    </details>
+                    <details class="seo-faq-item">
+                        <summary>¿Por qué cada partida es 100% justa y determinista?</summary>
+                        <p>Sin apariciones injustas: cada enemigo entrante se telegrafía durante 2 pulsos completos (IN 2 -> IN 1) y jamás nace atacando tu casilla actual. En el Reto Diario, el motor Mulberry32 sembrado por fecha genera exactamente la misma secuencia mundial.</p>
+                    </details>
+                    <details class="seo-faq-item">
+                        <summary>¿Quieres más juegos offline y cuadernos impresos de ajedrez?</summary>
+                        <p>Descarga nuestro <a href="https://editorialcalf.gumroad.com/l/free-chess-starter-pack" target="_blank" rel="noopener">Pack Inicial Gratuito (54 retos offline)</a> o explora todos los entrenadores en <a href="juegos.html">Juegos y Cuadernos</a>.</p>
+                    </details>
+                </div>
+                <div class="seo-related-links">
+                    <strong>Más entrenadores gratuitos:</strong>
+                    <a href="test.html">Test de Nivel ELO</a>
+                    <a href="problemas.html">1.300+ Problemas Gratis</a>
+                    <a href="checkmate-architect.html">Arquitecto de Mate</a>
+                    <a href="laberintos.html">Laberintos de Ajedrez</a>
+                    <a href="solitario.html">Solitario de Ajedrez</a>
+                    <a href="recorridos.html">Recorrido del Caballo</a>
+                </div>
+            </section>
+        </main>
+        <footer><p>&copy; 2026 Editorial CALF. Todos los derechos reservados.</p></footer>
+    </div>
+
+    <script>window.LKS_DEFAULT_LANG = "es";</script>
+    <script>
+
+/* ==========================================================================
+   LONE KNIGHT SURVIVOR - 100% Deterministic Tactical Chess Survival Engine
+   Editorial CALF - Pure JS, Zero Dependencies, Offline-Ready
+   ========================================================================== */
+(function (global) {
+  "use strict";
+
+  const FILES = "abcdefghij";
+  const ROWS = 8;
+  const MAX_COLS = 10;
+  const MIN_ACTIVE_COLS = 5;
+  const MAX_SHIELDS = 3;
+  const BUFF_THRESHOLD = 5;
+  const KNIGHT_DELTAS = [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];
+  const ORTHO_DIRS = [[-1,0],[1,0],[0,-1],[0,1]];
+  const DIAG_DIRS = [[-1,-1],[1,-1],[-1,1],[1,1]];
+  const QUEEN_DIRS = ORTHO_DIRS.concat(DIAG_DIRS);
+
+  function sqKey(c, r) { return r * MAX_COLS + c; }
+  function sqName(c, r) { return (FILES[c] || "?") + (ROWS - r); }
+
+  function hashStr(str) {
+    let h = 2166136261 >>> 0;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    return h >>> 0;
+  }
+
+  function createRng(seed) {
+    let a = (typeof seed === "string" ? hashStr(seed) : (seed >>> 0)) || 0x9e3779b9;
+    return function () {
+      a |= 0;
+      a = (a + 0x6d2b79f5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function getDailySeed(dateStr) {
+    return "CALF-LKS-DAILY-" + dateStr;
+  }
+
+  function isInsideActive(c, r, state) {
+    return r >= 0 && r < ROWS && c >= state.activeMin && c <= state.activeMax;
+  }
+
+  function activeWidth(state) {
+    return state.activeMax - state.activeMin + 1;
+  }
+
+  function baseBeatSec(elapsedSec) {
+    // Smooth acceleration from 1.45s at 0s down to 0.68s at 150s+
+    const prog = Math.min(1, Math.max(0, elapsedSec / 150));
+    return Math.round((1.45 - 0.77 * prog) * 1000) / 1000;
+  }
+
+  function effectiveBeatSec(state) {
+    const base = baseBeatSec(state.elapsedSec);
+    if (state.chronoTimer > 0) {
+      // 45% slower beat tempo -> beat duration = base / 0.55
+      return Math.round((base / 0.55) * 1000) / 1000;
+    }
+    return base;
+  }
+
+  function buildEnemyMap(enemies) {
+    const m = new Map();
+    for (let i = 0; i < enemies.length; i++) {
+      const e = enemies[i];
+      m.set(sqKey(e.c, e.r), e);
+    }
+    return m;
+  }
+
+  // Exact single-source-of-truth threat calculation for any Black piece
+  function getPieceThreatSquares(enemy, state, enemyMapOpt) {
+    const out = [];
+    const eMap = enemyMapOpt || buildEnemyMap(state.enemies);
+    const c = enemy.c, r = enemy.r;
+
+    if (enemy.type === "p") {
+      if (isInsideActive(c - 1, r + 1, state)) out.push([c - 1, r + 1]);
+      if (isInsideActive(c + 1, r + 1, state)) out.push([c + 1, r + 1]);
+      return out;
+    }
+
+    if (enemy.type === "b") {
+      for (let d = 0; d < DIAG_DIRS.length; d++) {
+        const dc = DIAG_DIRS[d][0], dr = DIAG_DIRS[d][1];
+        for (let step = 1; step <= 2; step++) {
+          const tc = c + dc * step, tr = r + dr * step;
+          if (!isInsideActive(tc, tr, state)) break;
+          out.push([tc, tr]);
+          const occ = eMap.get(sqKey(tc, tr));
+          if (occ && occ.id !== enemy.id) break;
+        }
+      }
+      return out;
+    }
+
+    if (enemy.type === "r") {
+      for (let d = 0; d < ORTHO_DIRS.length; d++) {
+        const dc = ORTHO_DIRS[d][0], dr = ORTHO_DIRS[d][1];
+        for (let step = 1; step <= 3; step++) {
+          const tc = c + dc * step, tr = r + dr * step;
+          if (!isInsideActive(tc, tr, state)) break;
+          out.push([tc, tr]);
+          const occ = eMap.get(sqKey(tc, tr));
+          if (occ && occ.id !== enemy.id) break;
+        }
+      }
+      return out;
+    }
+
+    if (enemy.type === "q") {
+      // 1-ring 8-way
+      for (let d = 0; d < QUEEN_DIRS.length; d++) {
+        const tc = c + QUEEN_DIRS[d][0], tr = r + QUEEN_DIRS[d][1];
+        if (isInsideActive(tc, tr, state)) out.push([tc, tr]);
+      }
+      // Plus 2-square orthogonal cross (if step 1 not blocked by enemy)
+      for (let d = 0; d < ORTHO_DIRS.length; d++) {
+        const dc = ORTHO_DIRS[d][0], dr = ORTHO_DIRS[d][1];
+        const c1 = c + dc, r1 = r + dr;
+        const c2 = c + dc * 2, r2 = r + dr * 2;
+        if (!isInsideActive(c1, r1, state) || !isInsideActive(c2, r2, state)) continue;
+        const occ1 = eMap.get(sqKey(c1, r1));
+        if (occ1 && occ1.id !== enemy.id) continue;
+        out.push([c2, r2]);
+      }
+      return out;
+    }
+
+    return out;
+  }
+
+  function computeThreatMap(state, enemiesOverride) {
+    const list = enemiesOverride || state.enemies;
+    const eMap = buildEnemyMap(list);
+    const map = new Map(); // sqKey -> array of attacker enemy objects
+    for (let i = 0; i < list.length; i++) {
+      const e = list[i];
+      if (!isInsideActive(e.c, e.r, state)) continue;
+      const sqs = getPieceThreatSquares(e, state, eMap);
+      for (let j = 0; j < sqs.length; j++) {
+        const k = sqKey(sqs[j][0], sqs[j][1]);
+        let arr = map.get(k);
+        if (!arr) { arr = []; map.set(k, arr); }
+        arr.push(e);
+      }
+    }
+    return map;
+  }
+
+  function isMoveSafeAfterCapture(state, tc, tr) {
+    const targetKey = sqKey(tc, tr);
+    let captured = null;
+    for (let i = 0; i < state.enemies.length; i++) {
+      if (state.enemies[i].c === tc && state.enemies[i].r === tr) {
+        captured = state.enemies[i];
+        break;
+      }
+    }
+    let remaining = state.enemies;
+    if (captured) {
+      if (captured.type === "r") {
+        // Rook Cross Shockwave clears its entire rank & file before threat check!
+        remaining = state.enemies.filter(e => e.c !== tc && e.r !== tr);
+      } else {
+        remaining = state.enemies.filter(e => e.id !== captured.id);
+      }
+    }
+    const threatMap = computeThreatMap(state, remaining);
+    return !threatMap.has(targetKey);
+  }
+
+  function getLegalPlayerMoves(state) {
+    const moves = [];
+    const kc = state.knight.c, kr = state.knight.r;
+    const eMap = buildEnemyMap(state.enemies);
+
+    if (state.queenMovesLeft > 0) {
+      for (let d = 0; d < QUEEN_DIRS.length; d++) {
+        const dc = QUEEN_DIRS[d][0], dr = QUEEN_DIRS[d][1];
+        let tc = kc + dc, tr = kr + dr;
+        while (isInsideActive(tc, tr, state)) {
+          const occ = eMap.get(sqKey(tc, tr));
+          moves.push({
+            c: tc,
+            r: tr,
+            capture: !!occ,
+            safe: isMoveSafeAfterCapture(state, tc, tr)
+          });
+          if (occ) break;
+          tc += dc;
+          tr += dr;
+        }
+      }
+      return moves;
+    }
+
+    for (let i = 0; i < KNIGHT_DELTAS.length; i++) {
+      const tc = kc + KNIGHT_DELTAS[i][0];
+      const tr = kr + KNIGHT_DELTAS[i][1];
+      if (!isInsideActive(tc, tr, state)) continue;
+      const occ = eMap.get(sqKey(tc, tr));
+      moves.push({
+        c: tc,
+        r: tr,
+        capture: !!occ,
+        safe: isMoveSafeAfterCapture(state, tc, tr)
+      });
+    }
+    return moves;
+  }
+
+  function nextCollapseInterval(rng) {
+    return 22 + Math.floor(rng() * 7); // 22..28 seconds deterministic
+  }
+
+  function createInitialState(mode, seed) {
+    const resolvedMode = (mode === "tight" || mode === "daily") ? mode : "endless";
+    const resolvedSeed = String(seed || ("CALF-LKS-" + resolvedMode + "-10001"));
+    const rng = createRng(resolvedSeed);
+    const startCols = resolvedMode === "tight" ? 6 : 8;
+    const startKnightC = Math.floor((startCols - 1) / 2);
+
+    const state = {
+      mode: resolvedMode,
+      seed: resolvedSeed,
+      rng,
+      phase: "ready", // "ready" | "playing" | "paused" | "buff" | "gameover"
+      boardWidthCols: startCols,
+      activeMin: 0,
+      activeMax: startCols - 1,
+      collapsedHistory: [],
+      nextCollapseSide: "right",
+      collapseTimer: nextCollapseInterval(rng),
+      collapseWarning: null, // { col, side, beatsLeft }
+      minWidthSeen: startCols,
+      maxWidthSeen: startCols,
+
+      knight: { c: startKnightC, r: 6 },
+      lastFrom: null,
+      shields: 1,
+      queenMovesLeft: 0,
+      chronoTimer: 0,
+      invulnUntilNextBeat: false,
+
+      elapsedSec: 0,
+      beatCount: 0,
+      beatProgress: 0, // 0..1
+
+      score: 0,
+      captures: 0,
+      combo: 0,
+      peakCombo: 0,
+      comboBeatsLeft: 0,
+      buffCharge: 0,
+      buffChoices: [],
+      buffsPicked: 0,
+
+      nextEntityId: 1,
+      enemies: [],
+      pendingSpawns: [],
+      threatMap: new Map(),
+      killCam: null, // { type: "enemy"|"collapse", attacker?, col?, knightC, knightR }
+      events: []     // recent UI events consumed by renderer
+    };
+
+    // Queue 2 opening telegraphed Pawns (IN 2) on rank 8 cleanly away from Knight
+    enqueueTelegraphedSpawn(state, "p", 2);
+    enqueueTelegraphedSpawn(state, "p", 2);
+    state.threatMap = computeThreatMap(state);
+    return state;
+  }
+
+  function pickEnemyTypeForTime(state) {
+    const t = state.elapsedSec;
+    const r = state.rng();
+    const activeQueens = state.enemies.filter(e => e.type === "q").length
+      + state.pendingSpawns.filter(s => s.type === "q").length;
+    const maxQueens = t >= 110 ? 2 : 1;
+
+    if (t >= 65 && activeQueens < maxQueens && r < 0.13) return "q";
+    if (t >= 42 && r < 0.30) return "r";
+    if (t >= 22 && r < 0.52) return "b";
+    return "p";
+  }
+
+  function enqueueTelegraphedSpawn(state, forcedType, leadBeats) {
+    const type = forcedType || pickEnemyTypeForTime(state);
+    const eMap = buildEnemyMap(state.enemies);
+    const pendingSet = new Set(state.pendingSpawns.map(s => sqKey(s.c, s.r)));
+    const knightKey = sqKey(state.knight.c, state.knight.r);
+    const cands = [];
+
+    // Prefer top rank r = 0, then r = 1
+    for (let r = 0; r <= 1; r++) {
+      for (let c = state.activeMin; c <= state.activeMax; c++) {
+        // Avoid spawning on a column currently about to collapse
+        if (state.collapseWarning && state.collapseWarning.col === c) continue;
+        const k = sqKey(c, r);
+        if (k === knightKey || eMap.has(k) || pendingSet.has(k)) continue;
+        // CRITICAL FAIRNESS CHECK: never spawn attacking Knight's current square!
+        const probe = { id: -999, type, c, r };
+        const threats = getPieceThreatSquares(probe, state, eMap);
+        let hitsKnight = false;
+        for (let i = 0; i < threats.length; i++) {
+          if (threats[i][0] === state.knight.c && threats[i][1] === state.knight.r) {
+            hitsKnight = true;
+            break;
+          }
+        }
+        if (hitsKnight) continue;
+        cands.push({ c, r, weight: r === 0 ? 3 : 1 });
+      }
+    }
+
+    if (cands.length === 0) return null;
+
+    // Deterministic weighted choice
+    let totalW = 0;
+    for (let i = 0; i < cands.length; i++) totalW += cands[i].weight;
+    let roll = state.rng() * totalW;
+    let chosen = cands[0];
+    for (let i = 0; i < cands.length; i++) {
+      roll -= cands[i].weight;
+      if (roll <= 0) { chosen = cands[i]; break; }
+    }
+
+    const sp = {
+      id: state.nextEntityId++,
+      type,
+      c: chosen.c,
+      r: chosen.r,
+      beatsLeft: leadBeats || 2
+    };
+    state.pendingSpawns.push(sp);
+    return sp;
+  }
+
+  function triggerCollapseWarning(state) {
+    if (state.collapseWarning) return false;
+    if (activeWidth(state) <= MIN_ACTIVE_COLS) return false;
+    const side = state.nextCollapseSide;
+    const col = side === "right" ? state.activeMax : state.activeMin;
+    state.collapseWarning = { col, side, beatsLeft: 3 };
+    state.events.push({ type: "collapse_warn", col, beatsLeft: 3 });
+    return true;
+  }
+
+  function sealColumn(state, col) {
+    if (col === state.activeMax && activeWidth(state) > MIN_ACTIVE_COLS) {
+      state.activeMax -= 1;
+      state.collapsedHistory.push("right");
+      state.nextCollapseSide = "left";
+    } else if (col === state.activeMin && activeWidth(state) > MIN_ACTIVE_COLS) {
+      state.activeMin += 1;
+      state.collapsedHistory.push("left");
+      state.nextCollapseSide = "right";
+    } else {
+      state.collapseWarning = null;
+      return false;
+    }
+
+    state.collapseWarning = null;
+    state.collapseTimer = nextCollapseInterval(state.rng);
+    state.minWidthSeen = Math.min(state.minWidthSeen, activeWidth(state));
+
+    // Crush enemies and pending spawns on the sealed column
+    const crushedCount = state.enemies.filter(e => e.c === col).length;
+    state.enemies = state.enemies.filter(e => e.c !== col);
+    state.pendingSpawns = state.pendingSpawns.filter(s => s.c !== col);
+    state.events.push({ type: "collapse_seal", col, crushedCount });
+
+    // Check if Knight was caught on the sealed column
+    if (state.knight.c === col) {
+      const inwardC = col < state.activeMin ? state.activeMin : state.activeMax;
+      if (state.shields > 0) {
+        state.shields -= 1;
+        state.knight.c = inwardC;
+        state.invulnUntilNextBeat = true;
+        // Blast enemies on landing square or adjacent (Chebyshev <= 1) or attacking landing square
+        state.enemies = state.enemies.filter(e => {
+          const dist = Math.max(Math.abs(e.c - state.knight.c), Math.abs(e.r - state.knight.r));
+          return dist > 1;
+        });
+        state.threatMap = computeThreatMap(state);
+        const attackersAfter = state.threatMap.get(sqKey(state.knight.c, state.knight.r));
+        if (attackersAfter && attackersAfter.length > 0) {
+          const atkIds = new Set(attackersAfter.map(a => a.id));
+          state.enemies = state.enemies.filter(e => !atkIds.has(e.id));
+        }
+        state.events.push({ type: "shield_break", reason: "collapse", col, c: state.knight.c, r: state.knight.r });
+      } else {
+        state.phase = "gameover";
+        state.killCam = {
+          type: "collapse",
+          col,
+          knightC: state.knight.c,
+          knightR: state.knight.r
+        };
+        state.events.push({ type: "gameover", reason: "collapse", col });
+      }
+    }
+
+    state.threatMap = computeThreatMap(state);
+    return true;
+  }
+
+  function expandArena(state) {
+    let changedCol = -1;
+    let action = "bonus";
+
+    if (state.activeMin > 0 || state.activeMax < state.boardWidthCols - 1) {
+      // Reclaim a collapsed stone column
+      let side = state.collapsedHistory.length > 0 ? state.collapsedHistory.pop() : null;
+      if (side === "right" && state.activeMax < state.boardWidthCols - 1) {
+        state.activeMax += 1;
+        changedCol = state.activeMax;
+        action = "reclaim";
+      } else if (side === "left" && state.activeMin > 0) {
+        state.activeMin -= 1;
+        changedCol = state.activeMin;
+        action = "reclaim";
+      } else if (state.activeMax < state.boardWidthCols - 1) {
+        state.activeMax += 1;
+        changedCol = state.activeMax;
+        action = "reclaim";
+      } else if (state.activeMin > 0) {
+        state.activeMin -= 1;
+        changedCol = state.activeMin;
+        action = "reclaim";
+      }
+    } else if (state.boardWidthCols < MAX_COLS) {
+      // Expand board wider up to 10 columns (files a..j)
+      state.boardWidthCols += 1;
+      state.activeMax += 1;
+      changedCol = state.activeMax;
+      action = "expand";
+    } else {
+      // Already at maximum 10x8 active
+      state.score += 350;
+      state.collapseTimer += 12;
+      action = "bonus";
+    }
+
+    state.maxWidthSeen = Math.max(state.maxWidthSeen, activeWidth(state));
+
+    // Invariant: only outer active columns may ever have a collapse warning
+    if (state.collapseWarning) {
+      if (state.collapseWarning.col !== state.activeMin && state.collapseWarning.col !== state.activeMax) {
+        state.collapseWarning = null;
+        state.collapseTimer = nextCollapseInterval(state.rng);
+      }
+    }
+
+    state.threatMap = computeThreatMap(state);
+    state.events.push({ type: "arena_expand", action, col: changedCol, width: activeWidth(state) });
+    return { action, col: changedCol, width: activeWidth(state) };
+  }
+
+  function handleKnightHit(state, attacker, context) {
+    if (state.shields > 0) {
+      state.shields -= 1;
+      state.invulnUntilNextBeat = true;
+      // Clear adjacent enemies (Chebyshev <= 1) AND the exact attacker that triggered the hit
+      const kc = state.knight.c, kr = state.knight.r;
+      const before = state.enemies.length;
+      state.enemies = state.enemies.filter(e => {
+        if (attacker && e.id === attacker.id) return false;
+        const dist = Math.max(Math.abs(e.c - kc), Math.abs(e.r - kr));
+        return dist > 1;
+      });
+      const cleared = before - state.enemies.length;
+      state.threatMap = computeThreatMap(state);
+      state.events.push({
+        type: "shield_break",
+        reason: context,
+        attacker: attacker ? { type: attacker.type, c: attacker.c, r: attacker.r } : null,
+        cleared,
+        c: kc,
+        r: kr
+      });
+      return "shielded";
+    }
+
+    state.phase = "gameover";
+    state.killCam = {
+      type: "enemy",
+      attacker: attacker ? { id: attacker.id, type: attacker.type, c: attacker.c, r: attacker.r } : null,
+      knightC: state.knight.c,
+      knightR: state.knight.r
+    };
+    state.events.push({ type: "gameover", reason: context, attacker: state.killCam.attacker });
+    return "gameover";
+  }
+
+  function buildBuffChoices(state) {
+    const pool = ["chrono", "queen_form", "purge"];
+    if (activeWidth(state) < MAX_COLS) pool.push("expand");
+    if (state.shields < MAX_SHIELDS) pool.push("shield");
+
+    // Deterministic Fisher-Yates shuffle using run RNG
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = Math.floor(state.rng() * (i + 1));
+      const tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
+    }
+
+    let picks = pool.slice(0, 3);
+    // Guarantee Expand Arena is offered when arena is tight (<= 6 active cols) and not already in top 3
+    if (activeWidth(state) <= 6 && pool.includes("expand") && !picks.includes("expand")) {
+      picks[2] = "expand";
+    }
+    return picks;
+  }
+
+  function applyBuff(state, buffId) {
+    if (state.phase !== "buff") return false;
+    if (!state.buffChoices.includes(buffId)) return false;
+
+    state.buffsPicked += 1;
+    state.buffChoices = [];
+    state.phase = "playing";
+    // Small clean breath margin after picking a buff so beat never snaps immediately
+    state.beatProgress = Math.min(state.beatProgress, 0.25);
+
+    if (buffId === "expand") {
+      expandArena(state);
+    } else if (buffId === "shield") {
+      state.shields = Math.min(MAX_SHIELDS, state.shields + 1);
+      state.events.push({ type: "buff_applied", buffId: "shield", shields: state.shields });
+    } else if (buffId === "chrono") {
+      state.chronoTimer = Math.max(state.chronoTimer, 6.0);
+      state.events.push({ type: "buff_applied", buffId: "chrono", duration: 6.0 });
+    } else if (buffId === "queen_form") {
+      state.queenMovesLeft += 4;
+      state.events.push({ type: "buff_applied", buffId: "queen_form", moves: state.queenMovesLeft });
+    } else if (buffId === "purge") {
+      // Vaporize all enemy pawns on the 2 most crowded columns (fallback: non-Queen enemies if zero pawns)
+      const colCounts = [];
+      for (let c = state.activeMin; c <= state.activeMax; c++) {
+        const pawns = state.enemies.filter(e => e.c === c && e.type === "p").length;
+        const all = state.enemies.filter(e => e.c === c).length;
+        if (pawns > 0 || all > 0) colCounts.push({ c, pawns, all });
+      }
+      colCounts.sort((a, b) => (b.pawns - a.pawns) || (b.all - a.all) || (a.c - b.c));
+      const targetCols = colCounts.slice(0, 2).map(x => x.c);
+      const hasAnyPawn = targetCols.some(col => state.enemies.some(e => e.c === col && e.type === "p"));
+      let purged = 0;
+      const purgedSqs = [];
+      state.enemies = state.enemies.filter(e => {
+        if (!targetCols.includes(e.c)) return true;
+        if (hasAnyPawn) {
+          if (e.type === "p") { purged++; purgedSqs.push([e.c, e.r]); return false; }
+          return true;
+        } else {
+          if (e.type !== "q") { purged++; purgedSqs.push([e.c, e.r]); return false; }
+          return true;
+        }
+      });
+      state.score += purged * 80;
+      state.threatMap = computeThreatMap(state);
+      state.events.push({ type: "buff_applied", buffId: "purge", cols: targetCols, purged, purgedSqs });
+    }
+
+    return true;
+  }
+
+  function playerMove(state, tc, tr) {
+    if (state.phase === "gameover" || state.phase === "buff" || state.phase === "paused") {
+      return { ok: false, reason: "inactive" };
+    }
+    if (state.phase === "ready") {
+      state.phase = "playing";
+    }
+
+    const legal = getLegalPlayerMoves(state);
+    let found = null;
+    for (let i = 0; i < legal.length; i++) {
+      if (legal[i].c === tc && legal[i].r === tr) { found = legal[i]; break; }
+    }
+    if (!found) return { ok: false, reason: "illegal" };
+
+    state.lastFrom = { c: state.knight.c, r: state.knight.r };
+    state.knight.c = tc;
+    state.knight.r = tr;
+    state.invulnUntilNextBeat = false;
+    if (state.queenMovesLeft > 0) {
+      state.queenMovesLeft -= 1;
+    }
+
+    // Check capture on destination
+    let captured = null;
+    for (let i = 0; i < state.enemies.length; i++) {
+      if (state.enemies[i].c === tc && state.enemies[i].r === tr) {
+        captured = state.enemies[i];
+        state.enemies.splice(i, 1);
+        break;
+      }
+    }
+
+    let ptsGained = 0;
+    let specialTag = "";
+
+    if (captured) {
+      state.captures += 1;
+      state.combo += 1;
+      if (state.combo > state.peakCombo) state.peakCombo = state.combo;
+      state.comboBeatsLeft = 4;
+
+      const mult = 1 + Math.min(4, Math.floor((state.combo - 1) / 2)) * 0.25;
+      let basePts = 100;
+      let charge = 1;
+
+      if (captured.type === "p") {
+        basePts = 100; charge = 1;
+      } else if (captured.type === "b") {
+        basePts = 220; charge = 2;
+        state.chronoTimer = Math.max(state.chronoTimer, 2.5);
+        specialTag = "chrono";
+      } else if (captured.type === "r") {
+        basePts = 300; charge = 2;
+        // Cross Shockwave: clear all other enemies on captured Rook's rank & file!
+        const before = state.enemies.length;
+        state.enemies = state.enemies.filter(e => e.c !== tc && e.r !== tr);
+        const extra = before - state.enemies.length;
+        basePts += extra * 60;
+        state.events.push({ type: "shockwave", c: tc, r: tr, extra });
+        specialTag = "shockwave";
+      } else if (captured.type === "q") {
+        basePts = 500; charge = 2;
+        if (state.shields < MAX_SHIELDS) {
+          state.shields += 1;
+        } else {
+          basePts += 200;
+        }
+        expandArena(state);
+        specialTag = "queen";
+      }
+
+      ptsGained = Math.round(basePts * mult);
+      state.score += ptsGained;
+      state.buffCharge += charge;
+      state.events.push({
+        type: "capture",
+        piece: captured.type,
+        c: tc,
+        r: tr,
+        pts: ptsGained,
+        combo: state.combo,
+        special: specialTag
+      });
+    } else {
+      state.events.push({ type: "move", c: tc, r: tr });
+    }
+
+    // Recompute threats after capture & shockwave
+    state.threatMap = computeThreatMap(state);
+    const attackers = state.threatMap.get(sqKey(tc, tr));
+    if (attackers && attackers.length > 0) {
+      const outcome = handleKnightHit(state, attackers[0], "jumped_into_threat");
+      if (outcome === "gameover") {
+        return { ok: true, captured, ptsGained, outcome: "gameover" };
+      }
+    }
+
+    // Check if Buff Meter reached 5 -> open 3-choice selector cleanly
+    if (state.phase === "playing" && state.buffCharge >= BUFF_THRESHOLD) {
+      state.buffCharge -= BUFF_THRESHOLD;
+      state.buffChoices = buildBuffChoices(state);
+      state.phase = "buff";
+      state.events.push({ type: "buff_ready", choices: state.buffChoices.slice() });
+    }
+
+    return { ok: true, captured, ptsGained, outcome: "alive" };
+  }
+
+  function stepBeat(state) {
+    if (state.phase !== "playing") return false;
+    state.beatCount += 1;
+    state.score += 10; // Survival beat bonus
+
+    // Combo decay
+    if (state.combo > 0) {
+      state.comboBeatsLeft -= 1;
+      if (state.comboBeatsLeft <= 0) state.combo = 0;
+    }
+
+    // PHASE 1: Check if Knight is standing in capture range when the beat ticks
+    state.threatMap = computeThreatMap(state);
+    const kKey = sqKey(state.knight.c, state.knight.r);
+    const currentAttackers = state.threatMap.get(kKey);
+    if (!state.invulnUntilNextBeat && currentAttackers && currentAttackers.length > 0) {
+      const outcome = handleKnightHit(state, currentAttackers[0], "caught_on_beat");
+      if (outcome === "gameover") return true;
+    }
+    state.invulnUntilNextBeat = false;
+
+    // PHASE 2: Advance Column Collapse Warning (3 -> 2 -> 1 -> SEAL)
+    if (state.collapseWarning) {
+      state.collapseWarning.beatsLeft -= 1;
+      if (state.collapseWarning.beatsLeft <= 0) {
+        sealColumn(state, state.collapseWarning.col);
+        if (state.phase === "gameover") return true;
+      } else {
+        state.events.push({
+          type: "collapse_warn",
+          col: state.collapseWarning.col,
+          beatsLeft: state.collapseWarning.beatsLeft
+        });
+      }
+    }
+
+    // PHASE 3: Deterministic Enemy March (bottom-to-top so front ranks clear space)
+    state.enemies.sort((a, b) => (b.r - a.r) || (a.c - b.c));
+    const occSet = new Set();
+    for (let i = 0; i < state.enemies.length; i++) {
+      occSet.add(sqKey(state.enemies[i].c, state.enemies[i].r));
+    }
+    const knightKey = sqKey(state.knight.c, state.knight.r);
+    const survivors = [];
+
+    for (let i = 0; i < state.enemies.length; i++) {
+      const e = state.enemies[i];
+      const oldKey = sqKey(e.c, e.r);
+
+      if (e.type === "p") {
+        const nr = e.r + 1;
+        if (nr >= ROWS) {
+          occSet.delete(oldKey);
+          continue; // Exited bottom cleanly
+        }
+        const nk = sqKey(e.c, nr);
+        if (!occSet.has(nk) && nk !== knightKey) {
+          occSet.delete(oldKey);
+          e.r = nr;
+          occSet.add(nk);
+        }
+        survivors.push(e);
+        continue;
+      }
+
+      // Bishops, Rooks, Queens move every 2 beats
+      e.cd -= 1;
+      if (e.cd > 0) {
+        survivors.push(e);
+        continue;
+      }
+      e.cd = 2;
+
+      if (e.type === "b") {
+        const nr = e.r + 1;
+        if (nr >= ROWS) {
+          occSet.delete(oldKey);
+          continue;
+        }
+        const prefDir = state.knight.c >= e.c ? 1 : -1;
+        const dirs = [prefDir, -prefDir];
+        for (let d = 0; d < 2; d++) {
+          const nc = e.c + dirs[d];
+          if (!isInsideActive(nc, nr, state)) continue;
+          const nk = sqKey(nc, nr);
+          if (!occSet.has(nk) && nk !== knightKey) {
+            occSet.delete(oldKey);
+            e.c = nc; e.r = nr;
+            occSet.add(nk);
+            break;
+          }
+        }
+        survivors.push(e);
+        continue;
+      }
+
+      if (e.type === "r") {
+        const centerC = (state.activeMin + state.activeMax) / 2;
+        const goalC = e.r >= 4 ? state.knight.c : centerC;
+        const goalR = e.r < 6 ? Math.min(7, e.r + 2) : state.knight.r;
+        let best = null, bestScore = Infinity;
+        for (let d = 0; d < ORTHO_DIRS.length; d++) {
+          const nc = e.c + ORTHO_DIRS[d][0], nr = e.r + ORTHO_DIRS[d][1];
+          if (!isInsideActive(nc, nr, state)) continue;
+          const nk = sqKey(nc, nr);
+          if (occSet.has(nk) || nk === knightKey) continue;
+          const dist = Math.abs(nc - goalC) + Math.abs(nr - goalR) * 1.15;
+          if (dist < bestScore) { bestScore = dist; best = [nc, nr, nk]; }
+        }
+        if (best) {
+          occSet.delete(oldKey);
+          e.c = best[0]; e.r = best[1];
+          occSet.add(best[2]);
+        }
+        survivors.push(e);
+        continue;
+      }
+
+      if (e.type === "q") {
+        let best = null, bestScore = Infinity;
+        for (let d = 0; d < QUEEN_DIRS.length; d++) {
+          const nc = e.c + QUEEN_DIRS[d][0], nr = e.r + QUEEN_DIRS[d][1];
+          if (!isInsideActive(nc, nr, state)) continue;
+          const nk = sqKey(nc, nr);
+          if (occSet.has(nk) || nk === knightKey) continue;
+          const dx = nc - state.knight.c, dy = nr - state.knight.r;
+          const dist = dx * dx + dy * dy + 0.01 * (Math.abs(dx) + Math.abs(dy));
+          if (dist < bestScore) { bestScore = dist; best = [nc, nr, nk]; }
+        }
+        if (best) {
+          occSet.delete(oldKey);
+          e.c = best[0]; e.r = best[1];
+          occSet.add(best[2]);
+        }
+        survivors.push(e);
+      }
+    }
+    state.enemies = survivors;
+
+    // PHASE 4: Pending Telegraphed Spawns Tick (IN 2 -> IN 1 -> Materialize)
+    const activeOcc = new Set(state.enemies.map(e => sqKey(e.c, e.r)));
+    const nextPending = [];
+    for (let i = 0; i < state.pendingSpawns.length; i++) {
+      const sp = state.pendingSpawns[i];
+      if (!isInsideActive(sp.c, sp.r, state)) continue;
+      sp.beatsLeft -= 1;
+      if (sp.beatsLeft <= 0) {
+        const sk = sqKey(sp.c, sp.r);
+        if (sk === knightKey) {
+          // Player preemptively stepped on the spawn square -> Spawn Stomp bonus!
+          state.score += 75;
+          state.events.push({ type: "spawn_stomp", c: sp.c, r: sp.r, pts: 75 });
+        } else if (!activeOcc.has(sk)) {
+          state.enemies.push({
+            id: sp.id,
+            type: sp.type,
+            c: sp.c,
+            r: sp.r,
+            cd: sp.type === "p" ? 1 : 2
+          });
+          activeOcc.add(sk);
+        }
+      } else {
+        nextPending.push(sp);
+      }
+    }
+    state.pendingSpawns = nextPending;
+
+    // PHASE 5: Deterministic Wave Scheduler -> Enqueue New Telegraphed Spawns
+    const widthScale = activeWidth(state) / 8;
+    const maxEnemies = Math.max(5, Math.min(13, Math.round((6 + Math.floor(state.elapsedSec / 18)) * widthScale)));
+    const currentTotal = state.enemies.length + state.pendingSpawns.length;
+    if (currentTotal < maxEnemies) {
+      let toSpawn = 0;
+      if (state.elapsedSec < 14) {
+        toSpawn = (state.beatCount % 2 === 1) ? 1 : 0;
+      } else if (state.elapsedSec < 40) {
+        toSpawn = (state.beatCount % 4 === 0) ? 0 : 1;
+      } else if (state.elapsedSec < 85) {
+        toSpawn = (state.beatCount % 3 === 0) ? 2 : 1;
+      } else {
+        toSpawn = (state.beatCount % 2 === 0) ? 2 : 1;
+      }
+      toSpawn = Math.min(toSpawn, maxEnemies - currentTotal);
+      for (let s = 0; s < toSpawn; s++) {
+        enqueueTelegraphedSpawn(state, null, 2);
+      }
+    }
+
+    // PHASE 6: Recompute Threats for the upcoming full beat
+    state.threatMap = computeThreatMap(state);
+    state.events.push({ type: "beat", beatCount: state.beatCount });
+    return true;
+  }
+
+  function advanceClock(state, dtSec) {
+    if (state.phase !== "playing") return;
+    const dt = Math.min(Math.max(0, dtSec), 0.1);
+    state.elapsedSec += dt;
+
+    if (state.chronoTimer > 0) {
+      state.chronoTimer = Math.max(0, state.chronoTimer - dt);
+    }
+
+    // Dynamic Collapse Schedule (only ticks down when no warning is active and width > 5)
+    if (!state.collapseWarning && activeWidth(state) > MIN_ACTIVE_COLS) {
+      state.collapseTimer -= dt;
+      if (state.collapseTimer <= 0) {
+        triggerCollapseWarning(state);
+      }
+    }
+
+    const beatDur = effectiveBeatSec(state);
+    state.beatProgress += dt / beatDur;
+    if (state.beatProgress >= 1) {
+      state.beatProgress -= 1;
+      stepBeat(state);
+    }
+  }
+
+  global.LoneKnightEngine = {
+    FILES,
+    ROWS,
+    MAX_COLS,
+    MIN_ACTIVE_COLS,
+    MAX_SHIELDS,
+    BUFF_THRESHOLD,
+    sqKey,
+    sqName,
+    hashStr,
+    createRng,
+    getDailySeed,
+    isInsideActive,
+    activeWidth,
+    baseBeatSec,
+    effectiveBeatSec,
+    getPieceThreatSquares,
+    computeThreatMap,
+    isMoveSafeAfterCapture,
+    getLegalPlayerMoves,
+    createInitialState,
+    enqueueTelegraphedSpawn,
+    triggerCollapseWarning,
+    sealColumn,
+    expandArena,
+    applyBuff,
+    playerMove,
+    stepBeat,
+    advanceClock
+  };
+})(typeof window !== "undefined" ? window : globalThis);
+
+    </script>
+    <script>
+
+(function () {
+  "use strict";
+  const E = window.LoneKnightEngine;
+  if (!E) return;
+
+  // Official Editorial CALF Staunton SVGs
+  const PIECE_SVGS = {
+    "N": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45"><g fill="none" fill-rule="evenodd" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M 22,10 C 32.5,11 38.5,18 38,39 L 15,39 C 15,30 25,32.5 23,18" style="fill:#ffffff; stroke:#000000;" /><path d="M 24,18 C 24.38,20.91 18.45,25.37 16,27 C 13,29 13.18,31.34 11,31 C 9.958,30.06 12.41,27.96 11,28 C 10,28 11.19,29.23 10,30 C 9,30 5.997,31 6,26 C 6,24 12,14 12,14 C 12,14 13.89,12.1 14,10.5 C 13.27,9.506 13.5,8.5 13.5,7.5 C 14.5,6.5 16.5,10 16.5,10 L 18.5,10 C 18.5,10 19.28,8.008 21,7 C 22,7 22,10 22,10" style="fill:#ffffff; stroke:#000000;" /><path d="M 9.5 25.5 A 0.5 0.5 0 1 1 8.5,25.5 A 0.5 0.5 0 1 1 9.5 25.5 z" style="fill:#000000; stroke:#000000;" /><path d="M 15 15.5 A 0.5 1.5 0 1 1 14,15.5 A 0.5 1.5 0 1 1 15 15.5 z" transform="matrix(0.866,0.5,-0.5,0.866,9.693,-5.173)" style="fill:#000000; stroke:#000000;" /></g></svg>',
+    "Q": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45"><g fill="#fff" fill-rule="evenodd" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0zM24.5 7.5a2 2 0 1 1-4 0 2 2 0 1 1 4 0zM41 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0zM16 8.5a2 2 0 1 1-4 0 2 2 0 1 1 4 0zM33 9a2 2 0 1 1-4 0 2 2 0 1 1 4 0z" /><path d="M9 26c8.5-1.5 21-1.5 27 0l2-12-7 11V11l-5.5 13.5-3-15-3 15-5.5-14V25L7 14l2 12zM9 26c0 2 1.5 2 2.5 4 1 1.5 1 1 .5 3.5-1.5 1-1.5 2.5-1.5 2.5-1.5 1.5.5 2.5.5 2.5 6.5 1 16.5 1 23 0 0 0 1.5-1 0-2.5 0 0 .5-1.5-1-2.5-.5-2.5-.5-2 .5-3.5 1-2 2.5-2 2.5-4-8.5-1.5-18.5-1.5-27 0z" stroke-linecap="butt" /><path d="M11.5 30c3.5-1 18.5-1 22 0M12 33.5c6-1 15-1 21 0" fill="none" /></g></svg>',
+    "p": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45"><g><path d="M22.5 9c-2.21 0-4 1.79-4 4 0 .89.29 1.71.78 2.38C17.33 16.5 16 18.59 16 21c0 2.03.94 3.84 2.41 5.03-3 1.06-7.41 5.55-7.41 13.47h23c0-7.92-4.41-12.41-7.41-13.47 1.47-1.19 2.41-3 2.41-5.03 0-2.41-1.33-4.5-3.28-5.62.49-.67.78-1.49.78-2.38 0-2.21-1.79-4-4-4z" fill="#141414" stroke="#000" stroke-width="1.5" stroke-linecap="round" /></g></svg>',
+    "b": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45"><g fill="none" fill-rule="evenodd" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 36c3.39-.97 10.11.43 13.5-2 3.39 2.43 10.11 1.03 13.5 2 0 0 1.65.54 3 2-.68.97-1.65.99-3 .5-3.39-.97-10.11.46-13.5-1-3.39 1.46-10.11.03-13.5 1-1.354.49-2.323.47-3-.5 1.354-1.94 3-2 3-2zm6-4c2.5 2.5 12.5 2.5 15 0 .5-1.5 0-2 0-2 0-2.5-2.5-4-2.5-4 5.5-1.5 6-11.5-5-15.5-11 4-10.5 14-5 15.5 0 0-2.5 1.5-2.5 4 0 0-.5.5 0 2zM25 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0z" fill="#141414" stroke-linecap="butt" /><path d="M17.5 26h10M15 30h15m-7.5-14.5v5M20 18h5" stroke="#fff" stroke-linejoin="miter" /></g></svg>',
+    "r": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45"><g fill="#141414" fill-rule="evenodd" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 39h27v-3H9v3zM12.5 32l1.5-2.5h17l1.5 2.5h-20zM12 36v-4h21v4H12z" stroke-linecap="butt" /><path d="M14 29.5v-13h17v13H14z" stroke-linecap="butt" stroke-linejoin="miter" /><path d="M14 16.5L11 14h23l-3 2.5H14zM11 14V9h4v2h5V9h5v2h5V9h4v5H11z" stroke-linecap="butt" /><path d="M12 35.5h21M13 31.5h19M14 29.5h17M14 16.5h17M11 14h23" fill="none" stroke="#fff" stroke-width="1" stroke-linejoin="miter" /></g></svg>',
+    "q": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45"><g fill="#141414" fill-rule="evenodd" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g fill="#141414" stroke="none"><circle cx="6" cy="12" r="2.75" /><circle cx="14" cy="9" r="2.75" /><circle cx="22.5" cy="8" r="2.75" /><circle cx="31" cy="9" r="2.75" /><circle cx="39" cy="12" r="2.75" /></g><path d="M9 26c8.5-1.5 21-1.5 27 0l2.5-12.5L31 25l-.3-14.1-5.2 13.6-3-14.5-3 14.5-5.2-13.6L14 25 6.5 13.5 9 26zM9 26c0 2 1.5 2 2.5 4 1 1.5 1 1 .5 3.5-1.5 1-1.5 2.5-1.5 2.5-1.5 1.5.5 2.5.5 2.5 6.5 1 16.5 1 23 0 0 0 1.5-1 0-2.5 0 0 .5-1.5-1-2.5-.5-2.5-.5-2 .5-3.5 1-2 2.5-2 2.5-4-8.5-1.5-18.5-1.5-27 0z" stroke-linecap="butt" /><path d="M11 38.5a35 35 1 0 0 23 0" fill="none" stroke-linecap="butt" /><path d="M11 29a35 35 1 0 1 23 0M12.5 31.5h20M11.5 34.5a35 35 1 0 0 22 0M10.5 37.5a35 35 1 0 0 24 0" fill="none" stroke="#fff" /></g></svg>'
+  };
+
+  // Crisp inline vector icons (ZERO emojis)
+  const ICON_SVGS = {
+    shield: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/></svg>',
+    expand: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>',
+    chrono: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><polyline points="12 9 12 13 15 15"/><line x1="9" y1="2" x2="15" y2="2"/></svg>',
+    queen_form: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18l-2-10-4.5 4.5L12 5l-2.5 7.5L5 8l-2 10z"/></svg>',
+    purge: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+    soundOn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
+    soundOff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>'
+  };
+
+  const DEFAULT_LANG = window.LKS_DEFAULT_LANG || "en";
+  const STORE_KEY = "calf_lone_knight_survivor_v1";
+
+  const I18N = {
+    en: {
+      brandKicker: "Editorial CALF · Tactical Chess Survival",
+      brandTitle: "Lone Knight Survivor",
+      brandSub: "100% deterministic · Dynamic board · Zero login",
+      modeEndless: "Endless Survival",
+      modeTight: "Tight Arena (6x8)",
+      modeDaily: "Daily Run",
+      lblScore: "Score",
+      lblBest: "Best",
+      lblTime: "Survived",
+      lblCaptures: "Captures",
+      lblCombo: "Combo",
+      lblBeat: "Global Beat",
+      lblArena: "Arena",
+      lblShields: "Shields",
+      lblBuffMeter: "Tactical Buff Meter",
+      lblBuffProgress: (a, b) => a + " / " + b + " captures",
+      soundOn: "Sound On",
+      soundOff: "Muted",
+      btnStart: "Start Run",
+      btnPause: "Pause (Space)",
+      btnResume: "Resume (Space)",
+      btnRestart: "Restart (R)",
+      btnCopyDaily: "Copy Daily Result",
+      copied: "Daily Result Copied",
+      buffKicker: "TACTICAL BUFF READY",
+      buffTitle: "Choose 1 Deterministic Upgrade",
+      buffSub: "Clock paused safely · Click a card or press keys 1, 2, or 3",
+      buffs: {
+        expand: {
+          name: "Expand Arena (+1 Col)",
+          desc: "Reclaim a sealed stone column or widen the board up to 10x8 files."
+        },
+        shield: {
+          name: "Aegis Shield (+1)",
+          desc: "Absorbs 1 fatal capture or collapse and blasts adjacent threats (max 3)."
+        },
+        chrono: {
+          name: "Chrono Focus (6s)",
+          desc: "Slows the global enemy metronome beat by 45% for 6 seconds."
+        },
+        queen_form: {
+          name: "Queen Form (4 Moves)",
+          desc: "Your next 4 jumps slide like a Chess Queen along ranks, files & diagonals."
+        },
+        purge: {
+          name: "Column Purge",
+          desc: "Instantly vaporizes enemy pawns on the 2 most crowded columns."
+        }
+      },
+      pieces: { p: "Black Pawn", b: "Black Bishop", r: "Black Rook", q: "Black Queen" },
+      rosterHeading: "Enemy Roster & Rewards",
+      roster: [
+        { p: "p", name: "Black Pawn", time: "0s+", desc: "Steps 1 down each beat; threatens 2 front diagonals. +100 pts, +1 charge." },
+        { p: "b", name: "Black Bishop", time: "22s+", desc: "Steps 1 diag down / 2 beats; 2-sq diag threats. +220 pts, +2 charge, 2.5s Chrono Slow." },
+        { p: "r", name: "Black Rook", time: "42s+", desc: "Steps 1 ortho / 2 beats; 3-sq ortho threats. +300 pts, Cross Shockwave clears rank & file." },
+        { p: "q", name: "Black Queen", time: "65s+", desc: "Pursues Knight / 2 beats; 8-way + 2-sq cross. +500 pts, +1 Shield, +1 Col Expand!" }
+      ],
+      rulesHeading: "Survival Rules (100% Fair)",
+      rules: [
+        "Click or tap any highlighted legal square to hop instantly. Crimson squares are fatal on beat tick.",
+        "Every spawn telegraphs for 2 beats (IN 2 -> IN 1) and never spawns already attacking your square.",
+        "Every 22-28s an outer column warns for 3 beats then seals into stone (min 5 cols). Expand up to 10x8!",
+        "Every 5 captures pauses the beat for a 3-card Buff Selector (keys 1 / 2 / 3)."
+      ],
+      alertReady: "Click any highlighted square or press Start Run to begin.",
+      alertSafe: (w, nextSec) => w <= 5
+        ? "Arena at minimum 5 columns · Capture Queens or pick Expand to widen."
+        : "Arena " + w + "x8 active · Next column collapse warning in " + Math.max(1, Math.ceil(nextSec)) + "s",
+      alertDanger: "DANGER: Standing in crimson capture range! Jump before the beat finishes!",
+      alertCollapseWarn: (file, beats) => "WARNING: File " + file.toUpperCase() + " collapsing in " + beats + "...",
+      alertChrono: (sec) => "CHRONO SLOW ACTIVE (" + sec.toFixed(1) + "s) · Beat tempo reduced by 45%",
+      alertQueenForm: (moves) => "QUEEN FORM ACTIVE · " + moves + " Queen slide move" + (moves === 1 ? "" : "s") + " remaining",
+      alertSealed: (file) => "File " + file.toUpperCase() + " sealed into impassable stone!",
+      alertExpanded: (w) => "Arena expanded to " + w + "x8 active columns!",
+      fbReadyTitle: "White Knight Ready",
+      fbReadySub: "Avoid crimson squares when the beat ticks. Capture Black pieces to score, build combos, and charge buffs.",
+      fbPlayingTitle: (mode) => mode === "daily" ? "Daily Seeded Run Active" : (mode === "tight" ? "Tight Arena (6x8) Active" : "Endless Survival Active"),
+      fbPlayingSub: "Green dots are safe jumps; dashed amber rings are defended by another Black piece.",
+      fbPausedTitle: "Run Paused",
+      fbPausedSub: "Press Space or click Resume to continue right where you left off.",
+      fbShieldTitle: "Aegis Shield Absorbed Fatal Hit!",
+      fbShieldSub: "Adjacent threats vaporized. Reposition immediately before the next beat.",
+      fbGameOverEnemy: (pName, sq) => "Kill Cam: Captured by " + pName + " on " + sq.toUpperCase(),
+      fbGameOverCollapse: (file) => "Kill Cam: Crushed by collapsing File " + file.toUpperCase(),
+      fbGameOverSub: (score, timeStr) => "Final Score " + score.toLocaleString() + " · Survived " + timeStr + ". Press R or Restart for a fresh run.",
+      sumScore: "Final Score",
+      sumTime: "Survived",
+      sumCaps: "Captures",
+      sumWidth: "Arena Width",
+      footLeft: "Deterministic Mulberry32 · Zero unfair RNG",
+      footRight: "Keys: Space Pause · R Restart · 1/2/3 Buffs",
+      linkMore: "More Free Games",
+      linkStarter: "Free Starter Pack",
+      linkMoreUrl: "https://editorialcalf-alt.github.io/WEB/en/games.html",
+      dailyCopyText: (ds, timeStr, score, caps, peakCombo, minW, maxW) =>
+        "Lone Knight Survivor - Daily Run " + ds + "\n"
+        + "Survived: " + timeStr + " | Score: " + score.toLocaleString() + " | Captures: " + caps + " | Peak Combo: x" + Math.max(1, peakCombo) + "\n"
+        + "Arena Width: " + minW + "-" + maxW + " cols | Mode: Deterministic Daily Seed\n"
+        + "Play free: https://editorialcalf-alt.github.io/WEB/en/lone-knight-survivor.html"
+    },
+    es: {
+      brandKicker: "Editorial CALF · Supervivencia Táctica",
+      brandTitle: "Lone Knight Survivor",
+      brandSub: "100% determinista · Tablero dinámico · Sin registro",
+      modeEndless: "Supervivencia Infinita",
+      modeTight: "Arena Estrecha (6x8)",
+      modeDaily: "Reto Diario",
+      lblScore: "Puntos",
+      lblBest: "Récord",
+      lblTime: "Tiempo",
+      lblCaptures: "Capturas",
+      lblCombo: "Combo",
+      lblBeat: "Pulso Global",
+      lblArena: "Arena",
+      lblShields: "Escudos",
+      lblBuffMeter: "Medidor de Mejoras",
+      lblBuffProgress: (a, b) => a + " / " + b + " capturas",
+      soundOn: "Sonido",
+      soundOff: "Silencio",
+      btnStart: "Empezar",
+      btnPause: "Pausa (Espacio)",
+      btnResume: "Seguir (Espacio)",
+      btnRestart: "Reiniciar (R)",
+      btnCopyDaily: "Copiar Resultado Diario",
+      copied: "Resultado Copiado",
+      buffKicker: "MEJORA TÁCTICA LISTA",
+      buffTitle: "Elige 1 Mejora Determinista",
+      buffSub: "Reloj pausado · Haz clic o pulsa las teclas 1, 2 o 3",
+      buffs: {
+        expand: {
+          name: "Expandir Arena (+1 Col)",
+          desc: "Recupera una columna sellada o amplía el tablero hasta 10x8 columnas."
+        },
+        shield: {
+          name: "Escudo Égida (+1)",
+          desc: "Absorbe 1 captura fatal o derrumbe y despeja amenazas adyacentes (máx. 3)."
+        },
+        chrono: {
+          name: "Foco Crono (6s)",
+          desc: "Ralentiza el pulso global de enemigos un 45% durante 6 segundos."
+        },
+        queen_form: {
+          name: "Forma de Dama (4 Jug.)",
+          desc: "Tus próximos 4 saltos se mueven como Dama por filas, columnas y diagonales."
+        },
+        purge: {
+          name: "Purga de Columnas",
+          desc: "Elimina al instante todos los peones enemigos de las 2 columnas más pobladas."
+        }
+      },
+      pieces: { p: "Peón Negro", b: "Alfil Negro", r: "Torre Negra", q: "Dama Negra" },
+      rosterHeading: "Enemigos y Recompensas",
+      roster: [
+        { p: "p", name: "Peón Negro", time: "0s+", desc: "Baja 1 casilla cada pulso; amenaza 2 diagonales frontales. +100 pts, +1 carga." },
+        { p: "b", name: "Alfil Negro", time: "22s+", desc: "Baja 1 diagonal / 2 pulsos; amenaza 2 casillas diag. +220 pts, +2 carga, Crono 2.5s." },
+        { p: "r", name: "Torre Negra", time: "42s+", desc: "Avanza 1 ortogonal / 2 pulsos; amenaza 3 casillas. +300 pts, Onda Cruz despeja fila y col." },
+        { p: "q", name: "Dama Negra", time: "65s+", desc: "Persigue / 2 pulsos; 8 direcciones + cruz 2 cas. +500 pts, +1 Escudo, +1 Columna!" }
+      ],
+      rulesHeading: "Reglas de Supervivencia (100% Justo)",
+      rules: [
+        "Haz clic o toca cualquier casilla legal resaltada. Las casillas rojas son letales al sonar el pulso.",
+        "Cada aparición avisa 2 pulsos antes (IN 2 -> IN 1) y nunca nace atacando tu casilla actual.",
+        "Cada 22-28s una columna exterior avisa 3 pulsos y se sella en piedra (mín. 5 cols). Amplía hasta 10x8.",
+        "Cada 5 capturas pausa el reloj y abre 3 mejoras deterministas (teclas 1 / 2 / 3)."
+      ],
+      alertReady: "Haz clic en una casilla legal o pulsa Empezar para iniciar la partida.",
+      alertSafe: (w, nextSec) => w <= 5
+        ? "Arena en mínimo de 5 columnas · Captura Damas o elige Expandir para ampliar."
+        : "Arena " + w + "x8 activa · Próximo aviso de colapso en " + Math.max(1, Math.ceil(nextSec)) + "s",
+      alertDanger: "PELIGRO: Estás en rango de captura rojo. Salta antes de que acabe el pulso.",
+      alertCollapseWarn: (file, beats) => "AVISO: Columna " + file.toUpperCase() + " colapsando en " + beats + "...",
+      alertChrono: (sec) => "CRONO LENTO ACTIVO (" + sec.toFixed(1) + "s) · Pulso reducido un 45%",
+      alertQueenForm: (moves) => "FORMA DE DAMA ACTIVA · Quedan " + moves + " jugada" + (moves === 1 ? "" : "s") + " de Dama",
+      alertSealed: (file) => "Columna " + file.toUpperCase() + " sellada en piedra impenetrable.",
+      alertExpanded: (w) => "Arena ampliada a " + w + "x8 columnas activas.",
+      fbReadyTitle: "Caballo Blanco Listo",
+      fbReadySub: "Evita casillas rojas cuando venza el pulso. Captura piezas negras para puntuar, encadenar combos y cargar mejoras.",
+      fbPlayingTitle: (mode) => mode === "daily" ? "Reto Diario Sembrado Activo" : (mode === "tight" ? "Arena Estrecha (6x8) Activa" : "Supervivencia Infinita Activa"),
+      fbPlayingSub: "Los puntos verdes son saltos seguros; los aros ámbar discontinuos están defendidos por otra pieza negra.",
+      fbPausedTitle: "Partida en Pausa",
+      fbPausedSub: "Pulsa Espacio o haz clic en Seguir para continuar justo donde lo dejaste.",
+      fbShieldTitle: "Escudo Égida Absorbió el Golpe Fatal",
+      fbShieldSub: "Amenazas adyacentes despejadas. Reposiciónate antes del próximo pulso.",
+      fbGameOverEnemy: (pName, sq) => "Cámara de Captura: Eliminado por " + pName + " en " + sq.toUpperCase(),
+      fbGameOverCollapse: (file) => "Cámara de Captura: Aplastado por el colapso de la columna " + file.toUpperCase(),
+      fbGameOverSub: (score, timeStr) => "Puntuación final " + score.toLocaleString() + " · Tiempo " + timeStr + ". Pulsa R o Reiniciar.",
+      sumScore: "Puntos",
+      sumTime: "Tiempo",
+      sumCaps: "Capturas",
+      sumWidth: "Ancho Arena",
+      footLeft: "Mulberry32 determinista · Cero azar injusto",
+      footRight: "Teclas: Espacio Pausa · R Reiniciar · 1/2/3 Mejoras",
+      linkMore: "Más Juegos Gratis",
+      linkStarter: "Pack Inicial Gratis",
+      linkMoreUrl: "https://editorialcalf-alt.github.io/WEB/juegos.html",
+      dailyCopyText: (ds, timeStr, score, caps, peakCombo, minW, maxW) =>
+        "Lone Knight Survivor - Reto Diario " + ds + "\n"
+        + "Tiempo: " + timeStr + " | Puntos: " + score.toLocaleString() + " | Capturas: " + caps + " | Combo Máx: x" + Math.max(1, peakCombo) + "\n"
+        + "Ancho Arena: " + minW + "-" + maxW + " cols | Modo: Semilla Diaria Determinista\n"
+        + "Juega gratis: https://editorialcalf-alt.github.io/WEB/lone-knight-survivor.html"
+    }
+  };
+
+  // Procedural Web Audio API Sound Synthesizer (Zero external files)
+  const SoundFX = (function () {
+    let ctx = null;
+    let enabled = true;
+    function ensureCtx() {
+      if (!enabled) return null;
+      if (!ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) ctx = new AC();
+      }
+      if (ctx && ctx.state === "suspended") {
+        try { ctx.resume(); } catch (_) {}
+      }
+      return ctx;
+    }
+    function tone(freq, endFreq, dur, type, vol, delay) {
+      const c = ensureCtx();
+      if (!c) return;
+      try {
+        const t0 = c.currentTime + (delay || 0);
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = type || "triangle";
+        osc.frequency.setValueAtTime(freq, t0);
+        if (endFreq && endFreq !== freq) {
+          osc.frequency.exponentialRampToValueAtTime(Math.max(30, endFreq), t0 + dur);
+        }
+        gain.gain.setValueAtTime(0.0001, t0);
+        gain.gain.linearRampToValueAtTime(vol || 0.08, t0 + 0.008);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        osc.connect(gain);
+        gain.connect(c.destination);
+        osc.start(t0);
+        osc.stop(t0 + dur + 0.01);
+      } catch (_) {}
+    }
+    return {
+      isEnabled: () => enabled,
+      setEnabled: (v) => { enabled = !!v; },
+      move: () => tone(235, 130, 0.065, "triangle", 0.09),
+      capture: (combo) => {
+        const boost = Math.min(260, (combo || 1) * 28);
+        tone(480 + boost, 520 + boost, 0.09, "sine", 0.09, 0);
+        tone(720 + boost, 800 + boost, 0.13, "triangle", 0.08, 0.05);
+      },
+      beat: (slow) => tone(slow ? 520 : 780, slow ? 460 : 700, 0.022, "sine", 0.028),
+      warn: () => tone(195, 165, 0.11, "sawtooth", 0.045),
+      seal: () => { tone(115, 52, 0.22, "sawtooth", 0.09); tone(80, 42, 0.26, "triangle", 0.08); },
+      expand: () => { tone(392, 392, 0.09, "triangle", 0.07, 0); tone(523, 523, 0.11, "triangle", 0.08, 0.07); tone(659, 659, 0.15, "sine", 0.08, 0.14); },
+      buffReady: () => { tone(523, 523, 0.08, "sine", 0.07, 0); tone(659, 659, 0.09, "sine", 0.07, 0.06); tone(784, 784, 0.14, "sine", 0.08, 0.12); },
+      shieldBreak: () => { tone(620, 180, 0.24, "sawtooth", 0.09); tone(920, 310, 0.18, "triangle", 0.07, 0.03); },
+      gameOver: () => { tone(311, 293, 0.18, "triangle", 0.09, 0); tone(277, 246, 0.22, "triangle", 0.09, 0.15); tone(220, 146, 0.35, "sawtooth", 0.07, 0.32); }
+    };
+  })();
+
+  let lang = DEFAULT_LANG;
+  let currentMode = "endless";
+  let state = null;
+  let lastFrameTs = 0;
+  let rafId = null;
+  let lastClickMs = 0;
+  let fxSqClasses = new Map(); // sqKey -> { cls, expires }
+  let hopHighlight = false;
+  let transientAlert = null; // { kind, text, expires }
+
+  let store = { bestEndless: 0, bestTight: 0, bestDaily: {}, sound: true };
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      store = Object.assign(store, p);
+      if (!store.bestDaily) store.bestDaily = {};
+    }
+  } catch (_) {}
+  SoundFX.setEnabled(store.sound !== false);
+
+  function saveStore() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (_) {}
+  }
+
+  function $(id) { return document.getElementById(id); }
+  function t() { return I18N[lang] || I18N.en; }
+
+  function todayStr() {
+    const d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+
+  function fmtTime(sec) {
+    const s = Math.max(0, Math.floor(sec));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
+  }
+
+  function getModeBest() {
+    if (currentMode === "tight") return store.bestTight || 0;
+    if (currentMode === "daily") return (store.bestDaily && store.bestDaily[todayStr()]) || 0;
+    return store.bestEndless || 0;
+  }
+
+  function recordBest(score) {
+    if (currentMode === "tight") {
+      if (score > (store.bestTight || 0)) { store.bestTight = score; saveStore(); }
+    } else if (currentMode === "daily") {
+      const ds = todayStr();
+      if (score > ((store.bestDaily && store.bestDaily[ds]) || 0)) {
+        store.bestDaily[ds] = score;
+        saveStore();
+      }
+    } else {
+      if (score > (store.bestEndless || 0)) { store.bestEndless = score; saveStore(); }
+    }
+  }
+
+  function makeSeedForMode(mode) {
+    if (mode === "daily") return E.getDailySeed(todayStr());
+    const n = Math.floor(Math.random() * 89999) + 10000;
+    return "CALF-LKS-" + (mode === "tight" ? "TGT" : "END") + "-" + n;
+  }
+
+  function makeDisplaySeed(mode, seed) {
+    if (mode === "daily") return "#DAILY-" + todayStr().replace(/-/g, "");
+    const parts = seed.split("-");
+    return "#" + (mode === "tight" ? "TGT-" : "END-") + parts[parts.length - 1];
+  }
+
+  function initRun(mode, autoStart) {
+    currentMode = mode || currentMode;
+    const seed = makeSeedForMode(currentMode);
+    state = E.createInitialState(currentMode, seed);
+    state.displaySeed = makeDisplaySeed(currentMode, seed);
+    if (autoStart) state.phase = "playing";
+    fxSqClasses.clear();
+    transientAlert = null;
+    hopHighlight = false;
+    clearFxLayer();
+    updateFeedbackDefault();
+    renderAll();
+  }
+
+  function clearFxLayer() {
+    const layer = $("lks-fx-layer");
+    if (layer) layer.innerHTML = "";
+    const ksvg = $("lks-kill-svg");
+    if (ksvg) ksvg.innerHTML = "";
+  }
+
+  function spawnFloatingText(c, r, text, isMajor) {
+    const layer = $("lks-fx-layer");
+    if (!layer || !state) return;
+    const el = document.createElement("div");
+    el.className = "lks-float-txt" + (isMajor ? " major" : "");
+    el.textContent = text;
+    const leftPct = ((c + 0.5) / state.boardWidthCols) * 100;
+    const topPct = ((r + 0.5) / E.ROWS) * 100;
+    el.style.left = leftPct + "%";
+    el.style.top = topPct + "%";
+    layer.appendChild(el);
+    setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 950);
+  }
+
+  function markSquareFx(c, r, cls, durationMs) {
+    fxSqClasses.set(E.sqKey(c, r), { cls, expires: Date.now() + (durationMs || 420) });
+  }
+
+  function triggerBoardShake() {
+    const b = $("lks-board");
+    if (!b) return;
+    b.classList.remove("shake");
+    void b.offsetWidth;
+    b.classList.add("shake");
+  }
+
+  function processEvents() {
+    if (!state || !state.events.length) return;
+    const evs = state.events.splice(0, state.events.length);
+    const tx = t();
+
+    for (let i = 0; i < evs.length; i++) {
+      const ev = evs[i];
+      if (ev.type === "move") {
+        hopHighlight = true;
+        SoundFX.move();
+      } else if (ev.type === "capture") {
+        hopHighlight = true;
+        SoundFX.capture(ev.combo);
+        let label = "+" + ev.pts;
+        if (ev.special === "chrono") label += " CHRONO";
+        if (ev.special === "shockwave") label += " SHOCKWAVE";
+        if (ev.special === "queen") label += " +SHIELD +COL";
+        spawnFloatingText(ev.c, ev.r, label, ev.special !== "");
+      } else if (ev.type === "shockwave") {
+        for (let cc = state.activeMin; cc <= state.activeMax; cc++) markSquareFx(cc, ev.r, "fx-shock", 420);
+        for (let rr = 0; rr < E.ROWS; rr++) markSquareFx(ev.c, rr, "fx-shock", 420);
+      } else if (ev.type === "spawn_stomp") {
+        SoundFX.capture(1);
+        spawnFloatingText(ev.c, ev.r, "+" + ev.pts + " STOMP", false);
+      } else if (ev.type === "beat") {
+        SoundFX.beat(state.chronoTimer > 0);
+      } else if (ev.type === "collapse_warn") {
+        SoundFX.warn();
+      } else if (ev.type === "collapse_seal") {
+        SoundFX.seal();
+        triggerBoardShake();
+        transientAlert = { kind: "warn", text: tx.alertSealed(E.FILES[ev.col]), expires: Date.now() + 2200 };
+      } else if (ev.type === "arena_expand") {
+        SoundFX.expand();
+        if (ev.col >= 0) {
+          for (let rr = 0; rr < E.ROWS; rr++) markSquareFx(ev.col, rr, "fx-reclaim", 560);
+        }
+        transientAlert = { kind: "good", text: tx.alertExpanded(ev.width), expires: Date.now() + 2200 };
+      } else if (ev.type === "buff_ready") {
+        SoundFX.buffReady();
+      } else if (ev.type === "buff_applied") {
+        SoundFX.expand();
+        if (ev.buffId === "purge" && ev.cols) {
+          for (let ci = 0; ci < ev.cols.length; ci++) {
+            for (let rr = 0; rr < E.ROWS; rr++) markSquareFx(ev.cols[ci], rr, "fx-purge", 450);
+          }
+          if (ev.purged > 0) spawnFloatingText(state.knight.c, state.knight.r, "PURGED " + ev.purged, true);
+        }
+      } else if (ev.type === "shield_break") {
+        SoundFX.shieldBreak();
+        triggerBoardShake();
+        spawnFloatingText(ev.c, ev.r, "SHIELD SAVED!", true);
+        setFeedback("warn", tx.fbShieldTitle, tx.fbShieldSub);
+      } else if (ev.type === "gameover") {
+        SoundFX.gameOver();
+        triggerBoardShake();
+        recordBest(state.score);
+        if (state.killCam && state.killCam.type === "enemy" && state.killCam.attacker) {
+          const a = state.killCam.attacker;
+          setFeedback(
+            "err",
+            tx.fbGameOverEnemy(tx.pieces[a.type] || "Enemy", E.sqName(a.c, a.r)),
+            tx.fbGameOverSub(state.score, fmtTime(state.elapsedSec))
+          );
+        } else if (state.killCam && state.killCam.type === "collapse") {
+          setFeedback(
+            "err",
+            tx.fbGameOverCollapse(E.FILES[state.killCam.col] || "?"),
+            tx.fbGameOverSub(state.score, fmtTime(state.elapsedSec))
+          );
+        }
+      }
+    }
+    recordBest(state.score);
+  }
+
+  function setFeedback(kind, title, sub) {
+    const el = $("lks-feedback");
+    if (!el) return;
+    el.className = "lks-feedback" + (kind ? " " + kind : "");
+    el.innerHTML = '<div class="lks-feedback-title">' + escapeHtml(title) + '</div>'
+      + '<div class="lks-feedback-sub">' + escapeHtml(sub) + '</div>';
+  }
+
+  function updateFeedbackDefault() {
+    const tx = t();
+    if (!state) return;
+    if (state.phase === "ready") {
+      setFeedback("", tx.fbReadyTitle, tx.fbReadySub);
+    } else if (state.phase === "paused") {
+      setFeedback("warn", tx.fbPausedTitle, tx.fbPausedSub);
+    } else if (state.phase === "playing" || state.phase === "buff") {
+      setFeedback("ok", tx.fbPlayingTitle(state.mode), tx.fbPlayingSub);
+    }
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function renderKillCamSvg() {
+    const svg = $("lks-kill-svg");
+    if (!svg || !state) return;
+    if (state.phase !== "gameover" || !state.killCam || state.killCam.type !== "enemy" || !state.killCam.attacker) {
+      svg.innerHTML = "";
+      return;
+    }
+    const a = state.killCam.attacker;
+    const cols = state.boardWidthCols;
+    const x1 = ((a.c + 0.5) / cols) * 100;
+    const y1 = ((a.r + 0.5) / E.ROWS) * 100;
+    const x2 = ((state.killCam.knightC + 0.5) / cols) * 100;
+    const y2 = ((state.killCam.knightR + 0.5) / E.ROWS) * 100;
+    svg.setAttribute("viewBox", "0 0 100 100");
+    svg.setAttribute("preserveAspectRatio", "none");
+    svg.innerHTML =
+      '<defs><marker id="lks-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse">'
+      + '<path d="M 0 1 L 10 5 L 0 9 z" fill="#ffca28" stroke="#8e0000" stroke-width="0.9"/></marker></defs>'
+      + '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="#8e0000" stroke-width="2.6" stroke-linecap="round"/>'
+      + '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="#ffca28" stroke-width="1.4" stroke-linecap="round" marker-end="url(#lks-arrow)"/>';
+  }
+
+  function renderBoard() {
+    const boardEl = $("lks-board");
+    const frameEl = $("lks-board-frame");
+    if (!boardEl || !state) return;
+
+    const cols = state.boardWidthCols;
+    if (frameEl) {
+      frameEl.className = "lks-board-frame cols-" + cols;
+    }
+    boardEl.style.gridTemplateColumns = "repeat(" + cols + ", 1fr)";
+    boardEl.style.aspectRatio = cols + " / " + E.ROWS;
+
+    const legalMoves = (state.phase === "ready" || state.phase === "playing") ? E.getLegalPlayerMoves(state) : [];
+    const legalMap = new Map();
+    for (let i = 0; i < legalMoves.length; i++) {
+      legalMap.set(E.sqKey(legalMoves[i].c, legalMoves[i].r), legalMoves[i]);
+    }
+    const enemyMap = new Map();
+    for (let i = 0; i < state.enemies.length; i++) {
+      enemyMap.set(E.sqKey(state.enemies[i].c, state.enemies[i].r), state.enemies[i]);
+    }
+    const pendingMap = new Map();
+    for (let i = 0; i < state.pendingSpawns.length; i++) {
+      pendingMap.set(E.sqKey(state.pendingSpawns[i].c, state.pendingSpawns[i].r), state.pendingSpawns[i]);
+    }
+
+    const now = Date.now();
+    const frag = document.createDocumentFragment();
+
+    for (let r = 0; r < E.ROWS; r++) {
+      for (let c = 0; c < cols; c++) {
+        const k = E.sqKey(c, r);
+        const sq = document.createElement("div");
+        const isLight = (c + r) % 2 === 0;
+        const isSealed = c < state.activeMin || c > state.activeMax;
+        const isCollapsing = !isSealed && state.collapseWarning && state.collapseWarning.col === c;
+        const isDanger = !isSealed && state.threatMap.has(k);
+        const isHero = state.knight.c === c && state.knight.r === r;
+        const moveInfo = legalMap.get(k);
+
+        let cls = "lks-sq " + (isLight ? "light" : "dark");
+        if (isSealed) cls += " sealed";
+        if (isDanger) cls += " danger";
+        if (isCollapsing) cls += " collapsing";
+        if (state.lastFrom && state.lastFrom.c === c && state.lastFrom.r === r && !isHero) cls += " last-from";
+        if (isHero) {
+          cls += " hero-sq";
+          if (state.queenMovesLeft > 0) cls += " queen-form";
+        }
+        if (moveInfo) {
+          cls += " legal-move " + (moveInfo.safe ? (moveInfo.capture ? "legal-capture" : "legal-safe") : "legal-danger");
+        }
+
+        const fx = fxSqClasses.get(k);
+        if (fx && fx.expires > now) {
+          cls += " " + fx.cls;
+        } else if (fx) {
+          fxSqClasses.delete(k);
+        }
+
+        if (state.phase === "gameover" && state.killCam) {
+          if (state.killCam.knightC === c && state.killCam.knightR === r) cls += " kill-victim";
+          if (state.killCam.type === "enemy" && state.killCam.attacker && state.killCam.attacker.c === c && state.killCam.attacker.r === r) {
+            cls += " kill-attacker";
+          }
+          if (state.killCam.type === "collapse" && state.killCam.col === c) {
+            cls += " kill-attacker";
+          }
+        }
+
+        sq.className = cls;
+        sq.dataset.c = String(c);
+        sq.dataset.r = String(r);
+
+        if (c === 0) {
+          const cr = document.createElement("span");
+          cr.className = "lks-coord-r";
+          cr.textContent = String(E.ROWS - r);
+          sq.appendChild(cr);
+        }
+        if (r === E.ROWS - 1) {
+          const cf = document.createElement("span");
+          cf.className = "lks-coord-f";
+          cf.textContent = E.FILES[c];
+          sq.appendChild(cf);
+        }
+
+        if (isSealed) {
+          if (r === 0) {
+            const st = document.createElement("span");
+            st.className = "lks-sealed-tag";
+            st.textContent = "SEAL";
+            sq.appendChild(st);
+          }
+          frag.appendChild(sq);
+          continue;
+        }
+
+        if (isCollapsing && r === 0) {
+          const cb = document.createElement("span");
+          cb.className = "lks-collapse-badge";
+          cb.textContent = "T-" + state.collapseWarning.beatsLeft;
+          sq.appendChild(cb);
+        }
+
+        // Render pending spawn ghost
+        const sp = pendingMap.get(k);
+        if (sp && !enemyMap.has(k) && !isHero) {
+          const wrap = document.createElement("div");
+          wrap.className = "lks-piece-svg spawn-ghost";
+          wrap.innerHTML = PIECE_SVGS[sp.type] || "";
+          sq.appendChild(wrap);
+          const sb = document.createElement("span");
+          sb.className = "lks-spawn-badge" + (sp.beatsLeft <= 1 ? " imminent" : "");
+          sb.textContent = "IN " + sp.beatsLeft;
+          sq.appendChild(sb);
+        }
+
+        // Render active enemy
+        const en = enemyMap.get(k);
+        if (en) {
+          const wrap = document.createElement("div");
+          wrap.className = "lks-piece-svg";
+          wrap.innerHTML = PIECE_SVGS[en.type] || "";
+          sq.appendChild(wrap);
+          if (en.type !== "p") {
+            const cd = document.createElement("span");
+            cd.className = "lks-enemy-cd";
+            cd.textContent = String(en.cd);
+            sq.appendChild(cd);
+          }
+        }
+
+        // Render Hero (White Knight or Queen Form)
+        if (isHero) {
+          const wrap = document.createElement("div");
+          wrap.className = "lks-piece-svg" + (hopHighlight ? " hero-hop" : "");
+          wrap.innerHTML = PIECE_SVGS[state.queenMovesLeft > 0 ? "Q" : "N"];
+          sq.appendChild(wrap);
+        }
+
+        // Render Legal Move Dot / Capture Ring
+        if (moveInfo) {
+          if (moveInfo.capture) {
+            const ring = document.createElement("div");
+            ring.className = "lks-capture-ring" + (moveInfo.safe ? "" : " danger-ring");
+            sq.appendChild(ring);
+          } else {
+            const dot = document.createElement("div");
+            dot.className = "lks-move-dot" + (moveInfo.safe ? "" : " danger-dot");
+            sq.appendChild(dot);
+          }
+        }
+
+        frag.appendChild(sq);
+      }
+    }
+
+    boardEl.innerHTML = "";
+    boardEl.appendChild(frag);
+    hopHighlight = false;
+    renderKillCamSvg();
+  }
+
+  function renderHudAndBars() {
+    if (!state) return;
+    const tx = t();
+
+    // Update top/sidebar stats
+    const setTxt = (id, v) => { const el = $(id); if (el) el.textContent = v; };
+    setTxt("lks-val-score", state.score.toLocaleString());
+    setTxt("lks-val-best", Math.max(state.score, getModeBest()).toLocaleString());
+    setTxt("lks-val-time", fmtTime(state.elapsedSec));
+    setTxt("lks-val-captures", String(state.captures));
+    setTxt("lks-val-combo", state.combo > 0 ? ("x" + state.combo) : "x1");
+    setTxt("lks-pill-seed", state.displaySeed || "");
+
+    const w = E.activeWidth(state);
+    setTxt("lks-pill-arena", tx.lblArena + ": " + w + "x8");
+
+    // Shields pips
+    const shEl = $("lks-shields-pips");
+    if (shEl) {
+      let html = "";
+      for (let i = 0; i < E.MAX_SHIELDS; i++) {
+        html += '<span class="lks-shield-pip' + (i < state.shields ? ' active' : '') + '">' + ICON_SVGS.shield + '</span>';
+      }
+      shEl.innerHTML = html;
+    }
+
+    // Active status pills (Queen form / Chrono)
+    const qPill = $("lks-pill-queen");
+    if (qPill) {
+      if (state.queenMovesLeft > 0) {
+        qPill.style.display = "inline-flex";
+        qPill.textContent = (lang === "es" ? "Dama: " : "Queen: ") + state.queenMovesLeft;
+      } else {
+        qPill.style.display = "none";
+      }
+    }
+    const cPill = $("lks-pill-chrono");
+    if (cPill) {
+      if (state.chronoTimer > 0) {
+        cPill.style.display = "inline-flex";
+        cPill.textContent = "Chrono " + state.chronoTimer.toFixed(1) + "s";
+      } else {
+        cPill.style.display = "none";
+      }
+    }
+
+    // Beat tempo readout & bar
+    const beatDur = E.effectiveBeatSec(state);
+    setTxt("lks-beat-tempo", beatDur.toFixed(2) + "s / beat");
+    const beatFill = $("lks-beat-fill");
+    const beatTrack = $("lks-beat-track");
+    const heroInDanger = state.threatMap.has(E.sqKey(state.knight.c, state.knight.r));
+    if (beatFill) {
+      beatFill.style.width = (Math.min(1, Math.max(0, state.beatProgress)) * 100).toFixed(1) + "%";
+    }
+    if (beatTrack) {
+      beatTrack.className = "lks-beat-track" + (heroInDanger ? " in-danger" : (state.chronoTimer > 0 ? " chrono" : ""));
+    }
+
+    // Alert Banner priority: Danger > Collapse Warning > Transient > Queen Form > Chrono > Ready/Safe
+    const banner = $("lks-alert-banner");
+    if (banner) {
+      const now = Date.now();
+      if (state.phase === "ready") {
+        banner.className = "lks-alert-banner";
+        banner.textContent = tx.alertReady;
+      } else if (heroInDanger && state.phase === "playing") {
+        banner.className = "lks-alert-banner danger";
+        banner.textContent = tx.alertDanger;
+      } else if (state.collapseWarning) {
+        banner.className = "lks-alert-banner warn";
+        banner.textContent = tx.alertCollapseWarn(E.FILES[state.collapseWarning.col], state.collapseWarning.beatsLeft);
+      } else if (transientAlert && transientAlert.expires > now) {
+        banner.className = "lks-alert-banner " + transientAlert.kind;
+        banner.textContent = transientAlert.text;
+      } else if (state.queenMovesLeft > 0) {
+        banner.className = "lks-alert-banner good";
+        banner.textContent = tx.alertQueenForm(state.queenMovesLeft);
+      } else if (state.chronoTimer > 0) {
+        banner.className = "lks-alert-banner chrono";
+        banner.textContent = tx.alertChrono(state.chronoTimer);
+      } else {
+        banner.className = "lks-alert-banner";
+        banner.textContent = tx.alertSafe(w, state.collapseTimer);
+      }
+    }
+
+    // Buff Charge Meter
+    setTxt("lks-meter-count", tx.lblBuffProgress(Math.min(E.BUFF_THRESHOLD, state.buffCharge), E.BUFF_THRESHOLD));
+    const pipsEl = $("lks-meter-pips");
+    if (pipsEl) {
+      let ph = "";
+      for (let i = 0; i < E.BUFF_THRESHOLD; i++) {
+        ph += '<div class="lks-meter-pip' + (i < state.buffCharge ? ' filled' : '') + '"></div>';
+      }
+      pipsEl.innerHTML = ph;
+    }
+
+    // Buttons & Game Over Summary
+    const btnMain = $("lks-btn-toggle");
+    if (btnMain) {
+      if (state.phase === "ready") {
+        btnMain.textContent = tx.btnStart;
+        btnMain.disabled = false;
+      } else if (state.phase === "playing") {
+        btnMain.textContent = tx.btnPause;
+        btnMain.disabled = false;
+      } else if (state.phase === "paused") {
+        btnMain.textContent = tx.btnResume;
+        btnMain.disabled = false;
+      } else {
+        btnMain.textContent = tx.btnPause;
+        btnMain.disabled = true;
+      }
+    }
+
+    const sumGrid = $("lks-summary-grid");
+    const copyWrap = $("lks-copy-wrap");
+    if (sumGrid) {
+      if (state.phase === "gameover") {
+        sumGrid.classList.add("show");
+        setTxt("lks-sum-score", state.score.toLocaleString());
+        setTxt("lks-sum-time", fmtTime(state.elapsedSec));
+        setTxt("lks-sum-caps", String(state.captures));
+        setTxt("lks-sum-width", state.minWidthSeen + "-" + state.maxWidthSeen + " cols");
+      } else {
+        sumGrid.classList.remove("show");
+      }
+    }
+    if (copyWrap) {
+      if (state.phase === "gameover" && state.mode === "daily") {
+        copyWrap.classList.add("show");
+      } else {
+        copyWrap.classList.remove("show");
+      }
+    }
+  }
+
+  function renderBuffModal() {
+    const ov = $("lks-buff-overlay");
+    const grid = $("lks-buff-grid");
+    if (!ov || !grid || !state) return;
+
+    if (state.phase !== "buff") {
+      ov.classList.remove("open");
+      return;
+    }
+    const tx = t();
+    const setTxt = (id, v) => { const el = $(id); if (el) el.textContent = v; };
+    setTxt("lks-buff-kicker", tx.buffKicker);
+    setTxt("lks-buff-title", tx.buffTitle);
+    setTxt("lks-buff-sub", tx.buffSub);
+
+    let html = "";
+    for (let i = 0; i < state.buffChoices.length; i++) {
+      const bid = state.buffChoices[i];
+      const info = tx.buffs[bid];
+      html += '<button type="button" class="lks-buff-card" data-buff-id="' + bid + '">'
+        + '<div class="lks-buff-card-top">'
+        + '<span class="lks-buff-ico">' + (ICON_SVGS[bid] || "") + '</span>'
+        + '<span class="lks-buff-key">' + (i + 1) + '</span>'
+        + '</div>'
+        + '<div class="lks-buff-name">' + escapeHtml(info.name) + '</div>'
+        + '<div class="lks-buff-desc">' + escapeHtml(info.desc) + '</div>'
+        + '</button>';
+    }
+    grid.innerHTML = html;
+    ov.classList.add("open");
+  }
+
+  function renderStaticTexts() {
+    const tx = t();
+    const setTxt = (id, v) => { const el = $(id); if (el) el.textContent = v; };
+
+    setTxt("lks-brand-kicker", tx.brandKicker);
+    setTxt("lks-brand-title", tx.brandTitle);
+    setTxt("lks-brand-sub", tx.brandSub);
+    setTxt("lks-lbl-score", tx.lblScore);
+    setTxt("lks-lbl-best", tx.lblBest);
+    setTxt("lks-lbl-time", tx.lblTime);
+    setTxt("lks-lbl-captures", tx.lblCaptures);
+    setTxt("lks-lbl-combo", tx.lblCombo);
+    setTxt("lks-lbl-beat", tx.lblBeat);
+    setTxt("lks-lbl-shields", tx.lblShields);
+    setTxt("lks-lbl-meter", tx.lblBuffMeter);
+    setTxt("lks-btn-restart", tx.btnRestart);
+    setTxt("lks-btn-copy-daily", tx.btnCopyDaily);
+    setTxt("lks-roster-heading", tx.rosterHeading);
+    setTxt("lks-rules-heading", tx.rulesHeading);
+    setTxt("lks-foot-left", tx.footLeft);
+    setTxt("lks-foot-right", tx.footRight);
+    setTxt("lks-sum-lbl-score", tx.sumScore);
+    setTxt("lks-sum-lbl-time", tx.sumTime);
+    setTxt("lks-sum-lbl-caps", tx.sumCaps);
+    setTxt("lks-sum-lbl-width", tx.sumWidth);
+
+    const linkMore = $("lks-link-more");
+    if (linkMore) { linkMore.textContent = tx.linkMore; linkMore.href = tx.linkMoreUrl; }
+    const linkStarter = $("lks-link-starter");
+    if (linkStarter) linkStarter.textContent = tx.linkStarter;
+
+    // Mode buttons
+    document.querySelectorAll("[data-lks-mode]").forEach(btn => {
+      const m = btn.getAttribute("data-lks-mode");
+      if (m === "endless") btn.textContent = tx.modeEndless;
+      else if (m === "tight") btn.textContent = tx.modeTight;
+      else if (m === "daily") btn.textContent = tx.modeDaily;
+      btn.classList.toggle("active", m === currentMode);
+    });
+
+    // Language buttons
+    document.querySelectorAll("[data-lks-lang]").forEach(btn => {
+      btn.classList.toggle("active", btn.getAttribute("data-lks-lang") === lang);
+    });
+
+    // Sound button
+    const sBtn = $("lks-btn-sound");
+    if (sBtn) {
+      const on = SoundFX.isEnabled();
+      sBtn.classList.toggle("muted", !on);
+      sBtn.innerHTML = (on ? ICON_SVGS.soundOn : ICON_SVGS.soundOff) + "<span>" + (on ? tx.soundOn : tx.soundOff) + "</span>";
+    }
+
+    // Roster list
+    const rosterEl = $("lks-roster-list");
+    if (rosterEl) {
+      rosterEl.innerHTML = tx.roster.map(item =>
+        '<div class="lks-roster-row">'
+        + '<div class="lks-roster-ico">' + PIECE_SVGS[item.p] + '</div>'
+        + '<div class="lks-roster-info">'
+        + '<div class="lks-roster-name"><span>' + escapeHtml(item.name) + '</span><span class="lks-roster-time">' + escapeHtml(item.time) + '</span></div>'
+        + '<div class="lks-roster-desc">' + escapeHtml(item.desc) + '</div>'
+        + '</div></div>'
+      ).join("");
+    }
+
+    // Rules list
+    const rulesEl = $("lks-rules-list");
+    if (rulesEl) {
+      rulesEl.innerHTML = tx.rules.map(r => "<li>" + escapeHtml(r) + "</li>").join("");
+    }
+  }
+
+  function renderAll() {
+    renderStaticTexts();
+    renderBoard();
+    renderHudAndBars();
+    renderBuffModal();
+  }
+
+  function handleBoardClick(ev) {
+    const sq = ev.target.closest(".lks-sq");
+    if (!sq || !state) return;
+    if (state.phase !== "ready" && state.phase !== "playing") return;
+    const now = Date.now();
+    if (now - lastClickMs < 55) return;
+    lastClickMs = now;
+
+    const c = parseInt(sq.dataset.c, 10);
+    const r = parseInt(sq.dataset.r, 10);
+    const wasReady = state.phase === "ready";
+    const res = E.playerMove(state, c, r);
+    if (res.ok) {
+      if (wasReady) updateFeedbackDefault();
+      processEvents();
+      renderBoard();
+      renderHudAndBars();
+      renderBuffModal();
+    }
+  }
+
+  function handlePickBuff(buffId) {
+    if (!state || state.phase !== "buff") return;
+    if (E.applyBuff(state, buffId)) {
+      processEvents();
+      updateFeedbackDefault();
+      renderBoard();
+      renderHudAndBars();
+      renderBuffModal();
+    }
+  }
+
+  function togglePauseOrStart() {
+    if (!state) return;
+    if (state.phase === "ready") {
+      state.phase = "playing";
+      updateFeedbackDefault();
+      renderAll();
+    } else if (state.phase === "playing") {
+      state.phase = "paused";
+      updateFeedbackDefault();
+      renderHudAndBars();
+    } else if (state.phase === "paused") {
+      state.phase = "playing";
+      lastFrameTs = performance.now();
+      updateFeedbackDefault();
+      renderHudAndBars();
+    }
+  }
+
+  function copyDailyResult() {
+    if (!state) return;
+    const tx = t();
+    const txt = tx.dailyCopyText(
+      todayStr(),
+      fmtTime(state.elapsedSec),
+      state.score,
+      state.captures,
+      state.peakCombo,
+      state.minWidthSeen,
+      state.maxWidthSeen
+    );
+    const btn = $("lks-btn-copy-daily");
+    const done = () => {
+      if (btn) {
+        btn.textContent = tx.copied;
+        setTimeout(() => { btn.textContent = t().btnCopyDaily; }, 1800);
+      }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(done).catch(() => fallbackCopy(txt, done));
+    } else {
+      fallbackCopy(txt, done);
+    }
+  }
+
+  function fallbackCopy(txt, cb) {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = txt;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+    } catch (_) {}
+    if (cb) cb();
+  }
+
+  function loop(ts) {
+    if (!lastFrameTs) lastFrameTs = ts;
+    const dt = (ts - lastFrameTs) / 1000;
+    lastFrameTs = ts;
+
+    if (state && state.phase === "playing") {
+      const prevBeat = state.beatCount;
+      const prevWarn = state.collapseWarning ? state.collapseWarning.beatsLeft : -1;
+      const prevPhase = state.phase;
+      E.advanceClock(state, dt);
+      const hadEvents = state.events.length > 0;
+      if (hadEvents) processEvents();
+
+      if (state.beatCount !== prevBeat || prevWarn !== (state.collapseWarning ? state.collapseWarning.beatsLeft : -1) || state.phase !== prevPhase || hadEvents) {
+        renderBoard();
+        renderBuffModal();
+      }
+      renderHudAndBars();
+    }
+    rafId = requestAnimationFrame(loop);
+  }
+
+  function bindEvents() {
+    const boardEl = $("lks-board");
+    if (boardEl) boardEl.addEventListener("pointerdown", handleBoardClick);
+
+    const buffGrid = $("lks-buff-grid");
+    if (buffGrid) {
+      buffGrid.addEventListener("click", (ev) => {
+        const card = ev.target.closest("[data-buff-id]");
+        if (card) handlePickBuff(card.getAttribute("data-buff-id"));
+      });
+    }
+
+    document.querySelectorAll("[data-lks-mode]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const m = btn.getAttribute("data-lks-mode");
+        initRun(m, false);
+      });
+    });
+
+    document.querySelectorAll("[data-lks-lang]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        lang = btn.getAttribute("data-lks-lang");
+        renderAll();
+        updateFeedbackDefault();
+      });
+    });
+
+    const toggleBtn = $("lks-btn-toggle");
+    if (toggleBtn) toggleBtn.addEventListener("click", togglePauseOrStart);
+
+    const restartBtn = $("lks-btn-restart");
+    if (restartBtn) restartBtn.addEventListener("click", () => initRun(currentMode, false));
+
+    const copyBtn = $("lks-btn-copy-daily");
+    if (copyBtn) copyBtn.addEventListener("click", copyDailyResult);
+
+    const soundBtn = $("lks-btn-sound");
+    if (soundBtn) {
+      soundBtn.addEventListener("click", () => {
+        const next = !SoundFX.isEnabled();
+        SoundFX.setEnabled(next);
+        store.sound = next;
+        saveStore();
+        renderStaticTexts();
+        if (next) SoundFX.move();
+      });
+    }
+
+    document.addEventListener("keydown", (ev) => {
+      if (ev.target && (ev.target.tagName === "INPUT" || ev.target.tagName === "TEXTAREA")) return;
+      if (state && state.phase === "buff") {
+        if (ev.key === "1" && state.buffChoices[0]) { ev.preventDefault(); handlePickBuff(state.buffChoices[0]); return; }
+        if (ev.key === "2" && state.buffChoices[1]) { ev.preventDefault(); handlePickBuff(state.buffChoices[1]); return; }
+        if (ev.key === "3" && state.buffChoices[2]) { ev.preventDefault(); handlePickBuff(state.buffChoices[2]); return; }
+      }
+      if (ev.code === "Space") {
+        ev.preventDefault();
+        togglePauseOrStart();
+      } else if (ev.key === "r" || ev.key === "R") {
+        ev.preventDefault();
+        initRun(currentMode, false);
+      }
+    });
+
+    // Auto-pause cleanly when browser tab goes hidden
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && state && state.phase === "playing") {
+        state.phase = "paused";
+        updateFeedbackDefault();
+        renderHudAndBars();
+      }
+    });
+  }
+
+  // Expose live controller for diagnostics/testing
+  window.LoneKnightUI = {
+    getState: () => state,
+    initRun,
+    handlePickBuff,
+    togglePauseOrStart,
+    renderAll
+  };
+
+  bindEvents();
+  initRun("endless", false);
+  rafId = requestAnimationFrame(loop);
+})();
+
+    </script>
+</body>
+</html>
