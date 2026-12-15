@@ -1,0 +1,2969 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arquitecto de Mate y Ahogado — Juego Infinito de Ajedrez Gratis | Editorial CALF</title>
+    <meta name="description" content="Construye Jaques Mate y Ahogados 100% legales desde cero. Generador infinito determinista de retos de ajedrez (Club, Avanzado, Maestro y Reto Diario) gratis y sin registro.">
+    <link rel="canonical" href="https://editorialcalf-alt.github.io/WEB/checkmate-architect.html">
+    <link rel="alternate" hreflang="es" href="https://editorialcalf-alt.github.io/WEB/checkmate-architect.html">
+    <link rel="alternate" hreflang="en" href="https://editorialcalf-alt.github.io/WEB/en/checkmate-architect.html">
+    <link rel="alternate" hreflang="x-default" href="https://editorialcalf-alt.github.io/WEB/en/checkmate-architect.html">
+    <meta property="og:title" content="Arquitecto de Mate y Ahogado — Juego Infinito de Ajedrez | Editorial CALF">
+    <meta property="og:description" content="Coloca tus piezas blancas para construir Jaques Mate y Ahogados 100% legales. Retos infinitos de Club a Maestro más Reto Diario compartible.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://editorialcalf-alt.github.io/WEB/checkmate-architect.html">
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "WebApplication",
+            "name": "Arquitecto de Mate y Ahogado — Editorial CALF",
+            "url": "https://editorialcalf-alt.github.io/WEB/checkmate-architect.html",
+            "description": "Juego infinito determinista de construcción en ajedrez: coloca piezas blancas en casillas vacías para construir Jaques Mate y Ahogados 100% legales en niveles Club, Avanzado, Maestro y Reto Diario.",
+            "applicationCategory": "GameApplication",
+            "operatingSystem": "Any (Web Browser)",
+            "inLanguage": "es",
+            "isAccessibleForFree": true,
+            "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "EUR"
+            },
+            "publisher": {
+                "@type": "Organization",
+                "name": "Editorial CALF",
+                "url": "https://editorialcalf-alt.github.io/WEB/"
+            }
+        },
+        {
+            "@type": "FAQPage",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": "¿Cómo se juega a Arquitecto de Mate y Ahogado?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "El tablero muestra tu Rey blanco y las piezas negras fijas, junto a 2 a 5 piezas blancas en tu mano. Haz clic o arrastra todas tus piezas a casillas vacías para formar un Jaque Mate o un Ahogado 100% legal."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "¿Se aceptan soluciones legales alternativas?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Sí. Un motor completo de reglas de ajedrez verifica tu posición en tiempo real y acepta como victoria cualquier Jaque Mate o Ahogado 100% legal construido con las piezas disponibles."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "¿Cómo funciona el Reto Diario?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "El Reto Diario utiliza la fecha actual como semilla determinista para que todos los jugadores resuelvan exactamente el mismo desafío hoy, con botón para copiar y compartir tu resultado."
+                    }
+                }
+            ]
+        }
+    ]
+}
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/base.css?v=20261213f">
+    <link rel="stylesheet" href="css/juegos.css?v=20261213f">
+    <style>
+.ca-hero {
+    margin-bottom: 1.75rem;
+    padding-bottom: 1.35rem;
+    border-bottom: 1px solid var(--border);
+}
+.ca-kicker {
+    display: inline-block;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 1.8px;
+    font-weight: 700;
+    color: var(--gold-dark);
+    margin-bottom: 0.45rem;
+}
+.ca-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.95rem, 3.5vw, 2.75rem);
+    color: var(--primary);
+    line-height: 1.18;
+    margin-bottom: 0.65rem;
+}
+.ca-lead {
+    font-size: 1.02rem;
+    color: var(--text-light);
+    max-width: 790px;
+}
+.ca-game-section { margin-bottom: 2.8rem; }
+
+.ca-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  border: 1px solid var(--border, #e5e1d8);
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 4px 14px rgba(26, 26, 26, 0.04);
+}
+.ca-seg-group {
+  display: inline-flex;
+  background: var(--cream, #faf8f3);
+  border: 1px solid var(--border, #e5e1d8);
+  border-radius: 8px;
+  padding: 3px;
+  gap: 3px;
+  flex-wrap: wrap;
+}
+.ca-seg-btn {
+  border: none;
+  background: transparent;
+  color: var(--primary, #2a3f35);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.45rem 0.78rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  white-space: nowrap;
+}
+.ca-seg-btn:hover { background: rgba(184, 149, 106, 0.14); }
+.ca-seg-btn.active {
+  background: var(--primary, #2a3f35);
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(42, 63, 53, 0.22);
+}
+.ca-seg-btn.daily-btn.active {
+  background: linear-gradient(135deg, #b8956a, #967244);
+  color: #fff;
+}
+.ca-seg-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+.ca-hud-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+.ca-hud-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: var(--cream, #faf8f3);
+  border: 1px solid var(--border, #e5e1d8);
+  border-radius: 7px;
+  padding: 0.36rem 0.68rem;
+  font-size: 0.78rem;
+  color: var(--text-light, #5d5d5d);
+}
+.ca-hud-chip strong {
+  color: var(--primary, #2a3f35);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.ca-workspace {
+  display: grid;
+  grid-template-columns: minmax(290px, 515px) minmax(265px, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+.ca-card {
+  background: #fff;
+  border: 1px solid var(--border, #e5e1d8);
+  border-radius: 12px;
+  padding: 1.15rem;
+  box-shadow: 0 4px 16px rgba(26, 26, 26, 0.05);
+}
+.ca-board-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.8rem;
+}
+.ca-goal-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: var(--cream, #faf8f3);
+  border: 1px solid var(--border, #e5e1d8);
+  padding: 0.34rem 0.8rem;
+  border-radius: 99px;
+  font-weight: 700;
+  font-size: 0.82rem;
+  color: var(--primary, #2a3f35);
+}
+.ca-goal-pill.mode-stalemate {
+  border-color: rgba(184, 149, 106, 0.65);
+  background: #fbf5ea;
+}
+.ca-badges {
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.ca-badge {
+  font-size: 0.7rem;
+  padding: 0.26rem 0.56rem;
+  border-radius: 4px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.ca-badge-diff { background: var(--primary, #2a3f35); color: #fff; }
+.ca-badge-gold { background: var(--gold, #b8956a); color: #1a1a1a; }
+.ca-badge-id {
+  background: var(--cream, #faf8f3);
+  border: 1px solid var(--border, #e5e1d8);
+  color: var(--text-light, #5d5d5d);
+  font-family: ui-monospace, Consolas, monospace;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.ca-board {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  border: 3px solid #212121;
+  border-radius: 6px;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  position: relative;
+}
+.ca-sq {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: box-shadow 0.12s ease;
+}
+.ca-sq.light { background: #f0d9b5; }
+.ca-sq.dark { background: #b58863; }
+.ca-sq.can-drop:hover {
+  box-shadow: inset 0 0 0 3px rgba(42, 63, 53, 0.55);
+}
+.ca-sq.drag-over {
+  box-shadow: inset 0 0 0 4px #b8956a, inset 0 0 22px rgba(184, 149, 106, 0.55) !important;
+}
+.ca-sq.selected-sq {
+  box-shadow: inset 0 0 0 4px #c59b57, inset 0 0 18px rgba(212, 165, 116, 0.55) !important;
+}
+.ca-sq.placed-sq::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 2px solid rgba(42, 63, 53, 0.55);
+  border-radius: 4px;
+  pointer-events: none;
+  z-index: 1;
+}
+.ca-sq.hint-sq {
+  box-shadow: inset 0 0 0 4px #2e7d32, inset 0 0 26px rgba(46, 125, 50, 0.55) !important;
+}
+.ca-sq.ref-from {
+  box-shadow: inset 0 0 0 4px #e68a00, inset 0 0 26px rgba(230, 138, 0, 0.55) !important;
+}
+.ca-sq.ref-to {
+  box-shadow: inset 0 0 0 4px #c62828, inset 0 0 28px rgba(198, 40, 40, 0.65) !important;
+}
+.ca-sq.win-king {
+  box-shadow: inset 0 0 0 4px #2e7d32, inset 0 0 30px rgba(46, 125, 50, 0.72) !important;
+}
+.ca-coord-f, .ca-coord-r {
+  position: absolute;
+  font-size: 0.62rem;
+  font-weight: 700;
+  pointer-events: none;
+  opacity: 0.78;
+  z-index: 3;
+}
+.ca-sq.light .ca-coord-f, .ca-sq.light .ca-coord-r { color: #8c6239; }
+.ca-sq.dark .ca-coord-f, .ca-sq.dark .ca-coord-r { color: #f5e6cc; }
+.ca-coord-r { top: 2px; left: 3px; }
+.ca-coord-f { bottom: 1px; right: 3px; }
+
+.ca-piece {
+  width: 88%;
+  height: 88%;
+  pointer-events: none;
+  z-index: 2;
+  transition: transform 0.12s ease;
+}
+.ca-piece svg { width: 100%; height: 100%; display: block; }
+.ca-sq.placed-sq { cursor: grab; }
+.ca-sq.placed-sq:active { cursor: grabbing; }
+.ca-sq.fixed-sq { cursor: default; }
+
+.ca-placed-dot {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #2a3f35;
+  border: 1.5px solid #faf8f3;
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* --- PIECE HAND TRAY --- */
+.ca-tray-wrap {
+  margin-top: 0.9rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border, #e5e1d8);
+}
+.ca-tray-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.55rem;
+  font-size: 0.8rem;
+  color: var(--text-light, #5d5d5d);
+}
+.ca-tray-head strong { color: var(--primary, #2a3f35); }
+.ca-tray {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  min-height: 74px;
+  padding: 0.5rem;
+  background: var(--cream, #faf8f3);
+  border: 1.5px dashed var(--border, #d8d2c5);
+  border-radius: 10px;
+  touch-action: none;
+}
+.ca-hand-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 70px;
+  padding: 0.4rem 0.3rem 0.35rem;
+  background: #fff;
+  border: 2px solid var(--border, #e5e1d8);
+  border-radius: 9px;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  transition: all 0.14s ease;
+}
+.ca-hand-slot:hover {
+  border-color: var(--gold, #b8956a);
+  transform: translateY(-1px);
+}
+.ca-hand-slot.selected {
+  border-color: var(--primary, #2a3f35);
+  background: #f3efe6;
+  box-shadow: 0 0 0 3px rgba(184, 149, 106, 0.38);
+}
+.ca-hand-slot.placed {
+  background: rgba(42, 63, 53, 0.06);
+  border-style: solid;
+  border-color: rgba(42, 63, 53, 0.25);
+  opacity: 0.72;
+  cursor: pointer;
+}
+.ca-hand-slot.placed:hover { opacity: 1; border-color: var(--gold, #b8956a); }
+.ca-hand-svg { width: 40px; height: 40px; pointer-events: none; }
+.ca-hand-svg svg { width: 100%; height: 100%; display: block; }
+.ca-hand-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--primary, #2a3f35);
+  margin-top: 2px;
+  line-height: 1.1;
+  text-align: center;
+}
+.ca-hand-sub {
+  font-size: 0.64rem;
+  color: var(--text-light, #666);
+  font-family: ui-monospace, Consolas, monospace;
+}
+
+/* --- FLOATING DRAG GHOST --- */
+.ca-drag-ghost {
+  position: fixed;
+  width: 58px;
+  height: 58px;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%) scale(1.12);
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.28));
+  display: none;
+}
+.ca-drag-ghost svg { width: 100%; height: 100%; display: block; }
+
+/* --- SIDE PANEL --- */
+.ca-side { display: flex; flex-direction: column; gap: 1.05rem; }
+.ca-feedback {
+  padding: 0.95rem 1.05rem;
+  border-radius: 10px;
+  background: var(--cream, #faf8f3);
+  border: 1px solid var(--border, #e5e1d8);
+  color: var(--primary, #2a3f35);
+  min-height: 82px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.28rem;
+}
+.ca-feedback-title { font-weight: 800; font-size: 0.95rem; line-height: 1.3; }
+.ca-feedback-sub { font-weight: 400; font-size: 0.84rem; line-height: 1.45; color: inherit; opacity: 0.92; }
+.ca-feedback.ok { background: #edf7ed; border-color: rgba(46, 125, 50, 0.4); color: #1f5e24; }
+.ca-feedback.err { background: #fdecea; border-color: rgba(198, 40, 40, 0.4); color: #a31f1f; }
+.ca-feedback.warn { background: #fff8e1; border-color: rgba(212, 148, 26, 0.48); color: #7c5200; }
+
+.ca-win-extras {
+  display: none;
+  margin-top: 0.7rem;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.ca-win-extras.visible { display: flex; }
+
+.ca-btn-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+  margin-top: 0.9rem;
+}
+.ca-btn {
+  padding: 0.7rem 0.8rem;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1.5px solid var(--border, #e5e1d8);
+  background: #fff;
+  color: var(--primary, #2a3f35);
+  transition: all 0.15s ease;
+  text-align: center;
+}
+.ca-btn:hover:not(:disabled) {
+  border-color: var(--gold, #b8956a);
+  background: rgba(184, 149, 106, 0.09);
+}
+.ca-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.ca-btn-primary {
+  background: linear-gradient(135deg, #b8956a, #9e7a4c);
+  color: #fff;
+  border-color: transparent;
+}
+.ca-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.06);
+  background: linear-gradient(135deg, #b8956a, #9e7a4c);
+  border-color: transparent;
+}
+.ca-btn-dark {
+  background: var(--primary, #2a3f35);
+  color: #fff;
+  border-color: var(--primary, #2a3f35);
+}
+.ca-btn-dark:hover:not(:disabled) {
+  background: var(--primary-dark, #1d2b24);
+  border-color: var(--primary-dark, #1d2b24);
+}
+.ca-btn-full { grid-column: 1 / -1; }
+
+.ca-rules-card h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  color: var(--primary, #2a3f35);
+  font-size: 1.05rem;
+  margin-bottom: 0.5rem;
+}
+.ca-rules-card ul {
+  padding-left: 1.15rem;
+  font-size: 0.84rem;
+  color: var(--text-light, #5d5d5d);
+  line-height: 1.62;
+}
+.ca-rules-card li + li { margin-top: 0.3rem; }
+
+.ca-meta-foot {
+  margin-top: 0.75rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border, #e5e1d8);
+  font-size: 0.76rem;
+  color: var(--text-light, #666);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.ca-inline-lang {
+  display: inline-flex;
+  gap: 2px;
+  background: var(--cream, #faf8f3);
+  border: 1px solid var(--border, #e5e1d8);
+  border-radius: 6px;
+  padding: 2px;
+}
+.ca-inline-lang button {
+  border: none;
+  background: transparent;
+  color: var(--primary, #2a3f35);
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.ca-inline-lang button.active {
+  background: var(--primary, #2a3f35);
+  color: #fff;
+}
+
+@media (max-width: 960px) {
+  .ca-workspace { grid-template-columns: 1fr; }
+  .ca-controls-bar { gap: 0.6rem; }
+}
+@media (max-width: 520px) {
+  .ca-hand-slot { width: 62px; }
+  .ca-hand-svg { width: 34px; height: 34px; }
+  .ca-btn-grid { grid-template-columns: 1fr 1fr; }
+}
+
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="logo-container">
+            <a href="index.html" class="logo-link">
+                <div class="logo-text">CALF</div>
+                <div class="logo-subtitle">Editorial de Ajedrez</div>
+            </a>
+            <div class="lang-switch" aria-label="Idioma">
+                <a href="checkmate-architect.html" class="lang-pill active">ES</a>
+                <a href="en/checkmate-architect.html" class="lang-pill">EN</a>
+            </div>
+        </div>
+        <nav class="nav-tabs">
+            <a href="index.html#inicio" class="tab-btn">Inicio</a>
+            <a href="index.html" class="tab-btn">Catálogo</a>
+            <a href="test.html" class="tab-btn">
+                <span>Test de Nivel</span>
+                <span class="nav-badge">Nuevo</span>
+            </a>
+            <a href="problemas.html" class="tab-btn">
+                <span>Problemas Gratis</span>
+                <span class="nav-badge">Gratis</span>
+            </a>
+            <a href="juegos.html" class="tab-btn active">
+                <span>Juegos y Cuadernos</span>
+                <span class="nav-badge">Nuevo</span>
+            </a>
+            <a href="https://editorialcalf.gumroad.com" target="_blank" rel="noopener" class="tab-btn">Tienda Digital</a>
+        </nav>
+    </aside>
+
+    <div class="main-content">
+        <main class="container">
+            <a href="juegos.html" class="hub-breadcrumb">← Volver a Juegos y Cuadernos</a>
+            <section class="ca-hero">
+                <span class="ca-kicker">Editorial CALF · Entrenador Infinito de Construcción</span>
+                <h1>Arquitecto de Mate y Ahogado</h1>
+                <p class="ca-lead">
+                    Dale la vuelta al entrenamiento táctico: en lugar de buscar una sola jugada, construye toda la red de mate o la jaula de ahogado desde cero.
+                    Cada reto se genera al instante con legalidad estricta y sin piezas redundantes, desde nivel Club hasta Maestro más Reto Diario.
+                </p>
+            </section>
+
+            <section class="ca-game-section" aria-label="Juego interactivo Arquitecto de Mate y Ahogado">
+                <div class="ca-controls-bar">
+                    <div class="ca-seg-group" role="tablist" aria-label="Modo de juego">
+                        <button type="button" class="ca-seg-btn active" data-ca-mode="checkmate">Jaque Mate</button>
+                        <button type="button" class="ca-seg-btn" data-ca-mode="stalemate">Ahogado</button>
+                        <button type="button" class="ca-seg-btn daily-btn" data-ca-mode="daily">Reto Diario</button>
+                    </div>
+                    <div class="ca-seg-group" role="group" aria-label="Dificultad">
+                        <button type="button" class="ca-seg-btn active" data-ca-diff="club">Club (1200–1500)</button>
+                        <button type="button" class="ca-seg-btn" data-ca-diff="advanced">Avanzado (1500–1850)</button>
+                        <button type="button" class="ca-seg-btn" data-ca-diff="master">Maestro (1850–2200+)</button>
+                    </div>
+                    <div class="ca-hud-strip">
+                        <span class="ca-hud-chip"><span id="ca-lbl-streak">Racha</span> <strong id="ca-val-streak">0</strong></span>
+                        <span class="ca-hud-chip"><span id="ca-lbl-best">Mejor</span> <strong id="ca-val-best">0</strong></span>
+                        <span class="ca-hud-chip"><span id="ca-lbl-solved">Resueltos</span> <strong id="ca-val-solved">0</strong></span>
+                        <span class="ca-hud-chip"><span id="ca-lbl-timer">Tiempo</span> <strong id="ca-timer">00:00</strong></span>
+                        <span class="ca-inline-lang" aria-label="Idioma del juego">
+                            <button type="button" data-ca-lang="en">EN</button>
+                            <button type="button" data-ca-lang="es" class="active">ES</button>
+                        </span>
+                    </div>
+                </div>
+
+<div class="ca-workspace">
+  <section class="ca-card">
+    <div class="ca-board-top">
+      <div class="ca-goal-pill" id="ca-goal-pill">Checkmate Architect</div>
+      <div class="ca-badges">
+        <span class="ca-badge ca-badge-diff" id="ca-badge-diff">Club</span>
+        <span class="ca-badge ca-badge-gold" id="ca-badge-placed">0 / 3 placed</span>
+        <span class="ca-badge ca-badge-id" id="ca-badge-id">#CM-CLB-10001</span>
+      </div>
+    </div>
+    <div id="ca-board" class="ca-board" aria-label="Chessboard"></div>
+    <div class="ca-tray-wrap">
+      <div class="ca-tray-head">
+        <strong id="ca-tray-title">Your Piece Hand</strong>
+        <span id="ca-tray-hint">Click or drag onto empty squares</span>
+      </div>
+      <div id="ca-tray" class="ca-tray"></div>
+    </div>
+    <div class="ca-meta-foot">
+      <span id="ca-foot-gen">Generated locally in 2 ms · 100% offline</span>
+      <span id="ca-foot-right">Any legal solution accepted</span>
+    </div>
+  </section>
+
+  <section class="ca-side">
+    <div class="ca-card">
+      <div id="ca-feedback" class="ca-feedback"></div>
+      <div id="ca-win-extras" class="ca-win-extras">
+        <button type="button" class="ca-btn ca-btn-primary ca-btn-full" id="ca-btn-copy-daily">Copy Daily Result</button>
+      </div>
+      <div class="ca-btn-grid">
+        <button type="button" class="ca-btn ca-btn-primary" id="ca-btn-check">Check Position</button>
+        <button type="button" class="ca-btn ca-btn-dark" id="ca-btn-next">Next Puzzle</button>
+        <button type="button" class="ca-btn" id="ca-btn-hint">Hint (1 piece)</button>
+        <button type="button" class="ca-btn" id="ca-btn-undo">Undo</button>
+        <button type="button" class="ca-btn" id="ca-btn-clear">Clear Board</button>
+        <button type="button" class="ca-btn" id="ca-btn-reveal">Reveal Solution</button>
+      </div>
+    </div>
+
+    <div class="ca-card ca-rules-card">
+      <h3 id="ca-rules-heading">Architect Rules</h3>
+      <ul id="ca-rules-list"></ul>
+    </div>
+  </section>
+</div>
+
+            </section>
+
+            <section class="seo-faq-section">
+                <h2>¿Por qué construir mates y ahogados mejora tu visión de tablero?</h2>
+                <p class="seo-faq-intro">Diseñar redes de mate y posiciones de ahogado entrena la coordinación de piezas, las clavadas y el control exacto de casillas de escape a un nivel mucho más profundo que los ejercicios mecánicos.</p>
+                <div class="seo-faq-list">
+                    <details class="seo-faq-item">
+                        <summary>¿Cómo se juega a Arquitecto de Mate y Ahogado?</summary>
+                        <p>Coloca todas las piezas blancas de tu mano en casillas vacías para construir un Jaque Mate 100% legal (Rey negro en jaque y cero jugadas legales) o un Ahogado (Rey negro SIN jaque y cero jugadas legales negras). Todas las piezas de la mano son estrictamente necesarias.</p>
+                    </details>
+                    <details class="seo-faq-item">
+                        <summary>¿Se aceptan soluciones alternativas válidas?</summary>
+                        <p>Sí. El motor de ajedrez integrado evalúa las reglas completas en tiempo real y acepta como victoria cualquier Jaque Mate o Ahogado 100% legal construido con tus piezas, incluso si difiere de la solución de referencia.</p>
+                    </details>
+                    <details class="seo-faq-item">
+                        <summary>¿Quieres más cuadernos interactivos offline y material gratuito?</summary>
+                        <p>Descarga nuestro <a href="https://editorialcalf.gumroad.com/l/free-chess-starter-pack" target="_blank" rel="noopener">Pack Inicial Gratuito (54 retos offline)</a> o descubre todos los juegos en <a href="juegos.html">Juegos y Cuadernos</a>.</p>
+                    </details>
+                </div>
+                <div class="seo-related-links">
+                    <strong>Más entrenadores gratuitos:</strong>
+                    <a href="test.html">Test de Nivel ELO</a>
+                    <a href="problemas.html">1.300+ Problemas Gratis</a>
+                    <a href="laberintos.html">Laberintos de Ajedrez</a>
+                    <a href="solitario.html">Solitario de Ajedrez</a>
+                    <a href="vision.html">Entrenador a la Ciega</a>
+                    <a href="recorridos.html">Recorrido del Caballo</a>
+                </div>
+            </section>
+        </main>
+        <footer><p>&copy; 2026 Editorial CALF. Todos los derechos reservados.</p></footer>
+    </div>
+
+    <script>window.CA_DEFAULT_LANG = "es";</script>
+    <script>
+/* ==========================================================================
+   CHECKMATE & STALEMATE ARCHITECT - Pure JS Chess & Constructive Generator
+   Editorial CALF - 100% Deterministic, Offline, Zero Dependencies
+   ========================================================================== */
+(function (global) {
+  "use strict";
+
+  const FILES = "abcdefgh";
+  const KNIGHT_DELTAS = [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];
+  const KING_DELTAS = [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
+  const ORTHO_DIRS = [[-1,0],[1,0],[0,-1],[0,1]];
+  const DIAG_DIRS = [[-1,-1],[-1,1],[1,-1],[1,1]];
+  const QUEEN_DIRS = ORTHO_DIRS.concat(DIAG_DIRS);
+
+  function sqToFR(sq) { return [sq & 7, sq >> 3]; }
+  function frToSq(f, r) { return (r << 3) | f; }
+  function sqToName(sq) { return FILES[sq & 7] + ((sq >> 3) + 1); }
+  function nameToSq(name) {
+    const f = FILES.indexOf(name[0]);
+    const r = parseInt(name[1], 10) - 1;
+    return (r << 3) | f;
+  }
+  function isWhite(p) { return p !== "" && p === p.toUpperCase(); }
+  function isBlack(p) { return p !== "" && p === p.toLowerCase(); }
+  function chebyshev(sq1, sq2) {
+    const df = Math.abs((sq1 & 7) - (sq2 & 7));
+    const dr = Math.abs((sq1 >> 3) - (sq2 >> 3));
+    return df > dr ? df : dr;
+  }
+
+  // Deterministic PRNG: FNV-1a hash + Mulberry32
+  function hashStr(str) {
+    let h = 2166136261 >>> 0;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    return h >>> 0;
+  }
+
+  function createRng(seed) {
+    let a = (typeof seed === "string" ? hashStr(seed) : (seed >>> 0)) || 0x9e3779b9;
+    return function () {
+      a |= 0;
+      a = (a + 0x6d2b79f5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function randInt(rng, n) { return Math.floor(rng() * n); }
+  function pick(rng, arr) { return arr[Math.floor(rng() * arr.length)]; }
+  function shuffle(rng, arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(rng() * (i + 1));
+      const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+
+  // Find all squares of pieces of side ('w' or 'b') attacking targetSq
+  function getAttackers(board, targetSq, byColor) {
+    const attackers = [];
+    const tf = targetSq & 7;
+    const tr = targetSq >> 3;
+    const wantW = byColor === "w";
+
+    // Pawns
+    const pawnCode = wantW ? "P" : "p";
+    const pr = wantW ? tr - 1 : tr + 1;
+    if (pr >= 0 && pr <= 7) {
+      if (tf > 0 && board[frToSq(tf - 1, pr)] === pawnCode) attackers.push(frToSq(tf - 1, pr));
+      if (tf < 7 && board[frToSq(tf + 1, pr)] === pawnCode) attackers.push(frToSq(tf + 1, pr));
+    }
+
+    // Knights
+    const knightCode = wantW ? "N" : "n";
+    for (let i = 0; i < 8; i++) {
+      const nf = tf + KNIGHT_DELTAS[i][0];
+      const nr = tr + KNIGHT_DELTAS[i][1];
+      if (nf >= 0 && nf <= 7 && nr >= 0 && nr <= 7) {
+        const s = frToSq(nf, nr);
+        if (board[s] === knightCode) attackers.push(s);
+      }
+    }
+
+    // King
+    const kingCode = wantW ? "K" : "k";
+    for (let i = 0; i < 8; i++) {
+      const nf = tf + KING_DELTAS[i][0];
+      const nr = tr + KING_DELTAS[i][1];
+      if (nf >= 0 && nf <= 7 && nr >= 0 && nr <= 7) {
+        const s = frToSq(nf, nr);
+        if (board[s] === kingCode) attackers.push(s);
+      }
+    }
+
+    // Orthogonal sliders (R, Q)
+    const rookCode = wantW ? "R" : "r";
+    const queenCode = wantW ? "Q" : "q";
+    for (let d = 0; d < 4; d++) {
+      const df = ORTHO_DIRS[d][0], dr = ORTHO_DIRS[d][1];
+      let nf = tf + df, nr = tr + dr;
+      while (nf >= 0 && nf <= 7 && nr >= 0 && nr <= 7) {
+        const s = frToSq(nf, nr);
+        const p = board[s];
+        if (p !== "") {
+          if (p === rookCode || p === queenCode) attackers.push(s);
+          break;
+        }
+        nf += df; nr += dr;
+      }
+    }
+
+    // Diagonal sliders (B, Q)
+    const bishopCode = wantW ? "B" : "b";
+    for (let d = 0; d < 4; d++) {
+      const df = DIAG_DIRS[d][0], dr = DIAG_DIRS[d][1];
+      let nf = tf + df, nr = tr + dr;
+      while (nf >= 0 && nf <= 7 && nr >= 0 && nr <= 7) {
+        const s = frToSq(nf, nr);
+        const p = board[s];
+        if (p !== "") {
+          if (p === bishopCode || p === queenCode) attackers.push(s);
+          break;
+        }
+        nf += df; nr += dr;
+      }
+    }
+
+    return attackers;
+  }
+
+  function isAttackedBy(board, targetSq, byColor) {
+    const tf = targetSq & 7;
+    const tr = targetSq >> 3;
+    const wantW = byColor === "w";
+
+    const pawnCode = wantW ? "P" : "p";
+    const pr = wantW ? tr - 1 : tr + 1;
+    if (pr >= 0 && pr <= 7) {
+      if (tf > 0 && board[frToSq(tf - 1, pr)] === pawnCode) return true;
+      if (tf < 7 && board[frToSq(tf + 1, pr)] === pawnCode) return true;
+    }
+
+    const knightCode = wantW ? "N" : "n";
+    for (let i = 0; i < 8; i++) {
+      const nf = tf + KNIGHT_DELTAS[i][0], nr = tr + KNIGHT_DELTAS[i][1];
+      if (nf >= 0 && nf <= 7 && nr >= 0 && nr <= 7 && board[frToSq(nf, nr)] === knightCode) return true;
+    }
+
+    const kingCode = wantW ? "K" : "k";
+    for (let i = 0; i < 8; i++) {
+      const nf = tf + KING_DELTAS[i][0], nr = tr + KING_DELTAS[i][1];
+      if (nf >= 0 && nf <= 7 && nr >= 0 && nr <= 7 && board[frToSq(nf, nr)] === kingCode) return true;
+    }
+
+    const rookCode = wantW ? "R" : "r";
+    const queenCode = wantW ? "Q" : "q";
+    for (let d = 0; d < 4; d++) {
+      const df = ORTHO_DIRS[d][0], dr = ORTHO_DIRS[d][1];
+      let nf = tf + df, nr = tr + dr;
+      while (nf >= 0 && nf <= 7 && nr >= 0 && nr <= 7) {
+        const p = board[frToSq(nf, nr)];
+        if (p !== "") {
+          if (p === rookCode || p === queenCode) return true;
+          break;
+        }
+        nf += df; nr += dr;
+      }
+    }
+
+    const bishopCode = wantW ? "B" : "b";
+    for (let d = 0; d < 4; d++) {
+      const df = DIAG_DIRS[d][0], dr = DIAG_DIRS[d][1];
+      let nf = tf + df, nr = tr + dr;
+      while (nf >= 0 && nf <= 7 && nr >= 0 && nr <= 7) {
+        const p = board[frToSq(nf, nr)];
+        if (p !== "") {
+          if (p === bishopCode || p === queenCode) return true;
+          break;
+        }
+        nf += df; nr += dr;
+      }
+    }
+    return false;
+  }
+
+  function findKing(board, kingCode) {
+    for (let i = 0; i < 64; i++) {
+      if (board[i] === kingCode) return i;
+    }
+    return -1;
+  }
+
+  // Generate ALL legal Black moves (with optional early stop limit)
+  function getLegalBlackMoves(board, limit) {
+    const bkSq = findKing(board, "k");
+    if (bkSq < 0) return [];
+    const moves = [];
+    const maxMoves = limit || 999;
+
+    function tryMove(from, to, piece) {
+      const captured = board[to];
+      board[to] = piece;
+      board[from] = "";
+      const kSq = piece === "k" ? to : bkSq;
+      const safe = !isAttackedBy(board, kSq, "w");
+      board[from] = piece;
+      board[to] = captured;
+      if (safe) {
+        moves.push({ from, to, piece, captured });
+        return moves.length >= maxMoves;
+      }
+      return false;
+    }
+
+    for (let sq = 0; sq < 64; sq++) {
+      const p = board[sq];
+      if (!isBlack(p)) continue;
+      const f = sq & 7;
+      const r = sq >> 3;
+
+      if (p === "k") {
+        for (let i = 0; i < 8; i++) {
+          const nf = f + KING_DELTAS[i][0], nr = r + KING_DELTAS[i][1];
+          if (nf < 0 || nf > 7 || nr < 0 || nr > 7) continue;
+          const to = frToSq(nf, nr);
+          if (isBlack(board[to])) continue;
+          if (tryMove(sq, to, p)) return moves;
+        }
+      } else if (p === "p") {
+        if (r > 0) {
+          const oneStep = frToSq(f, r - 1);
+          if (board[oneStep] === "") {
+            if (tryMove(sq, oneStep, p)) return moves;
+            if (r === 6) {
+              const twoStep = frToSq(f, 4);
+              if (board[twoStep] === "") {
+                if (tryMove(sq, twoStep, p)) return moves;
+              }
+            }
+          }
+          if (f > 0) {
+            const capL = frToSq(f - 1, r - 1);
+            if (isWhite(board[capL])) {
+              if (tryMove(sq, capL, p)) return moves;
+            }
+          }
+          if (f < 7) {
+            const capR = frToSq(f + 1, r - 1);
+            if (isWhite(board[capR])) {
+              if (tryMove(sq, capR, p)) return moves;
+            }
+          }
+        }
+      } else if (p === "n") {
+        for (let i = 0; i < 8; i++) {
+          const nf = f + KNIGHT_DELTAS[i][0], nr = r + KNIGHT_DELTAS[i][1];
+          if (nf < 0 || nf > 7 || nr < 0 || nr > 7) continue;
+          const to = frToSq(nf, nr);
+          if (isBlack(board[to])) continue;
+          if (tryMove(sq, to, p)) return moves;
+        }
+      } else {
+        const dirs = p === "r" ? ORTHO_DIRS : (p === "b" ? DIAG_DIRS : QUEEN_DIRS);
+        for (let d = 0; d < dirs.length; d++) {
+          const df = dirs[d][0], dr = dirs[d][1];
+          let nf = f + df, nr = r + dr;
+          while (nf >= 0 && nf <= 7 && nr >= 0 && nr <= 7) {
+            const to = frToSq(nf, nr);
+            const occ = board[to];
+            if (isBlack(occ)) break;
+            if (tryMove(sq, to, p)) return moves;
+            if (occ !== "") break;
+            nf += df; nr += dr;
+          }
+        }
+      }
+    }
+    return moves;
+  }
+
+  function hasAnyLegalBlackMove(board) {
+    return getLegalBlackMoves(board, 1).length > 0;
+  }
+
+  // Strict real-chess legality check for generated puzzles (matches python-chess board.is_valid())
+  function isStrictlyLegalPosition(board, requireSingleOrCleanDoubleCheck) {
+    let wk = -1, bk = -1, wkCount = 0, bkCount = 0;
+    let wCount = 0, bCount = 0, wpCount = 0, bpCount = 0;
+    for (let i = 0; i < 64; i++) {
+      const p = board[i];
+      if (!p) continue;
+      const r = i >> 3;
+      if (isWhite(p)) {
+        wCount++;
+        if (p === "K") { wk = i; wkCount++; }
+        if (p === "P") { wpCount++; if (r === 0 || r === 7) return false; }
+      } else {
+        bCount++;
+        if (p === "k") { bk = i; bkCount++; }
+        if (p === "p") { bpCount++; if (r === 0 || r === 7) return false; }
+      }
+    }
+    if (wkCount !== 1 || bkCount !== 1) return false;
+    if (wCount > 16 || bCount > 16 || wpCount > 8 || bpCount > 8) return false;
+    if (chebyshev(wk, bk) < 2) return false;
+    if (isAttackedBy(board, wk, "b")) return false;
+
+    if (requireSingleOrCleanDoubleCheck) {
+      const checkers = getAttackers(board, bk, "w");
+      if (checkers.length > 2) return false;
+      if (checkers.length === 2) {
+        // Ensure double check is plausible (not two knights, not two pawns, not collinear on same ray)
+        const p1 = board[checkers[0]], p2 = board[checkers[1]];
+        if (p1 === "P" && p2 === "P") return false;
+        if (p1 === "N" && p2 === "N") return false;
+        const f0 = bk & 7, r0 = bk >> 3;
+        const dx1 = Math.sign((checkers[0] & 7) - f0), dy1 = Math.sign((checkers[0] >> 3) - r0);
+        const dx2 = Math.sign((checkers[1] & 7) - f0), dy2 = Math.sign((checkers[1] >> 3) - r0);
+        // Same or opposite ray collinearity check
+        if ((dx1 === dx2 && dy1 === dy2) || (dx1 === -dx2 && dy1 === -dy2)) {
+          // Only collinear if both are aligned on the exact same line through bk
+          const f1 = checkers[0] & 7, r1 = checkers[0] >> 3;
+          const f2 = checkers[1] & 7, r2 = checkers[1] >> 3;
+          if ((f1 - f0) * (r2 - r0) === (r1 - r0) * (f2 - f0)) return false;
+        }
+      }
+    }
+    return true;
+  }
+
+  function isCheckmate(board) {
+    const bk = findKing(board, "k");
+    if (bk < 0) return false;
+    if (!isAttackedBy(board, bk, "w")) return false;
+    return !hasAnyLegalBlackMove(board);
+  }
+
+  function isStalemate(board) {
+    const bk = findKing(board, "k");
+    if (bk < 0) return false;
+    if (isAttackedBy(board, bk, "w")) return false;
+    return !hasAnyLegalBlackMove(board);
+  }
+
+  function boardToFen(board) {
+    const rows = [];
+    for (let r = 7; r >= 0; r--) {
+      let row = "", empty = 0;
+      for (let f = 0; f < 8; f++) {
+        const p = board[frToSq(f, r)];
+        if (!p) empty++;
+        else {
+          if (empty > 0) { row += empty; empty = 0; }
+          row += p;
+        }
+      }
+      if (empty > 0) row += empty;
+      rows.push(row);
+    }
+    return rows.join("/") + " b - - 0 1";
+  }
+
+  function evaluatePlayerPosition(board, mode) {
+    const wk = findKing(board, "K");
+    const bk = findKing(board, "k");
+    if (wk < 0 || bk < 0) return { status: "illegal", code: "missing_king" };
+
+    // Backrank pawns
+    for (let i = 0; i < 64; i++) {
+      const p = board[i];
+      if ((p === "P" || p === "p") && ((i >> 3) === 0 || (i >> 3) === 7)) {
+        return { status: "illegal", code: "backrank_pawn", sq1: i };
+      }
+    }
+    // Adjacent kings
+    if (chebyshev(wk, bk) < 2) {
+      return { status: "illegal", code: "adjacent_kings", sq1: wk, sq2: bk };
+    }
+    // White King in check
+    const wkAttackers = getAttackers(board, wk, "b");
+    if (wkAttackers.length > 0) {
+      return {
+        status: "illegal",
+        code: "wk_in_check",
+        sq1: wk,
+        sq2: wkAttackers[0],
+        attackerPiece: board[wkAttackers[0]]
+      };
+    }
+
+    const bkCheckers = getAttackers(board, bk, "w");
+    const inCheck = bkCheckers.length > 0;
+    const legalMoves = getLegalBlackMoves(board);
+
+    if (mode === "checkmate") {
+      if (inCheck && legalMoves.length === 0) {
+        return { status: "win", code: "checkmate", bkSq: bk, checkers: bkCheckers };
+      }
+      if (!inCheck) {
+        if (legalMoves.length === 0) {
+          return { status: "fail", code: "stalemate_instead", sq1: bk };
+        }
+        return { status: "fail", code: "not_in_check", sq1: bk };
+      }
+      // In check, but Black has legal moves -> find best refutation to teach the player
+      const checkerSet = new Set(bkCheckers);
+      let ref = legalMoves.find(m => m.piece !== "k" && checkerSet.has(m.to));
+      if (ref) {
+        return { status: "fail", code: "black_captures_checker", move: ref, sq1: ref.from, sq2: ref.to };
+      }
+      ref = legalMoves.find(m => m.piece === "k" && checkerSet.has(m.to));
+      if (ref) {
+        return { status: "fail", code: "king_captures_checker", move: ref, sq1: ref.from, sq2: ref.to };
+      }
+      ref = legalMoves.find(m => m.piece !== "k");
+      if (ref) {
+        return { status: "fail", code: "black_blocks", move: ref, sq1: ref.from, sq2: ref.to };
+      }
+      ref = legalMoves[0];
+      return { status: "fail", code: "king_escapes", move: ref, sq1: ref.from, sq2: ref.to };
+    } else {
+      // Stalemate mode
+      if (!inCheck && legalMoves.length === 0) {
+        return { status: "win", code: "stalemate", bkSq: bk };
+      }
+      if (inCheck) {
+        return {
+          status: "fail",
+          code: legalMoves.length === 0 ? "checkmate_instead" : "bk_in_check",
+          sq1: bk,
+          sq2: bkCheckers[0],
+          checkerPiece: board[bkCheckers[0]]
+        };
+      }
+      // Not in check, Black has legal moves
+      // Prefer showing a non-king legal move if king is already immobilized, or any move
+      const kingMoves = legalMoves.filter(m => m.piece === "k");
+      const otherMoves = legalMoves.filter(m => m.piece !== "k");
+      const ref = (kingMoves.length === 0 && otherMoves.length > 0) ? otherMoves[0] : (otherMoves.length > 0 && kingMoves.length > 0 ? kingMoves[0] : legalMoves[0]);
+      return {
+        status: "fail",
+        code: ref.piece === "k" ? "stalemate_king_moves" : "stalemate_piece_moves",
+        move: ref,
+        sq1: ref.from,
+        sq2: ref.to
+      };
+    }
+  }
+
+  // Strict necessity check: removing ANY single piece in sol MUST break target goal
+  function passesStrictNecessity(fixedBoard, solution, mode) {
+    const b = fixedBoard.slice();
+    for (let i = 0; i < solution.length; i++) {
+      b[solution[i].sq] = solution[i].piece;
+    }
+    if (!isStrictlyLegalPosition(b, true)) return false;
+    if (mode === "checkmate" ? !isCheckmate(b) : !isStalemate(b)) return false;
+
+    for (let i = 0; i < solution.length; i++) {
+      const removed = solution[i];
+      b[removed.sq] = "";
+      const stillWins = isStrictlyLegalPosition(b, false) && (mode === "checkmate" ? isCheckmate(b) : isStalemate(b));
+      b[removed.sq] = removed.piece;
+      if (stillWins) return false;
+    }
+    return true;
+  }
+
+  // Quick non-triviality probe: sample random near-king placements of hand pieces
+  function countEasyRandomSolutions(fixedBoard, handTypes, bkSq, mode, rng, trials) {
+    const nearSquares = [];
+    for (let sq = 0; sq < 64; sq++) {
+      if (fixedBoard[sq] === "" && chebyshev(sq, bkSq) <= 4) nearSquares.push(sq);
+    }
+    if (nearSquares.length < handTypes.length) return 0;
+    let hits = 0;
+    const b = fixedBoard.slice();
+    for (let t = 0; t < trials; t++) {
+      const chosen = [];
+      let ok = true;
+      for (let i = 0; i < handTypes.length; i++) {
+        const pt = handTypes[i];
+        let placed = -1;
+        for (let tries = 0; tries < 10; tries++) {
+          const sq = nearSquares[randInt(rng, nearSquares.length)];
+          if (b[sq] !== "") continue;
+          if (pt === "P" && ((sq >> 3) === 0 || (sq >> 3) === 7)) continue;
+          placed = sq;
+          break;
+        }
+        if (placed < 0) { ok = false; break; }
+        b[placed] = pt;
+        chosen.push(placed);
+      }
+      if (ok) {
+        const wk = findKing(b, "K");
+        if (wk >= 0 && !isAttackedBy(b, wk, "b")) {
+          if (mode === "checkmate" ? isCheckmate(b) : isStalemate(b)) hits++;
+        }
+      }
+      for (let i = 0; i < chosen.length; i++) b[chosen[i]] = "";
+    }
+    return hits;
+  }
+
+  // Squares from which piece `pt` directly attacks `targetSq` on `board`
+  function getCheckingSquares(board, targetSq, pt) {
+    const res = [];
+    const tf = targetSq & 7, tr = targetSq >> 3;
+    if (pt === "P") {
+      if (tr >= 2) { // Pawn on rank 1..6 (r=1..6), so tr-1 >= 1 -> tr >= 2
+        if (tf > 0 && board[frToSq(tf - 1, tr - 1)] === "") res.push(frToSq(tf - 1, tr - 1));
+        if (tf < 7 && board[frToSq(tf + 1, tr - 1)] === "") res.push(frToSq(tf + 1, tr - 1));
+      }
+    } else if (pt === "N") {
+      for (let i = 0; i < 8; i++) {
+        const nf = tf + KNIGHT_DELTAS[i][0], nr = tr + KNIGHT_DELTAS[i][1];
+        if (nf >= 0 && nf <= 7 && nr >= 0 && nr <= 7) {
+          const s = frToSq(nf, nr);
+          if (board[s] === "") res.push(s);
+        }
+      }
+    } else {
+      const dirs = pt === "R" ? ORTHO_DIRS : (pt === "B" ? DIAG_DIRS : QUEEN_DIRS);
+      for (let d = 0; d < dirs.length; d++) {
+        const df = dirs[d][0], dr = dirs[d][1];
+        let nf = tf + df, nr = tr + dr;
+        while (nf >= 0 && nf <= 7 && nr >= 0 && nr <= 7) {
+          const s = frToSq(nf, nr);
+          if (board[s] !== "") break;
+          res.push(s);
+          nf += df; nr += dr;
+        }
+      }
+    }
+    return res;
+  }
+
+  // Helper: enforce realistic standard-chess Black piece caps (max 1q, 2r, 2b, 2n, 5p)
+  function canAddBlackPiece(board, pt) {
+    const caps = { q: 1, r: 2, b: 2, n: 2, p: 5 };
+    const limit = caps[pt] || 1;
+    let count = 0;
+    for (let i = 0; i < 64; i++) {
+      if (board[i] === pt) count++;
+    }
+    return count < limit;
+  }
+
+  // =========================================================================
+  // CONSTRUCTIVE CHECKMATE GENERATOR (Clean 1-Checker, Purposeful Defenders)
+  // =========================================================================
+  const CM_POOLS = {
+    club: [
+      ["R", "N"], ["R", "B"], ["Q", "N"], ["Q", "B"], ["R", "R"],
+      ["R", "B", "P"], ["R", "N", "P"], ["B", "B", "N"], ["Q", "P"]
+    ],
+    advanced: [
+      ["R", "B", "N"], ["R", "N", "N"], ["Q", "B", "N"], ["R", "B", "B"],
+      ["R", "R", "N"], ["B", "B", "N", "P"], ["R", "B", "N", "P"], ["Q", "N", "P"]
+    ],
+    master: [
+      ["R", "B", "N", "N"], ["R", "B", "B", "N"], ["R", "R", "B", "N"],
+      ["R", "B", "N", "P"], ["B", "B", "N", "N", "P"], ["R", "B", "N", "P", "P"],
+      ["Q", "B", "N", "P"], ["R", "N", "N", "P"]
+    ]
+  };
+
+  function generateCheckmate(difficulty, rng, deadlineMs) {
+    const pools = CM_POOLS[difficulty] || CM_POOLS.club;
+    const edgeSquares = [];
+    const innerSquares = [];
+    for (let sq = 0; sq < 64; sq++) {
+      const f = sq & 7, r = sq >> 3;
+      if (f === 0 || f === 7 || r === 0 || r === 7) edgeSquares.push(sq);
+      else innerSquares.push(sq);
+    }
+
+    let attempts = 0;
+    while (Date.now() < deadlineMs && attempts < 1400) {
+      attempts++;
+      const board = new Array(64).fill("");
+      const handTypes = pick(rng, pools).slice();
+
+      // 1. Place Black King
+      const useEdge = difficulty === "club" ? (rng() < 0.72) : (difficulty === "advanced" ? (rng() < 0.45) : (rng() < 0.30));
+      const bkSq = pick(rng, useEdge ? edgeSquares : innerSquares);
+      board[bkSq] = "k";
+
+      // 2. Place White King
+      const wkCands = [];
+      const closeWK = rng() < (difficulty === "club" ? 0.55 : 0.45);
+      for (let sq = 0; sq < 64; sq++) {
+        if (board[sq] !== "") continue;
+        const d = chebyshev(sq, bkSq);
+        if (closeWK ? (d === 2) : (d >= 3 && d <= 5)) wkCands.push(sq);
+      }
+      if (!wkCands.length) continue;
+      const wkSq = pick(rng, wkCands);
+      board[wkSq] = "K";
+
+      // 3. Place purposeful Black blockers & defenders (within tactical range of BK)
+      const adjSquares = [];
+      const nearDefSquares = [];
+      const midDefSquares = [];
+      for (let sq = 0; sq < 64; sq++) {
+        if (board[sq] !== "") continue;
+        const d = chebyshev(sq, bkSq);
+        if (d === 1) adjSquares.push(sq);
+        else if (d <= 3) nearDefSquares.push(sq);
+        else if (d <= 5) midDefSquares.push(sq);
+      }
+
+      const nBlockers = difficulty === "club" ? (1 + randInt(rng, 2))
+        : (difficulty === "advanced" ? (1 + randInt(rng, 3)) : (2 + randInt(rng, 2)));
+      const nDefenders = difficulty === "club" ? (1 + randInt(rng, 2))
+        : (difficulty === "advanced" ? (2 + randInt(rng, 3)) : (3 + randInt(rng, 3)));
+
+      const shufAdj = shuffle(rng, adjSquares);
+      for (let i = 0; i < nBlockers && i < shufAdj.length; i++) {
+        const sq = shufAdj[i];
+        const r = sq >> 3;
+        const types = (r >= 1 && r <= 6) ? ["p", "p", "p", "n", "b", "r"] : ["n", "b", "r"];
+        const pt = pick(rng, types);
+        if (!canAddBlackPiece(board, pt)) continue;
+        board[sq] = pt;
+        if (isAttackedBy(board, wkSq, "b")) board[sq] = "";
+      }
+
+      const defPool = difficulty === "club" ? ["p", "n", "b", "r"]
+        : (difficulty === "advanced" ? ["p", "n", "b", "r", "r"] : ["p", "n", "b", "r", "q"]);
+      const defSquares = shuffle(rng, nearDefSquares.concat(shuffle(rng, midDefSquares).slice(0, 10)));
+      let placedDef = 0;
+      for (let i = 0; i < defSquares.length && placedDef < nDefenders; i++) {
+        const sq = defSquares[i];
+        if (board[sq] !== "") continue;
+        const r = sq >> 3;
+        let pt = pick(rng, defPool);
+        if (pt === "p" && (r === 0 || r === 7)) pt = "n";
+        if (pt === "p" && chebyshev(sq, bkSq) > 3) continue; // Keep pawns relevant near BK
+        if (!canAddBlackPiece(board, pt)) continue;
+        board[sq] = pt;
+        if (isAttackedBy(board, wkSq, "b")) {
+          board[sq] = "";
+        } else {
+          placedDef++;
+        }
+      }
+
+      const fixedBoard = board.slice();
+      const order = shuffle(rng, handTypes);
+
+      // 4. Pick checking piece first (prefer one with checking squares)
+      let checkerIdx = -1;
+      for (let i = 0; i < order.length; i++) {
+        if (getCheckingSquares(board, bkSq, order[i]).length > 0) {
+          checkerIdx = i; break;
+        }
+      }
+      if (checkerIdx < 0) continue;
+      if (checkerIdx !== 0) {
+        const tmp = order[0]; order[0] = order[checkerIdx]; order[checkerIdx] = tmp;
+      }
+
+      const chkSqs = shuffle(rng, getCheckingSquares(board, bkSq, order[0]));
+      let foundSolution = null;
+
+      // Try up to 4 candidate checker placements
+      for (let ci = 0; ci < Math.min(4, chkSqs.length) && !foundSolution; ci++) {
+        const work = fixedBoard.slice();
+        const sol = [];
+        const cSq = chkSqs[ci];
+        work[cSq] = order[0];
+        sol.push({ piece: order[0], sq: cSq });
+
+        let curMoves = getLegalBlackMoves(work);
+        if (curMoves.length === 0) continue; // Mated with 1 piece -> skip
+
+        let failed = false;
+        for (let hi = 1; hi < order.length; hi++) {
+          const pt = order[hi];
+          const isLast = (hi === order.length - 1);
+
+          const candSet = new Set();
+          for (let sq = 0; sq < 64; sq++) {
+            if (work[sq] !== "") continue;
+            if (pt === "P" && ((sq >> 3) === 0 || (sq >> 3) === 7)) continue;
+            if (chebyshev(sq, bkSq) <= 4) candSet.add(sq);
+          }
+          if (pt === "R" || pt === "B" || pt === "Q") {
+            const focal = [bkSq];
+            for (let m = 0; m < curMoves.length && m < 8; m++) focal.push(curMoves[m].to);
+            for (let s = 0; s < sol.length; s++) focal.push(sol[s].sq);
+            const dirs = pt === "R" ? ORTHO_DIRS : (pt === "B" ? DIAG_DIRS : QUEEN_DIRS);
+            for (let fi = 0; fi < focal.length; fi++) {
+              const ff = focal[fi] & 7, fr = focal[fi] >> 3;
+              for (let d = 0; d < dirs.length; d++) {
+                let nf = ff + dirs[d][0], nr = fr + dirs[d][1];
+                while (nf >= 0 && nf <= 7 && nr >= 0 && nr <= 7) {
+                  const s = frToSq(nf, nr);
+                  if (work[s] !== "") break;
+                  candSet.add(s);
+                  nf += dirs[d][0]; nr += dirs[d][1];
+                }
+              }
+            }
+          }
+
+          const cands = shuffle(rng, Array.from(candSet)).slice(0, isLast ? 52 : 32);
+          let bestSqs = [];
+          let bestCount = curMoves.length;
+
+          for (let k = 0; k < cands.length; k++) {
+            const sq = cands[k];
+            work[sq] = pt;
+            // Strictly enforce clean single-checker checkmate (100% realistic!)
+            const chkCount = getAttackers(work, bkSq, "w").length;
+            if (chkCount !== 1) { work[sq] = ""; continue; }
+
+            if (isLast) {
+              if (!hasAnyLegalBlackMove(work) && isStrictlyLegalPosition(work, true)) {
+                bestSqs.push(sq);
+                if (bestSqs.length >= 3) { work[sq] = ""; break; }
+              }
+            } else {
+              const nm = getLegalBlackMoves(work, curMoves.length);
+              if (nm.length >= 1 && nm.length < curMoves.length) {
+                if (nm.length < bestCount) {
+                  bestCount = nm.length;
+                  bestSqs = [sq];
+                } else if (nm.length === bestCount && bestSqs.length < 4) {
+                  bestSqs.push(sq);
+                }
+              }
+            }
+            work[sq] = "";
+          }
+
+          if (!bestSqs.length) { failed = true; break; }
+          const chosenSq = pick(rng, bestSqs);
+          work[chosenSq] = pt;
+          sol.push({ piece: pt, sq: chosenSq });
+          curMoves = isLast ? [] : getLegalBlackMoves(work);
+        }
+
+        if (!failed && sol.length === order.length) {
+          if (passesStrictNecessity(fixedBoard, sol, "checkmate")) {
+            const easyTrials = difficulty === "club" ? 18 : (difficulty === "advanced" ? 30 : 40);
+            const maxHits = difficulty === "club" ? 1 : 0;
+            const hits = countEasyRandomSolutions(fixedBoard, order, bkSq, "checkmate", rng, easyTrials);
+            if (hits <= maxHits) {
+              let activeBlack = 0;
+              for (let i = 0; i < 64; i++) {
+                const p = fixedBoard[i];
+                if (p === "n" || p === "b" || p === "r" || p === "q") activeBlack++;
+              }
+              if (difficulty === "master" && activeBlack < 2) continue;
+              if (difficulty === "advanced" && activeBlack < 1) continue;
+              foundSolution = sol;
+            }
+          }
+        }
+      }
+
+      if (foundSolution) {
+        const orderRank = { Q: 0, R: 1, B: 2, N: 3, P: 4 };
+        foundSolution.sort((a, b) => orderRank[a.piece] - orderRank[b.piece]);
+        return {
+          mode: "checkmate",
+          difficulty,
+          fixed: boardToPieceList(fixedBoard),
+          hand: foundSolution.map(s => s.piece),
+          solution: foundSolution.map(s => ({ piece: s.piece, sq: sqToName(s.sq) })),
+          attempts
+        };
+      }
+    }
+    return null;
+  }
+
+  // =========================================================================
+  // CONSTRUCTIVE STALEMATE GENERATOR (Pins, Pawn Blocks, & Flight Control!)
+  // =========================================================================
+  const SM_POOLS = {
+    club: [
+      ["Q", "P"], ["R", "N"], ["R", "B"], ["Q", "N"], ["R", "P", "P"],
+      ["B", "N", "P"], ["R", "R"], ["Q", "B"]
+    ],
+    advanced: [
+      ["R", "B", "N"], ["R", "N", "P"], ["R", "B", "P"], ["Q", "N", "P"],
+      ["B", "B", "N"], ["R", "B", "N", "P"], ["R", "N", "N"]
+    ],
+    master: [
+      ["R", "B", "N", "P"], ["R", "B", "B", "N"], ["R", "N", "N", "P"],
+      ["R", "B", "N", "N"], ["B", "B", "N", "P", "P"], ["R", "B", "P", "P"],
+      ["R", "R", "B", "P"]
+    ]
+  };
+
+  function generateStalemate(difficulty, rng, deadlineMs) {
+    const pools = SM_POOLS[difficulty] || SM_POOLS.club;
+    const cornerEdge = [];
+    const innerEdge = [];
+    for (let sq = 0; sq < 64; sq++) {
+      const f = sq & 7, r = sq >> 3;
+      if (f === 0 || f === 7 || r === 0 || r === 7) cornerEdge.push(sq);
+      else if (f === 1 || f === 6 || r === 1 || r === 6) innerEdge.push(sq);
+    }
+
+    let attempts = 0;
+    while (Date.now() < deadlineMs && attempts < 1400) {
+      attempts++;
+      const board = new Array(64).fill("");
+      const handTypes = pick(rng, pools).slice();
+
+      // 1. Place Black King (mostly edge/corner, sometimes 2nd/7th rank on Master)
+      const bkSq = pick(rng, (difficulty === "master" && rng() < 0.35) ? innerEdge : cornerEdge);
+      board[bkSq] = "k";
+
+      // 2. Place White King (often distance 2 from BK to create tight geometry)
+      const wkCands = [];
+      const closeWK = rng() < 0.65;
+      for (let sq = 0; sq < 64; sq++) {
+        if (board[sq] !== "") continue;
+        const d = chebyshev(sq, bkSq);
+        if (closeWK ? (d === 2) : (d >= 3 && d <= 5)) wkCands.push(sq);
+      }
+      if (!wkCands.length) continue;
+      const wkSq = pick(rng, wkCands);
+      board[wkSq] = "K";
+
+      // 3. Place Black pieces that CAN be paralyzed (blocked pawns + pinnable defenders!)
+      const bf = bkSq & 7, br = bkSq >> 3;
+      const hasOrthoSlider = handTypes.includes("R") || handTypes.includes("Q");
+      const hasDiagSlider = handTypes.includes("B") || handTypes.includes("Q");
+
+      // Optionally place 1-2 pinnable Black pieces on rays from BK!
+      const nPinTargets = difficulty === "club" ? (rng() < 0.45 ? 1 : 0)
+        : (difficulty === "advanced" ? (rng() < 0.85 ? 1 : 0) : (1 + (rng() < 0.45 ? 1 : 0)));
+
+      let placedPin = 0;
+      const pinRayDirs = [];
+      if (hasOrthoSlider) ORTHO_DIRS.forEach(d => pinRayDirs.push({ dir: d, type: "ortho" }));
+      if (hasDiagSlider) DIAG_DIRS.forEach(d => pinRayDirs.push({ dir: d, type: "diag" }));
+
+      const shufRays = shuffle(rng, pinRayDirs);
+      for (let ri = 0; ri < shufRays.length && placedPin < nPinTargets; ri++) {
+        const { dir, type } = shufRays[ri];
+        const df = dir[0], dr = dir[1];
+        // Need at least 2 squares along the ray (1 for pinned piece, >=1 beyond for pinner!)
+        const dist = 1 + randInt(rng, 2); // 1 or 2 away from BK
+        const pf = bf + df * dist, pr = br + dr * dist;
+        const af = bf + df * (dist + 1), ar = br + dr * (dist + 1);
+        if (pf < 0 || pf > 7 || pr < 0 || pr > 7) continue;
+        if (af < 0 || af > 7 || ar < 0 || ar > 7) continue;
+        const pSq = frToSq(pf, pr);
+        if (board[pSq] !== "") continue;
+        // Pick a Black piece that is COMPLETELY paralyzed when pinned along `type`!
+        // On ortho pin: Knight or Bishop has 0 moves along the pin line!
+        // On diag pin: Knight or Rook has 0 moves along the pin line!
+        const pinPiece = type === "ortho" ? pick(rng, ["n", "b"]) : pick(rng, ["n", "r"]);
+        if (!canAddBlackPiece(board, pinPiece)) continue;
+        board[pSq] = pinPiece;
+        if (isAttackedBy(board, wkSq, "b")) {
+          board[pSq] = "";
+        } else {
+          placedPin++;
+        }
+      }
+
+      // Place 1-3 Black pawns (some pre-blocked by another Black piece/WK, some waiting to be blocked by White!)
+      const nPawns = difficulty === "club" ? (1 + randInt(rng, 2))
+        : (difficulty === "advanced" ? (1 + randInt(rng, 3)) : (2 + randInt(rng, 3)));
+      const pawnCands = [];
+      for (let sq = 0; sq < 64; sq++) {
+        const r = sq >> 3;
+        if (r < 1 || r > 6 || board[sq] !== "") continue;
+        if (chebyshev(sq, bkSq) <= 4) pawnCands.push(sq);
+      }
+      const shufPawns = shuffle(rng, pawnCands);
+      let placedPawns = 0;
+      let unblockedPawns = 0;
+      for (let i = 0; i < shufPawns.length && placedPawns < nPawns; i++) {
+        const sq = shufPawns[i];
+        const below = frToSq(sq & 7, (sq >> 3) - 1);
+        // If unblocked pawn, make sure we don't add too many unblocked pawns beyond hand size
+        const isAlreadyBlocked = board[below] !== "";
+        if (!isAlreadyBlocked && unblockedPawns >= Math.max(1, handTypes.length - 1)) continue;
+        board[sq] = "p";
+        if (isAttackedBy(board, wkSq, "b")) {
+          board[sq] = "";
+        } else {
+          placedPawns++;
+          if (!isAlreadyBlocked) {
+            // Sometimes block it with another Black pawn or keep it for White to block!
+            if (rng() < 0.45 && (below >> 3) >= 1 && (below >> 3) <= 6) {
+              // Stack a Black pawn below it only if we can also block that one? Better: let WK or White hand block it, or place a Black pawn on rank 2 blocked by a White pawn!
+              unblockedPawns++;
+            } else {
+              unblockedPawns++;
+            }
+          }
+        }
+      }
+
+      // Make sure fixed board alone isn't already stalemate
+      const initMoves = getLegalBlackMoves(board);
+      if (initMoves.length === 0) continue;
+
+      const fixedBoard = board.slice();
+      const order = shuffle(rng, handTypes);
+      const work = fixedBoard.slice();
+      const sol = [];
+      let curMoves = initMoves;
+      let failed = false;
+
+      // 4. Constructive greedy search placing each White hand piece WITHOUT checking BK!
+      for (let hi = 0; hi < order.length; hi++) {
+        const pt = order[hi];
+        const isLast = (hi === order.length - 1);
+
+        // Candidate squares: must NOT check bkSq (unless an earlier/later piece blocks? Here we keep !bkInCheck at each step for speed, except allow intermediate check only rarely? Actually keeping !bkInCheck at each step is super fast, AND for last piece strictly !bkInCheck!)
+        const candSet = new Set();
+        // Add squares directly in front of unblocked Black pawns
+        for (let m = 0; m < curMoves.length; m++) {
+          if (curMoves[m].piece === "p" && curMoves[m].captured === "") {
+            const to = curMoves[m].to;
+            if (work[to] === "" && !(pt === "P" && ((to >> 3) === 0 || (to >> 3) === 7))) {
+              candSet.add(to);
+            }
+          }
+        }
+        // Add pin-ray squares behind Black pieces aligned with BK!
+        if (pt === "R" || pt === "B" || pt === "Q") {
+          const dirs = pt === "R" ? ORTHO_DIRS : (pt === "B" ? DIAG_DIRS : QUEEN_DIRS);
+          for (let d = 0; d < dirs.length; d++) {
+            const df = dirs[d][0], dr = dirs[d][1];
+            let nf = bf + df, nr = br + dr;
+            let hitBlack = false;
+            while (nf >= 0 && nf <= 7 && nr >= 0 && nr <= 7) {
+              const s = frToSq(nf, nr);
+              const occ = work[s];
+              if (occ !== "") {
+                if (!hitBlack && isBlack(occ)) {
+                  hitBlack = true;
+                  nf += df; nr += dr;
+                  continue;
+                }
+                break;
+              }
+              if (hitBlack) candSet.add(s);
+              nf += df; nr += dr;
+            }
+          }
+        }
+        // Add squares near BK that control BK's flight squares
+        for (let sq = 0; sq < 64; sq++) {
+          if (work[sq] !== "") continue;
+          if (pt === "P" && ((sq >> 3) === 0 || (sq >> 3) === 7)) continue;
+          if (chebyshev(sq, bkSq) <= (pt === "P" || pt === "N" ? 3 : 4)) {
+            candSet.add(sq);
+          }
+        }
+        // For sliders, also add ray squares attacking BK's adjacent empty squares
+        if (pt === "R" || pt === "B" || pt === "Q") {
+          const dirs = pt === "R" ? ORTHO_DIRS : (pt === "B" ? DIAG_DIRS : QUEEN_DIRS);
+          for (let k = 0; k < 8; k++) {
+            const af = bf + KING_DELTAS[k][0], ar = br + KING_DELTAS[k][1];
+            if (af < 0 || af > 7 || ar < 0 || ar > 7) continue;
+            const adj = frToSq(af, ar);
+            if (isBlack(work[adj])) continue;
+            for (let d = 0; d < dirs.length; d++) {
+              let nf = af + dirs[d][0], nr = ar + dirs[d][1];
+              while (nf >= 0 && nf <= 7 && nr >= 0 && nr <= 7) {
+                const s = frToSq(nf, nr);
+                if (work[s] !== "") break;
+                candSet.add(s);
+                nf += dirs[d][0]; nr += dirs[d][1];
+              }
+            }
+          }
+        }
+
+        const cands = shuffle(rng, Array.from(candSet)).slice(0, isLast ? 55 : 35);
+        let bestSqs = [];
+        let bestCount = curMoves.length;
+
+        for (let k = 0; k < cands.length; k++) {
+          const sq = cands[k];
+          work[sq] = pt;
+          if (isAttackedBy(work, bkSq, "w")) { work[sq] = ""; continue; }
+
+          if (isLast) {
+            if (!hasAnyLegalBlackMove(work) && isStrictlyLegalPosition(work, false)) {
+              bestSqs.push(sq);
+              if (bestSqs.length >= 3) { work[sq] = ""; break; }
+            }
+          } else {
+            const nm = getLegalBlackMoves(work, curMoves.length);
+            if (nm.length >= 1 && nm.length < curMoves.length) {
+              if (nm.length < bestCount) {
+                bestCount = nm.length;
+                bestSqs = [sq];
+              } else if (nm.length === bestCount && bestSqs.length < 4) {
+                bestSqs.push(sq);
+              }
+            }
+          }
+          work[sq] = "";
+        }
+
+        if (!bestSqs.length) { failed = true; break; }
+        const chosenSq = pick(rng, bestSqs);
+        work[chosenSq] = pt;
+        sol.push({ piece: pt, sq: chosenSq });
+        curMoves = isLast ? [] : getLegalBlackMoves(work);
+      }
+
+      if (!failed && sol.length === order.length) {
+        if (passesStrictNecessity(fixedBoard, sol, "stalemate")) {
+          // Ensure on Advanced/Master that at least 1 non-King Black piece had a move on the initial board (so White actively paralyzed/pinned/blocked it!)
+          const nonKingInitMoves = initMoves.filter(m => m.piece !== "k").length;
+          if (difficulty !== "club" && nonKingInitMoves === 0) continue;
+          let blackNonKing = 0, blackMajorMinor = 0;
+          for (let i = 0; i < 64; i++) {
+            const p = fixedBoard[i];
+            if (isBlack(p) && p !== "k") {
+              blackNonKing++;
+              if (p !== "p") blackMajorMinor++;
+            }
+          }
+          if (difficulty === "advanced" && blackNonKing < 2) continue;
+          if (difficulty === "master" && (blackNonKing < 2 || blackMajorMinor < 1)) continue;
+
+          const easyTrials = difficulty === "club" ? 18 : (difficulty === "advanced" ? 30 : 40);
+          const maxHits = difficulty === "club" ? 1 : 0;
+          const hits = countEasyRandomSolutions(fixedBoard, order, bkSq, "stalemate", rng, easyTrials);
+          if (hits <= maxHits) {
+            const orderRank = { Q: 0, R: 1, B: 2, N: 3, P: 4 };
+            sol.sort((a, b) => orderRank[a.piece] - orderRank[b.piece]);
+            return {
+              mode: "stalemate",
+              difficulty,
+              fixed: boardToPieceList(fixedBoard),
+              hand: sol.map(s => s.piece),
+              solution: sol.map(s => ({ piece: s.piece, sq: sqToName(s.sq) })),
+              attempts
+            };
+          }
+        }
+      }
+    }
+    return null;
+  }
+
+  function boardToPieceList(board) {
+    const out = [];
+    for (let sq = 0; sq < 64; sq++) {
+      if (board[sq] !== "") out.push({ piece: board[sq], sq: sqToName(sq) });
+    }
+    return out;
+  }
+
+  function pieceListToBoard(list) {
+    const b = new Array(64).fill("");
+    for (let i = 0; i < list.length; i++) {
+      b[nameToSq(list[i].sq)] = list[i].piece;
+    }
+    return b;
+  }
+
+  // =========================================================================
+  // CURATED SAFETY-NET BANK (12 verified puzzles, 2 per mode x difficulty)
+  // Populated & verified against python-chess before shipping
+  // =========================================================================
+  const FALLBACK_BANK = {"checkmate_club":[{"fixed":[{"piece":"n","sq":"b4"},{"piece":"k","sq":"b5"},{"piece":"K","sq":"d6"},{"piece":"b","sq":"e6"},{"piece":"n","sq":"a7"}],"hand":["R","N","P"],"solution":[{"piece":"R","sq":"a6"},{"piece":"N","sq":"c7"},{"piece":"P","sq":"b3"}]},{"fixed":[{"piece":"b","sq":"e3"},{"piece":"K","sq":"f6"},{"piece":"r","sq":"c7"},{"piece":"k","sq":"d8"}],"hand":["Q","B"],"solution":[{"piece":"Q","sq":"f8"},{"piece":"B","sq":"e6"}]}],"checkmate_advanced":[{"fixed":[{"piece":"n","sq":"d1"},{"piece":"r","sq":"h2"},{"piece":"k","sq":"e3"},{"piece":"p","sq":"f3"},{"piece":"K","sq":"g3"},{"piece":"b","sq":"d4"},{"piece":"p","sq":"e4"},{"piece":"p","sq":"b6"}],"hand":["R","B","N"],"solution":[{"piece":"R","sq":"e1"},{"piece":"B","sq":"a5"},{"piece":"N","sq":"f2"}]},{"fixed":[{"piece":"n","sq":"e1"},{"piece":"p","sq":"c4"},{"piece":"n","sq":"h4"},{"piece":"p","sq":"d5"},{"piece":"p","sq":"f5"},{"piece":"k","sq":"f6"},{"piece":"p","sq":"f7"},{"piece":"K","sq":"g8"}],"hand":["Q","B","N"],"solution":[{"piece":"Q","sq":"e3"},{"piece":"B","sq":"h7"},{"piece":"N","sq":"h5"}]}],"checkmate_master":[{"fixed":[{"piece":"K","sq":"a3"},{"piece":"r","sq":"c4"},{"piece":"k","sq":"c5"},{"piece":"p","sq":"d6"},{"piece":"n","sq":"d7"},{"piece":"r","sq":"g7"},{"piece":"q","sq":"e8"}],"hand":["R","N","N","P"],"solution":[{"piece":"R","sq":"b4"},{"piece":"N","sq":"a6"},{"piece":"N","sq":"e7"},{"piece":"P","sq":"c3"}]},{"fixed":[{"piece":"K","sq":"a1"},{"piece":"p","sq":"a3"},{"piece":"n","sq":"f5"},{"piece":"k","sq":"c6"},{"piece":"n","sq":"b7"},{"piece":"p","sq":"c7"},{"piece":"b","sq":"e7"},{"piece":"q","sq":"h7"}],"hand":["Q","B","N","P"],"solution":[{"piece":"Q","sq":"d8"},{"piece":"B","sq":"g1"},{"piece":"N","sq":"c3"},{"piece":"P","sq":"d5"}]}],"stalemate_club":[{"fixed":[{"piece":"K","sq":"f2"},{"piece":"k","sq":"h2"},{"piece":"p","sq":"e4"},{"piece":"p","sq":"d5"}],"hand":["B","N","P"],"solution":[{"piece":"B","sq":"g2"},{"piece":"N","sq":"d4"},{"piece":"P","sq":"e3"}]},{"fixed":[{"piece":"p","sq":"a4"},{"piece":"K","sq":"e7"},{"piece":"k","sq":"c8"}],"hand":["Q","P"],"solution":[{"piece":"Q","sq":"a7"},{"piece":"P","sq":"a3"}]}],"stalemate_advanced":[{"fixed":[{"piece":"k","sq":"f1"},{"piece":"p","sq":"c2"},{"piece":"K","sq":"h2"},{"piece":"p","sq":"c3"},{"piece":"p","sq":"f5"}],"hand":["B","B","N"],"solution":[{"piece":"B","sq":"g3"},{"piece":"B","sq":"f4"},{"piece":"N","sq":"c1"}]},{"fixed":[{"piece":"p","sq":"c4"},{"piece":"K","sq":"c7"},{"piece":"k","sq":"a8"},{"piece":"n","sq":"c8"}],"hand":["R","B","P"],"solution":[{"piece":"R","sq":"e8"},{"piece":"B","sq":"c3"},{"piece":"P","sq":"b6"}]}],"stalemate_master":[{"fixed":[{"piece":"p","sq":"c6"},{"piece":"n","sq":"e6"},{"piece":"K","sq":"f6"},{"piece":"p","sq":"d7"},{"piece":"k","sq":"g8"}],"hand":["B","B","N","P","P"],"solution":[{"piece":"B","sq":"c4"},{"piece":"B","sq":"g7"},{"piece":"N","sq":"d6"},{"piece":"P","sq":"c5"},{"piece":"P","sq":"g6"}]},{"fixed":[{"piece":"k","sq":"c1"},{"piece":"n","sq":"d2"},{"piece":"K","sq":"c3"},{"piece":"p","sq":"g3"},{"piece":"p","sq":"e5"}],"hand":["B","B","N","P","P"],"solution":[{"piece":"B","sq":"e3"},{"piece":"B","sq":"f3"},{"piece":"N","sq":"a3"},{"piece":"P","sq":"g2"},{"piece":"P","sq":"e4"}]}]};
+
+  function generatePuzzle(mode, difficulty, seed) {
+    const t0 = Date.now();
+    const rng = createRng(seed);
+    const deadline = t0 + 240;
+    let res = mode === "checkmate"
+      ? generateCheckmate(difficulty, rng, deadline)
+      : generateStalemate(difficulty, rng, deadline);
+    let usedFallback = false;
+
+    if (!res) {
+      const bankKey = mode + "_" + difficulty;
+      const bank = FALLBACK_BANK[bankKey] || [];
+      if (bank.length > 0) {
+        const fb = bank[Math.floor(rng() * bank.length)];
+        res = {
+          mode,
+          difficulty,
+          fixed: fb.fixed.map(x => ({ piece: x.piece, sq: x.sq })),
+          hand: fb.hand.slice(),
+          solution: fb.solution.map(x => ({ piece: x.piece, sq: x.sq })),
+          attempts: -1
+        };
+        usedFallback = true;
+      }
+    }
+    if (res) {
+      res.elapsedMs = Date.now() - t0;
+      res.usedFallback = usedFallback;
+      res.seed = String(seed);
+    }
+    return res;
+  }
+
+  function getDailyConfig(dateStr) {
+    const h = hashStr("CALF-DAILY-CFG-" + dateStr);
+    const mode = (h & 1) === 0 ? "checkmate" : "stalemate";
+    const difficulty = ((h >>> 1) % 3 === 0) ? "master" : "advanced";
+    const seed = "CALF-DAILY-" + dateStr + "-" + mode + "-" + difficulty;
+    return { dateStr, mode, difficulty, seed };
+  }
+
+  global.CheckmateArchitectEngine = {
+    FILES,
+    sqToFR,
+    frToSq,
+    sqToName,
+    nameToSq,
+    isWhite,
+    isBlack,
+    hashStr,
+    createRng,
+    getAttackers,
+    isAttackedBy,
+    getLegalBlackMoves,
+    isStrictlyLegalPosition,
+    isCheckmate,
+    isStalemate,
+    boardToFen,
+    boardToPieceList,
+    pieceListToBoard,
+    evaluatePlayerPosition,
+    passesStrictNecessity,
+    generatePuzzle,
+    getDailyConfig,
+    FALLBACK_BANK
+  };
+})(typeof window !== "undefined" ? window : globalThis);
+
+    </script>
+    <script>
+
+(function () {
+  "use strict";
+  const E = window.CheckmateArchitectEngine;
+  if (!E) return;
+
+  const SVGS = {"P":"<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 45 45\"><g id=\"white-pawn\" class=\"white pawn\"><path d=\"M22.5 9c-2.21 0-4 1.79-4 4 0 .89.29 1.71.78 2.38C17.33 16.5 16 18.59 16 21c0 2.03.94 3.84 2.41 5.03-3 1.06-7.41 5.55-7.41 13.47h23c0-7.92-4.41-12.41-7.41-13.47 1.47-1.19 2.41-3 2.41-5.03 0-2.41-1.33-4.5-3.28-5.62.49-.67.78-1.49.78-2.38 0-2.21-1.79-4-4-4z\" fill=\"#fff\" stroke=\"#000\" stroke-width=\"1.5\" stroke-linecap=\"round\" /></g></svg>","N":"<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 45 45\"><g id=\"white-knight\" class=\"white knight\" fill=\"none\" fill-rule=\"evenodd\" stroke=\"#000\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M 22,10 C 32.5,11 38.5,18 38,39 L 15,39 C 15,30 25,32.5 23,18\" style=\"fill:#ffffff; stroke:#000000;\" /><path d=\"M 24,18 C 24.38,20.91 18.45,25.37 16,27 C 13,29 13.18,31.34 11,31 C 9.958,30.06 12.41,27.96 11,28 C 10,28 11.19,29.23 10,30 C 9,30 5.997,31 6,26 C 6,24 12,14 12,14 C 12,14 13.89,12.1 14,10.5 C 13.27,9.506 13.5,8.5 13.5,7.5 C 14.5,6.5 16.5,10 16.5,10 L 18.5,10 C 18.5,10 19.28,8.008 21,7 C 22,7 22,10 22,10\" style=\"fill:#ffffff; stroke:#000000;\" /><path d=\"M 9.5 25.5 A 0.5 0.5 0 1 1 8.5,25.5 A 0.5 0.5 0 1 1 9.5 25.5 z\" style=\"fill:#000000; stroke:#000000;\" /><path d=\"M 15 15.5 A 0.5 1.5 0 1 1 14,15.5 A 0.5 1.5 0 1 1 15 15.5 z\" transform=\"matrix(0.866,0.5,-0.5,0.866,9.693,-5.173)\" style=\"fill:#000000; stroke:#000000;\" /></g></svg>","B":"<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 45 45\"><g id=\"white-bishop\" class=\"white bishop\" fill=\"none\" fill-rule=\"evenodd\" stroke=\"#000\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g fill=\"#fff\" stroke-linecap=\"butt\"><path d=\"M9 36c3.39-.97 10.11.43 13.5-2 3.39 2.43 10.11 1.03 13.5 2 0 0 1.65.54 3 2-.68.97-1.65.99-3 .5-3.39-.97-10.11.46-13.5-1-3.39 1.46-10.11.03-13.5 1-1.354.49-2.323.47-3-.5 1.354-1.94 3-2 3-2zM15 32c2.5 2.5 12.5 2.5 15 0 .5-1.5 0-2 0-2 0-2.5-2.5-4-2.5-4 5.5-1.5 6-11.5-5-15.5-11 4-10.5 14-5 15.5 0 0-2.5 1.5-2.5 4 0 0-.5.5 0 2zM25 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0z\" /></g><path d=\"M17.5 26h10M15 30h15m-7.5-14.5v5M20 18h5\" stroke-linejoin=\"miter\" /></g></svg>","R":"<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 45 45\"><g id=\"white-rook\" class=\"white rook\" fill=\"#fff\" fill-rule=\"evenodd\" stroke=\"#000\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 39h27v-3H9v3zM12 36v-4h21v4H12zM11 14V9h4v2h5V9h5v2h5V9h4v5\" stroke-linecap=\"butt\" /><path d=\"M34 14l-3 3H14l-3-3\" /><path d=\"M31 17v12.5H14V17\" stroke-linecap=\"butt\" stroke-linejoin=\"miter\" /><path d=\"M31 29.5l1.5 2.5h-20l1.5-2.5\" /><path d=\"M11 14h23\" fill=\"none\" stroke-linejoin=\"miter\" /></g></svg>","Q":"<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 45 45\"><g id=\"white-queen\" class=\"white queen\" fill=\"#fff\" fill-rule=\"evenodd\" stroke=\"#000\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0zM24.5 7.5a2 2 0 1 1-4 0 2 2 0 1 1 4 0zM41 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0zM16 8.5a2 2 0 1 1-4 0 2 2 0 1 1 4 0zM33 9a2 2 0 1 1-4 0 2 2 0 1 1 4 0z\" /><path d=\"M9 26c8.5-1.5 21-1.5 27 0l2-12-7 11V11l-5.5 13.5-3-15-3 15-5.5-14V25L7 14l2 12zM9 26c0 2 1.5 2 2.5 4 1 1.5 1 1 .5 3.5-1.5 1-1.5 2.5-1.5 2.5-1.5 1.5.5 2.5.5 2.5 6.5 1 16.5 1 23 0 0 0 1.5-1 0-2.5 0 0 .5-1.5-1-2.5-.5-2.5-.5-2 .5-3.5 1-2 2.5-2 2.5-4-8.5-1.5-18.5-1.5-27 0z\" stroke-linecap=\"butt\" /><path d=\"M11.5 30c3.5-1 18.5-1 22 0M12 33.5c6-1 15-1 21 0\" fill=\"none\" /></g></svg>","K":"<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 45 45\"><g id=\"white-king\" class=\"white king\" fill=\"none\" fill-rule=\"evenodd\" stroke=\"#000\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22.5 11.63V6M20 8h5\" stroke-linejoin=\"miter\" /><path d=\"M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5\" fill=\"#fff\" stroke-linecap=\"butt\" stroke-linejoin=\"miter\" /><path d=\"M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10V37z\" fill=\"#fff\" /><path d=\"M11.5 30c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0\" /></g></svg>","p":"<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 45 45\"><g id=\"black-pawn\" class=\"black pawn\"><path d=\"M22.5 9c-2.21 0-4 1.79-4 4 0 .89.29 1.71.78 2.38C17.33 16.5 16 18.59 16 21c0 2.03.94 3.84 2.41 5.03-3 1.06-7.41 5.55-7.41 13.47h23c0-7.92-4.41-12.41-7.41-13.47 1.47-1.19 2.41-3 2.41-5.03 0-2.41-1.33-4.5-3.28-5.62.49-.67.78-1.49.78-2.38 0-2.21-1.79-4-4-4z\" fill=\"#000\" stroke=\"#000\" stroke-width=\"1.5\" stroke-linecap=\"round\" /></g></svg>","n":"<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 45 45\"><g id=\"black-knight\" class=\"black knight\" fill=\"none\" fill-rule=\"evenodd\" stroke=\"#000\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M 22,10 C 32.5,11 38.5,18 38,39 L 15,39 C 15,30 25,32.5 23,18\" style=\"fill:#000000; stroke:#000000;\" /><path d=\"M 24,18 C 24.38,20.91 18.45,25.37 16,27 C 13,29 13.18,31.34 11,31 C 9.958,30.06 12.41,27.96 11,28 C 10,28 11.19,29.23 10,30 C 9,30 5.997,31 6,26 C 6,24 12,14 12,14 C 12,14 13.89,12.1 14,10.5 C 13.27,9.506 13.5,8.5 13.5,7.5 C 14.5,6.5 16.5,10 16.5,10 L 18.5,10 C 18.5,10 19.28,8.008 21,7 C 22,7 22,10 22,10\" style=\"fill:#000000; stroke:#000000;\" /><path d=\"M 9.5 25.5 A 0.5 0.5 0 1 1 8.5,25.5 A 0.5 0.5 0 1 1 9.5 25.5 z\" style=\"fill:#ececec; stroke:#ececec;\" /><path d=\"M 15 15.5 A 0.5 1.5 0 1 1 14,15.5 A 0.5 1.5 0 1 1 15 15.5 z\" transform=\"matrix(0.866,0.5,-0.5,0.866,9.693,-5.173)\" style=\"fill:#ececec; stroke:#ececec;\" /><path d=\"M 24.55,10.4 L 24.1,11.85 L 24.6,12 C 27.75,13 30.25,14.49 32.5,18.75 C 34.75,23.01 35.75,29.06 35.25,39 L 35.2,39.5 L 37.45,39.5 L 37.5,39 C 38,28.94 36.62,22.15 34.25,17.66 C 31.88,13.17 28.46,11.02 25.06,10.5 L 24.55,10.4 z \" style=\"fill:#ececec; stroke:none;\" /></g></svg>","b":"<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 45 45\"><g id=\"black-bishop\" class=\"black bishop\" fill=\"none\" fill-rule=\"evenodd\" stroke=\"#000\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 36c3.39-.97 10.11.43 13.5-2 3.39 2.43 10.11 1.03 13.5 2 0 0 1.65.54 3 2-.68.97-1.65.99-3 .5-3.39-.97-10.11.46-13.5-1-3.39 1.46-10.11.03-13.5 1-1.354.49-2.323.47-3-.5 1.354-1.94 3-2 3-2zm6-4c2.5 2.5 12.5 2.5 15 0 .5-1.5 0-2 0-2 0-2.5-2.5-4-2.5-4 5.5-1.5 6-11.5-5-15.5-11 4-10.5 14-5 15.5 0 0-2.5 1.5-2.5 4 0 0-.5.5 0 2zM25 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0z\" fill=\"#000\" stroke-linecap=\"butt\" /><path d=\"M17.5 26h10M15 30h15m-7.5-14.5v5M20 18h5\" stroke=\"#fff\" stroke-linejoin=\"miter\" /></g></svg>","r":"<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 45 45\"><g id=\"black-rook\" class=\"black rook\" fill=\"#000\" fill-rule=\"evenodd\" stroke=\"#000\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 39h27v-3H9v3zM12.5 32l1.5-2.5h17l1.5 2.5h-20zM12 36v-4h21v4H12z\" stroke-linecap=\"butt\" /><path d=\"M14 29.5v-13h17v13H14z\" stroke-linecap=\"butt\" stroke-linejoin=\"miter\" /><path d=\"M14 16.5L11 14h23l-3 2.5H14zM11 14V9h4v2h5V9h5v2h5V9h4v5H11z\" stroke-linecap=\"butt\" /><path d=\"M12 35.5h21M13 31.5h19M14 29.5h17M14 16.5h17M11 14h23\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1\" stroke-linejoin=\"miter\" /></g></svg>","q":"<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 45 45\"><g id=\"black-queen\" class=\"black queen\" fill=\"#000\" fill-rule=\"evenodd\" stroke=\"#000\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g fill=\"#000\" stroke=\"none\"><circle cx=\"6\" cy=\"12\" r=\"2.75\" /><circle cx=\"14\" cy=\"9\" r=\"2.75\" /><circle cx=\"22.5\" cy=\"8\" r=\"2.75\" /><circle cx=\"31\" cy=\"9\" r=\"2.75\" /><circle cx=\"39\" cy=\"12\" r=\"2.75\" /></g><path d=\"M9 26c8.5-1.5 21-1.5 27 0l2.5-12.5L31 25l-.3-14.1-5.2 13.6-3-14.5-3 14.5-5.2-13.6L14 25 6.5 13.5 9 26zM9 26c0 2 1.5 2 2.5 4 1 1.5 1 1 .5 3.5-1.5 1-1.5 2.5-1.5 2.5-1.5 1.5.5 2.5.5 2.5 6.5 1 16.5 1 23 0 0 0 1.5-1 0-2.5 0 0 .5-1.5-1-2.5-.5-2.5-.5-2 .5-3.5 1-2 2.5-2 2.5-4-8.5-1.5-18.5-1.5-27 0z\" stroke-linecap=\"butt\" /><path d=\"M11 38.5a35 35 1 0 0 23 0\" fill=\"none\" stroke-linecap=\"butt\" /><path d=\"M11 29a35 35 1 0 1 23 0M12.5 31.5h20M11.5 34.5a35 35 1 0 0 22 0M10.5 37.5a35 35 1 0 0 24 0\" fill=\"none\" stroke=\"#fff\" /></g></svg>","k":"<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 45 45\"><g id=\"black-king\" class=\"black king\" fill=\"none\" fill-rule=\"evenodd\" stroke=\"#000\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22.5 11.63V6\" stroke-linejoin=\"miter\" /><path d=\"M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5\" fill=\"#000\" stroke-linecap=\"butt\" stroke-linejoin=\"miter\" /><path d=\"M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10V37z\" fill=\"#000\" /><path d=\"M20 8h5\" stroke-linejoin=\"miter\" /><path d=\"M32 29.5s8.5-4 6.03-9.65C34.15 14 25 18 22.5 24.5l.01 2.1-.01-2.1C20 18 9.906 14 6.997 19.85c-2.497 5.65 4.853 9 4.853 9M11.5 30c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0\" stroke=\"#fff\" /></g></svg>"};
+  const DEFAULT_LANG = window.CA_DEFAULT_LANG || "en";
+  const STORE_KEY = "calf_cm_architect_v1";
+
+  const I18N = {
+    en: {
+      brandKicker: "Editorial CALF · Infinite Chess Composer",
+      brandTitle: "Checkmate & Stalemate Architect",
+      brandSub: "100% deterministic · Offline · Zero login",
+      modeCheckmate: "Checkmate",
+      modeStalemate: "Stalemate",
+      modeDaily: "Daily Challenge",
+      modeCheckmateFull: "Checkmate Architect",
+      modeStalemateFull: "Stalemate Architect",
+      diffClub: "Club (1200–1500)",
+      diffAdv: "Advanced (1500–1850)",
+      diffMaster: "Master (1850–2200+)",
+      diffClubShort: "Club",
+      diffAdvShort: "Advanced",
+      diffMasterShort: "Master",
+      streak: "Streak",
+      best: "Best",
+      solved: "Solved",
+      timer: "Time",
+      dailyStatusLabel: "Today's Daily",
+      dailyPending: "Open",
+      dailyDone: "Solved",
+      trayTitle: "Your Piece Hand",
+      trayHint: "Click or drag onto empty squares",
+      placedCount: (a, b) => a + " / " + b + " placed",
+      btnCheck: "Check Position",
+      btnNext: "Next Puzzle",
+      btnHint: "Hint (1 piece)",
+      btnUndo: "Undo",
+      btnClear: "Clear Board",
+      btnReveal: "Reveal Solution",
+      btnCopyDaily: "Copy Daily Result",
+      copied: "Result Copied",
+      slotReady: "Ready",
+      slotSelected: "Selected",
+      pieces: { K: "White King", Q: "Queen", R: "Rook", B: "Bishop", N: "Knight", P: "Pawn", k: "Black King", q: "Black Queen", r: "Black Rook", b: "Black Bishop", n: "Black Knight", p: "Black Pawn" },
+      piecesShort: { Q: "Queen", R: "Rook", B: "Bishop", N: "Knight", P: "Pawn" },
+      rulesHeading: "Architect Rules",
+      rulesCheckmate: [
+        "Place ALL pieces from your hand onto empty squares to build a 100% legal Checkmate against the Black King.",
+        "Every piece in your hand is strictly necessary: no redundant pieces exist in the verified design.",
+        "White King must never be in check, Kings cannot touch, and Pawns cannot sit on rank 1 or 8.",
+        "Any 100% legal Checkmate using your hand pieces is accepted as a valid win."
+      ],
+      rulesStalemate: [
+        "Place ALL pieces from your hand onto empty squares to build a 100% legal Stalemate.",
+        "The Black King must NOT be in check, yet EVERY Black piece (King, pawns, defenders) must have ZERO legal moves.",
+        "Use pins, pawn blocks, and flight-square control carefully without accidentally delivering check.",
+        "Any 100% legal Stalemate using your hand pieces is accepted as a valid win."
+      ],
+      promptCheckmate: (n) => ({
+        title: "Build a legal Checkmate with " + n + " piece" + (n > 1 ? "s" : "") + ".",
+        sub: "Select or drag pieces from your hand below. Evaluation runs automatically once all pieces are placed."
+      }),
+      promptStalemate: (n) => ({
+        title: "Build a legal Stalemate with " + n + " piece" + (n > 1 ? "s" : "") + ".",
+        sub: "Paralyze EVERY Black piece and block all King escapes without giving check."
+      }),
+      msgRemaining: (rem) => ({
+        title: "Place " + rem + " more piece" + (rem > 1 ? "s" : "") + " from your hand.",
+        sub: "Every piece in your tray must be placed on the board to complete the puzzle."
+      }),
+      msgFixedPiece: {
+        title: "That piece is fixed on the board.",
+        sub: "You can only move or remove the White pieces you placed from your hand."
+      },
+      msgPawnBackrank: {
+        title: "Illegal square for a Pawn.",
+        sub: "Pawns can never be placed on rank 1 or rank 8."
+      },
+      msgWinCheckmate: (isAlt, sec, checks) => ({
+        title: "Checkmate! Position verified." + (isAlt ? " (Alternative Solution)" : ""),
+        sub: "Solved in " + sec + " · Checks: " + checks + ". Click Next Puzzle for a new challenge."
+      }),
+      msgWinStalemate: (isAlt, sec, checks) => ({
+        title: "Stalemate! Position verified." + (isAlt ? " (Alternative Solution)" : ""),
+        sub: "Zero legal Black moves and no check. Solved in " + sec + " · Checks: " + checks + "."
+      }),
+      msgRevealed: {
+        title: "Verified reference solution displayed.",
+        sub: "Every piece shown is strictly necessary. Study the geometry, then press Next Puzzle."
+      },
+      msgHint: (pName, sq) => ({
+        title: "Hint: place your " + pName + " on " + sq.toUpperCase() + ".",
+        sub: "Square " + sq.toUpperCase() + " is highlighted in green from the verified reference solution."
+      }),
+      msgCleared: {
+        title: "Board cleared.",
+        sub: "All hand pieces returned to your tray."
+      },
+      msgUndone: {
+        title: "Last action undone.",
+        sub: "Continue placing pieces from your hand."
+      },
+      diag: {
+        backrank_pawn: (sq) => ["Illegal: Pawn on rank 1 or 8 (" + sq + ").", "Move the pawn to ranks 2 through 7."],
+        adjacent_kings: () => ["Illegal: Kings cannot touch.", "White and Black Kings must stay separated by at least one square."],
+        wk_in_check: (wk, atkSq, atkName) => ["Illegal: White King on " + wk + " is in check!", "The " + atkName + " on " + atkSq + " attacks your King."],
+        stalemate_instead: (bk) => ["Almost! That is a Stalemate, not Checkmate.", "Black has no legal moves, but the Black King on " + bk + " is not in check."],
+        not_in_check: (bk) => ["Black King on " + bk + " is not in check.", "At least one White piece must attack " + bk + " while sealing all escapes."],
+        black_captures_checker: (pName, from, to) => ["Almost! " + pName + " on " + from + " captures on " + to + ".", "Defend " + to + ", pin the defender, or choose another checking square."],
+        king_captures_checker: (to) => ["Almost! Black King captures your piece on " + to + ".", "Your checking piece on " + to + " must be defended."],
+        black_blocks: (pName, from, to) => ["Almost! " + pName + " on " + from + " blocks the check on " + to + ".", "Pin the blocker, cut its line, or deliver a close-range / Knight check."],
+        king_escapes: (to) => ["Almost! Black King escapes to " + to + ".", "Control " + to + " while keeping the Black King in check."],
+        checkmate_instead: (chkName, chkSq) => ["Checkmate instead of Stalemate!", "Your " + chkName + " on " + chkSq + " is giving check. In Stalemate mode, Black King must NOT be in check."],
+        bk_in_check: (chkName, chkSq) => ["In Stalemate mode, Black King must NOT be in check.", "Your " + chkName + " on " + chkSq + " currently attacks the Black King."],
+        stalemate_king_moves: (to) => ["Black still has a legal move: Black King to " + to + ".", "Take away " + to + " without attacking the Black King."],
+        stalemate_piece_moves: (pName, from, to) => ["Black still has a legal move: " + pName + " " + from + "-" + to + ".", "Block or pin the " + pName + " on " + from + " without giving check."]
+      },
+      linkMoreGames: "More Free Games",
+      linkStarterPack: "Free Starter Pack",
+      linkMoreUrl: "https://editorialcalf-alt.github.io/WEB/en/games.html",
+      footGenMs: (ms) => "Generated locally in " + ms + " ms · 100% offline",
+      footRight: "Any legal solution accepted"
+    },
+    es: {
+      brandKicker: "Editorial CALF · Compositor Infinito de Ajedrez",
+      brandTitle: "Arquitecto de Mate y Ahogado",
+      brandSub: "100% determinista · Offline · Sin registro",
+      modeCheckmate: "Jaque Mate",
+      modeStalemate: "Ahogado",
+      modeDaily: "Reto Diario",
+      modeCheckmateFull: "Arquitecto de Jaque Mate",
+      modeStalemateFull: "Arquitecto de Ahogado",
+      diffClub: "Club (1200–1500)",
+      diffAdv: "Avanzado (1500–1850)",
+      diffMaster: "Maestro (1850–2200+)",
+      diffClubShort: "Club",
+      diffAdvShort: "Avanzado",
+      diffMasterShort: "Maestro",
+      streak: "Racha",
+      best: "Mejor",
+      solved: "Resueltos",
+      timer: "Tiempo",
+      dailyStatusLabel: "Reto de hoy",
+      dailyPending: "Pendiente",
+      dailyDone: "Resuelto",
+      trayTitle: "Piezas en tu mano",
+      trayHint: "Haz clic o arrastra a casillas vacías",
+      placedCount: (a, b) => a + " / " + b + " colocadas",
+      btnCheck: "Comprobar posición",
+      btnNext: "Siguiente reto",
+      btnHint: "Pista (1 pieza)",
+      btnUndo: "Deshacer",
+      btnClear: "Vaciar piezas",
+      btnReveal: "Ver solución",
+      btnCopyDaily: "Copiar resultado diario",
+      copied: "Resultado copiado",
+      slotReady: "Lista",
+      slotSelected: "Activa",
+      pieces: { K: "Rey blanco", Q: "Dama", R: "Torre", B: "Alfil", N: "Caballo", P: "Peón", k: "Rey negro", q: "Dama negra", r: "Torre negra", b: "Alfil negro", n: "Caballo negro", p: "Peón negro" },
+      piecesShort: { Q: "Dama", R: "Torre", B: "Alfil", N: "Caballo", P: "Peón" },
+      rulesHeading: "Reglas del Arquitecto",
+      rulesCheckmate: [
+        "Coloca TODAS las piezas de tu mano en casillas vacías para construir un Jaque Mate 100% legal al Rey negro.",
+        "Todas las piezas de tu mano son estrictamente necesarias: ninguna sobra en el diseño verificado.",
+        "El Rey blanco nunca puede estar en jaque, los Reyes no pueden tocarse y los peones no van en fila 1 ni 8.",
+        "Cualquier Jaque Mate 100% legal construido con tus piezas se acepta como victoria válida."
+      ],
+      rulesStalemate: [
+        "Coloca TODAS las piezas de tu mano en casillas vacías para construir un Ahogado 100% legal.",
+        "El Rey negro NO puede estar en jaque, y NINGUNA pieza negra (Rey, peones o defensores) puede tener jugada legal.",
+        "Usa clavadas, bloqueos de peones y control de casillas sin dar jaque por error.",
+        "Cualquier Ahogado 100% legal construido con tus piezas se acepta como victoria válida."
+      ],
+      promptCheckmate: (n) => ({
+        title: "Construye un Jaque Mate legal con " + n + " pieza" + (n > 1 ? "s" : "") + ".",
+        sub: "Haz clic o arrastra las piezas de tu mano. La evaluación se activa automáticamente al colocarlas todas."
+      }),
+      promptStalemate: (n) => ({
+        title: "Construye un Ahogado legal con " + n + " pieza" + (n > 1 ? "s" : "") + ".",
+        sub: "Inmoviliza TODAS las piezas negras y corta los escapes del Rey sin dar jaque."
+      }),
+      msgRemaining: (rem) => ({
+        title: "Te falta colocar " + rem + " pieza" + (rem > 1 ? "s" : "") + " de tu mano.",
+        sub: "Debes usar todas las piezas disponibles para completar el reto."
+      }),
+      msgFixedPiece: {
+        title: "Esa pieza es fija en el tablero.",
+        sub: "Solo puedes mover o retirar las piezas blancas colocadas desde tu mano."
+      },
+      msgPawnBackrank: {
+        title: "Casilla ilegal para un Peón.",
+        sub: "Los peones nunca pueden colocarse en la fila 1 ni en la fila 8."
+      },
+      msgWinCheckmate: (isAlt, sec, checks) => ({
+        title: "Jaque Mate verificado." + (isAlt ? " (Solución alternativa)" : ""),
+        sub: "Resuelto en " + sec + " · Intentos: " + checks + ". Pulsa Siguiente reto para otro desafío."
+      }),
+      msgWinStalemate: (isAlt, sec, checks) => ({
+        title: "Ahogado verificado." + (isAlt ? " (Solución alternativa)" : ""),
+        sub: "Cero jugadas legales negras y sin jaque. Resuelto en " + sec + " · Intentos: " + checks + "."
+      }),
+      msgRevealed: {
+        title: "Solución de referencia verificada.",
+        sub: "Cada pieza cumple una función estrictamente necesaria. Pulsa Siguiente reto para continuar."
+      },
+      msgHint: (pName, sq) => ({
+        title: "Pista: coloca tu " + pName + " en " + sq.toUpperCase() + ".",
+        sub: "La casilla " + sq.toUpperCase() + " está marcada en verde según la solución verificada."
+      }),
+      msgCleared: {
+        title: "Tablero despejado.",
+        sub: "Todas tus piezas han vuelto a la bandeja."
+      },
+      msgUndone: {
+        title: "Última acción deshecha.",
+        sub: "Continúa colocando las piezas de tu mano."
+      },
+      diag: {
+        backrank_pawn: (sq) => ["Ilegal: Peón en fila 1 u 8 (" + sq + ").", "Coloca el peón entre las filas 2 y 7."],
+        adjacent_kings: () => ["Ilegal: los Reyes no pueden tocarse.", "Ambos Reyes deben separarse al menos una casilla."],
+        wk_in_check: (wk, atkSq, atkName) => ["Ilegal: tu Rey blanco en " + wk + " está en jaque.", "La pieza " + atkName + " en " + atkSq + " ataca a tu Rey."],
+        stalemate_instead: (bk) => ["Casi: eso es Ahogado, no Jaque Mate.", "Las negras no tienen jugadas legales, pero su Rey en " + bk + " no está en jaque."],
+        not_in_check: (bk) => ["El Rey negro en " + bk + " no está en jaque.", "Al menos una pieza blanca debe atacar " + bk + " cortando todos los escapes."],
+        black_captures_checker: (pName, from, to) => ["Casi: " + pName + " en " + from + " captura en " + to + ".", "Defiende " + to + ", clava a la defensora o busca otra casilla de jaque."],
+        king_captures_checker: (to) => ["Casi: el Rey negro captura tu pieza en " + to + ".", "La pieza que da jaque en " + to + " debe estar defendida."],
+        black_blocks: (pName, from, to) => ["Casi: " + pName + " en " + from + " bloquea el jaque en " + to + ".", "Clava la pieza bloqueadora o da un jaque de contacto o de caballo."],
+        king_escapes: (to) => ["Casi: el Rey negro escapa a " + to + ".", "Controla " + to + " manteniendo el jaque sobre el Rey negro."],
+        checkmate_instead: (chkName, chkSq) => ["Eso es Jaque Mate, no Ahogado.", "Tu " + chkName + " en " + chkSq + " da jaque. En modo Ahogado el Rey negro NO puede estar en jaque."],
+        bk_in_check: (chkName, chkSq) => ["En modo Ahogado el Rey negro NO puede estar en jaque.", "Tu " + chkName + " en " + chkSq + " está atacando actualmente al Rey negro."],
+        stalemate_king_moves: (to) => ["Las negras aún tienen jugada legal: Rey negro a " + to + ".", "Controla " + to + " sin atacar al Rey negro."],
+        stalemate_piece_moves: (pName, from, to) => ["Las negras aún tienen jugada legal: " + pName + " " + from + "-" + to + ".", "Bloquea o clava la pieza (" + pName + ") en " + from + " sin dar jaque."]
+      },
+      linkMoreGames: "Más Juegos Gratis",
+      linkStarterPack: "Pack Inicial Gratis",
+      linkMoreUrl: "https://editorialcalf-alt.github.io/WEB/juegos.html",
+      footGenMs: (ms) => "Generado en local en " + ms + " ms · 100% offline",
+      footRight: "Se acepta cualquier solución legal"
+    }
+  };
+
+  let lang = DEFAULT_LANG;
+  let state = {
+    tabMode: "checkmate", // "checkmate" | "stalemate" | "daily"
+    difficulty: "club",   // "club" | "advanced" | "master"
+    puzzle: null,
+    puzzleCounter: 1,
+    placed: [],           // array of { handIdx, piece, sq } (sq as int 0..63)
+    selectedHandIdx: null,
+    history: [],          // snapshots of placed[]
+    solved: false,
+    revealed: false,
+    checksCount: 0,
+    hintsUsed: 0,
+    hintSq: null,
+    refFrom: null,
+    refTo: null,
+    winKingSq: null,
+    startTimeMs: Date.now(),
+    elapsedSec: 0,
+    timerId: null,
+    lastFeedback: null
+  };
+
+  let stats = { streak: 0, best: 0, solved: 0, dailyDone: {} };
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      stats = Object.assign(stats, parsed);
+      if (!stats.dailyDone) stats.dailyDone = {};
+    }
+  } catch (_) {}
+
+  function saveStats() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(stats)); } catch (_) {}
+  }
+
+  function todayStr() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return y + "-" + m + "-" + day;
+  }
+
+  function fmtTime(sec) {
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+  }
+
+  function t() { return I18N[lang] || I18N.en; }
+
+  function $(id) { return document.getElementById(id); }
+
+  function buildBoardArray() {
+    const b = E.pieceListToBoard(state.puzzle.fixed);
+    for (let i = 0; i < state.placed.length; i++) {
+      b[state.placed[i].sq] = state.placed[i].piece;
+    }
+    return b;
+  }
+
+  function isFixedSq(sq) {
+    const name = E.sqToName(sq);
+    return state.puzzle.fixed.some(x => x.sq === name);
+  }
+
+  function findPlacedBySq(sq) {
+    return state.placed.find(x => x.sq === sq) || null;
+  }
+
+  function findPlacedByHand(handIdx) {
+    return state.placed.find(x => x.handIdx === handIdx) || null;
+  }
+
+  function autoSelectNextUnplaced() {
+    if (!state.puzzle) return;
+    for (let i = 0; i < state.puzzle.hand.length; i++) {
+      if (!findPlacedByHand(i)) {
+        state.selectedHandIdx = i;
+        return;
+      }
+    }
+    state.selectedHandIdx = null;
+  }
+
+  function setFeedback(kind, title, sub) {
+    state.lastFeedback = { kind, title, sub };
+    const el = $("ca-feedback");
+    if (!el) return;
+    el.className = "ca-feedback" + (kind ? " " + kind : "");
+    el.innerHTML = '<div class="ca-feedback-title">' + escapeHtml(title) + '</div>'
+      + (sub ? '<div class="ca-feedback-sub">' + escapeHtml(sub) + '</div>' : "");
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function startTimer() {
+    if (state.timerId) clearInterval(state.timerId);
+    state.startTimeMs = Date.now();
+    state.elapsedSec = 0;
+    updateTimerDisplay();
+    state.timerId = setInterval(() => {
+      if (state.solved || state.revealed) return;
+      state.elapsedSec = Math.floor((Date.now() - state.startTimeMs) / 1000);
+      updateTimerDisplay();
+    }, 500);
+  }
+
+  function updateTimerDisplay() {
+    const el = $("ca-timer");
+    if (el) el.textContent = fmtTime(state.elapsedSec);
+  }
+
+  function makePuzzleId(mode, diff, seedNum, isDaily, dateStr) {
+    if (isDaily) return "#DAILY-" + dateStr.replace(/-/g, "");
+    const mTag = mode === "checkmate" ? "CM" : "SM";
+    const dTag = diff === "club" ? "CLB" : (diff === "advanced" ? "ADV" : "MST");
+    return "#" + mTag + "-" + dTag + "-" + seedNum;
+  }
+
+  function loadNewPuzzle(customSeed) {
+    const isDaily = state.tabMode === "daily";
+    let mode, diff, seed, pId;
+
+    if (isDaily) {
+      const ds = todayStr();
+      const cfg = E.getDailyConfig(ds);
+      mode = cfg.mode;
+      diff = cfg.difficulty;
+      seed = cfg.seed;
+      pId = makePuzzleId(mode, diff, 0, true, ds);
+    } else {
+      mode = state.tabMode;
+      diff = state.difficulty;
+      const seedNum = customSeed || (Math.floor(Math.random() * 89999) + 10000);
+      seed = "CALF-" + mode + "-" + diff + "-" + seedNum;
+      pId = makePuzzleId(mode, diff, seedNum, false, "");
+    }
+
+    const puz = E.generatePuzzle(mode, diff, seed);
+    puz.displayId = pId;
+    puz.isDaily = isDaily;
+
+    state.puzzle = puz;
+    state.placed = [];
+    state.history = [];
+    state.solved = false;
+    state.revealed = false;
+    state.checksCount = 0;
+    state.hintsUsed = 0;
+    state.hintSq = null;
+    state.refFrom = null;
+    state.refTo = null;
+    state.winKingSq = null;
+
+    autoSelectNextUnplaced();
+    startTimer();
+
+    const tx = t();
+    const promptObj = puz.mode === "checkmate" ? tx.promptCheckmate(puz.hand.length) : tx.promptStalemate(puz.hand.length);
+    setFeedback("", promptObj.title, promptObj.sub);
+
+    renderAll();
+  }
+
+  function pushHistory() {
+    state.history.push(state.placed.map(x => ({ handIdx: x.handIdx, piece: x.piece, sq: x.sq })));
+    if (state.history.length > 40) state.history.shift();
+  }
+
+  function placeHandPiece(handIdx, targetSq) {
+    if (state.solved || state.revealed) return;
+    if (isFixedSq(targetSq)) {
+      const tx = t();
+      setFeedback("warn", tx.msgFixedPiece.title, tx.msgFixedPiece.sub);
+      return;
+    }
+    const piece = state.puzzle.hand[handIdx];
+    const r = targetSq >> 3;
+    if (piece === "P" && (r === 0 || r === 7)) {
+      const tx = t();
+      state.refFrom = null;
+      state.refTo = targetSq;
+      setFeedback("err", tx.msgPawnBackrank.title, tx.msgPawnBackrank.sub);
+      renderBoard();
+      return;
+    }
+
+    const existingOnTarget = findPlacedBySq(targetSq);
+    const existingHand = findPlacedByHand(handIdx);
+
+    pushHistory();
+    state.hintSq = null;
+    state.refFrom = null;
+    state.refTo = null;
+
+    if (existingOnTarget && existingHand) {
+      // Swap squares
+      const oldSq = existingHand.sq;
+      // Validate pawn swap backrank
+      if (existingOnTarget.piece === "P" && ((oldSq >> 3) === 0 || (oldSq >> 3) === 7)) {
+        state.history.pop();
+        const tx = t();
+        setFeedback("err", tx.msgPawnBackrank.title, tx.msgPawnBackrank.sub);
+        return;
+      }
+      existingHand.sq = targetSq;
+      existingOnTarget.sq = oldSq;
+    } else if (existingOnTarget && !existingHand) {
+      // Replace target piece (send old piece back to hand)
+      state.placed = state.placed.filter(x => x.sq !== targetSq);
+      state.placed.push({ handIdx, piece, sq: targetSq });
+    } else if (existingHand) {
+      existingHand.sq = targetSq;
+    } else {
+      state.placed.push({ handIdx, piece, sq: targetSq });
+    }
+
+    autoSelectNextUnplaced();
+    renderAll();
+
+    if (state.placed.length === state.puzzle.hand.length) {
+      checkCurrentPosition(true);
+    }
+  }
+
+  function removePlacedPiece(handIdx) {
+    if (state.solved || state.revealed) return;
+    if (!findPlacedByHand(handIdx)) return;
+    pushHistory();
+    state.placed = state.placed.filter(x => x.handIdx !== handIdx);
+    state.selectedHandIdx = handIdx;
+    state.refFrom = null;
+    state.refTo = null;
+    state.hintSq = null;
+    renderAll();
+  }
+
+  function isSameAsReferenceSolution() {
+    const refMap = state.puzzle.solution.map(s => s.piece + "@" + s.sq).sort().join(",");
+    const userMap = state.placed.map(s => s.piece + "@" + E.sqToName(s.sq)).sort().join(",");
+    return refMap === userMap;
+  }
+
+  function checkCurrentPosition(isAuto) {
+    if (!state.puzzle || state.revealed) return;
+    const tx = t();
+    const rem = state.puzzle.hand.length - state.placed.length;
+    if (rem > 0) {
+      const m = tx.msgRemaining(rem);
+      setFeedback("warn", m.title, m.sub);
+      return;
+    }
+
+    state.checksCount++;
+    const board = buildBoardArray();
+    const res = E.evaluatePlayerPosition(board, state.puzzle.mode);
+    state.refFrom = null;
+    state.refTo = null;
+    state.winKingSq = null;
+
+    if (res.status === "win") {
+      state.solved = true;
+      state.winKingSq = res.bkSq;
+      state.elapsedSec = Math.floor((Date.now() - state.startTimeMs) / 1000);
+      updateTimerDisplay();
+
+      const isAlt = !isSameAsReferenceSolution();
+      stats.streak++;
+      if (stats.streak > stats.best) stats.best = stats.streak;
+      stats.solved++;
+      if (state.puzzle.isDaily) {
+        stats.dailyDone[todayStr()] = {
+          time: fmtTime(state.elapsedSec),
+          checks: state.checksCount,
+          hints: state.hintsUsed
+        };
+      }
+      saveStats();
+
+      const winMsg = state.puzzle.mode === "checkmate"
+        ? tx.msgWinCheckmate(isAlt, fmtTime(state.elapsedSec), state.checksCount)
+        : tx.msgWinStalemate(isAlt, fmtTime(state.elapsedSec), state.checksCount);
+      setFeedback("ok", winMsg.title, winMsg.sub);
+      renderAll();
+      return;
+    }
+
+    // Diagnostic feedback + visual highlights
+    if (res.sq1 !== undefined) state.refFrom = res.sq1;
+    if (res.sq2 !== undefined) state.refTo = res.sq2;
+
+    let pair;
+    const D = tx.diag;
+    const pNames = tx.pieces;
+    const sq1N = res.sq1 !== undefined ? E.sqToName(res.sq1).toUpperCase() : "";
+    const sq2N = res.sq2 !== undefined ? E.sqToName(res.sq2).toUpperCase() : "";
+
+    switch (res.code) {
+      case "backrank_pawn": pair = D.backrank_pawn(sq1N); break;
+      case "adjacent_kings": pair = D.adjacent_kings(); break;
+      case "wk_in_check": pair = D.wk_in_check(sq1N, sq2N, pNames[res.attackerPiece] || ""); break;
+      case "stalemate_instead": pair = D.stalemate_instead(sq1N); break;
+      case "not_in_check": pair = D.not_in_check(sq1N); break;
+      case "black_captures_checker": pair = D.black_captures_checker(pNames[res.move.piece], sq1N, sq2N); break;
+      case "king_captures_checker": pair = D.king_captures_checker(sq2N); break;
+      case "black_blocks": pair = D.black_blocks(pNames[res.move.piece], sq1N, sq2N); break;
+      case "king_escapes": pair = D.king_escapes(sq2N); break;
+      case "checkmate_instead": pair = D.checkmate_instead(pNames[res.checkerPiece], sq2N); break;
+      case "bk_in_check": pair = D.bk_in_check(pNames[res.checkerPiece], sq2N); break;
+      case "stalemate_king_moves": pair = D.stalemate_king_moves(sq2N); break;
+      case "stalemate_piece_moves": pair = D.stalemate_piece_moves(pNames[res.move.piece], sq1N, sq2N); break;
+      default: pair = ["Not yet solved.", "Adjust your pieces and check again."];
+    }
+
+    setFeedback(res.status === "illegal" ? "err" : "warn", pair[0], pair[1]);
+    renderBoard();
+    renderButtons();
+  }
+
+  function giveHint() {
+    if (!state.puzzle || state.solved || state.revealed) return;
+    // Find one reference solution piece not yet placed at its exact square
+    const usedSol = new Set();
+    for (let i = 0; i < state.puzzle.solution.length; i++) {
+      const s = state.puzzle.solution[i];
+      const sqInt = E.nameToSq(s.sq);
+      const p = findPlacedBySq(sqInt);
+      if (p && p.piece === s.piece) usedSol.add(i);
+    }
+    let target = null;
+    for (let i = 0; i < state.puzzle.solution.length; i++) {
+      if (!usedSol.has(i)) { target = state.puzzle.solution[i]; break; }
+    }
+    if (!target) return;
+
+    state.hintsUsed++;
+    const sqInt = E.nameToSq(target.sq);
+    state.hintSq = sqInt;
+    state.refFrom = null;
+    state.refTo = null;
+
+    // Select a matching unplaced hand piece (or any matching hand piece)
+    let pickIdx = -1;
+    for (let i = 0; i < state.puzzle.hand.length; i++) {
+      if (state.puzzle.hand[i] === target.piece && !findPlacedByHand(i)) {
+        pickIdx = i; break;
+      }
+    }
+    if (pickIdx < 0) {
+      for (let i = 0; i < state.puzzle.hand.length; i++) {
+        if (state.puzzle.hand[i] === target.piece) { pickIdx = i; break; }
+      }
+    }
+    if (pickIdx >= 0) state.selectedHandIdx = pickIdx;
+
+    const tx = t();
+    const hm = tx.msgHint(tx.piecesShort[target.piece], target.sq);
+    setFeedback("warn", hm.title, hm.sub);
+    renderAll();
+  }
+
+  function revealSolution() {
+    if (!state.puzzle || state.solved) return;
+    state.revealed = true;
+    state.placed = state.puzzle.solution.map((s, idx) => ({
+      handIdx: idx,
+      piece: s.piece,
+      sq: E.nameToSq(s.sq)
+    }));
+    state.selectedHandIdx = null;
+    state.hintSq = null;
+    state.refFrom = null;
+    state.refTo = null;
+    stats.streak = 0;
+    saveStats();
+    const tx = t();
+    setFeedback("warn", tx.msgRevealed.title, tx.msgRevealed.sub);
+    renderAll();
+  }
+
+  function undoAction() {
+    if (state.solved || state.revealed || !state.history.length) return;
+    state.placed = state.history.pop();
+    state.refFrom = null;
+    state.refTo = null;
+    state.hintSq = null;
+    autoSelectNextUnplaced();
+    const tx = t();
+    setFeedback("", tx.msgUndone.title, tx.msgUndone.sub);
+    renderAll();
+  }
+
+  function clearBoard() {
+    if (state.solved || state.revealed || !state.placed.length) return;
+    pushHistory();
+    state.placed = [];
+    state.refFrom = null;
+    state.refTo = null;
+    state.hintSq = null;
+    autoSelectNextUnplaced();
+    const tx = t();
+    setFeedback("", tx.msgCleared.title, tx.msgCleared.sub);
+    renderAll();
+  }
+
+  function copyDailyResult() {
+    if (!state.puzzle || !state.puzzle.isDaily || !state.solved) return;
+    const ds = todayStr();
+    const isEs = lang === "es";
+    const modeLabel = state.puzzle.mode === "checkmate"
+      ? (isEs ? "Arquitecto de Jaque Mate" : "Checkmate Architect")
+      : (isEs ? "Arquitecto de Ahogado" : "Stalemate Architect");
+    const diffLabel = state.puzzle.difficulty === "master"
+      ? (isEs ? "Maestro" : "Master")
+      : (isEs ? "Avanzado" : "Advanced");
+    const url = isEs
+      ? "https://editorialcalf-alt.github.io/WEB/checkmate-architect.html"
+      : "https://editorialcalf-alt.github.io/WEB/en/checkmate-architect.html";
+
+    const lines = isEs ? [
+      "Arquitecto de Mate y Ahogado — Reto Diario (" + ds + ")",
+      "Modo: " + modeLabel + " (" + diffLabel + ") | ID: " + state.puzzle.displayId,
+      "Tiempo: " + fmtTime(state.elapsedSec) + " | Intentos: " + state.checksCount + " | Pistas: " + state.hintsUsed + " | Racha: " + stats.streak,
+      "Juega gratis: " + url
+    ] : [
+      "Checkmate & Stalemate Architect — Daily Challenge (" + ds + ")",
+      "Mode: " + modeLabel + " (" + diffLabel + ") | ID: " + state.puzzle.displayId,
+      "Solved in " + fmtTime(state.elapsedSec) + " | Checks: " + state.checksCount + " | Hints: " + state.hintsUsed + " | Streak: " + stats.streak,
+      "Play free: " + url
+    ];
+    const text = lines.join("\n");
+    const btn = $("ca-btn-copy-daily");
+    const done = () => {
+      if (btn) {
+        btn.textContent = t().copied;
+        setTimeout(() => { btn.textContent = t().btnCopyDaily; }, 2200);
+      }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+    } else {
+      fallbackCopy(text, done);
+    }
+  }
+
+  function fallbackCopy(text, cb) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (_) {}
+    document.body.removeChild(ta);
+    cb();
+  }
+
+  // =========================================================================
+  // POINTER DRAG-AND-DROP (Mouse + Touch friendly with touch-action: none)
+  // =========================================================================
+  let dragState = null;
+
+  function getGhost() {
+    let g = $("ca-drag-ghost");
+    if (!g) {
+      g = document.createElement("div");
+      g.id = "ca-drag-ghost";
+      g.className = "ca-drag-ghost";
+      document.body.appendChild(g);
+    }
+    return g;
+  }
+
+  function startPointerDrag(e, handIdx, piece, fromBoardSq) {
+    if (state.solved || state.revealed) return;
+    if (e.button !== undefined && e.button !== 0) return;
+    dragState = {
+      handIdx,
+      piece,
+      fromBoardSq,
+      startX: e.clientX,
+      startY: e.clientY,
+      dragging: false,
+      lastHoverSq: null
+    };
+  }
+
+  window.addEventListener("pointermove", (e) => {
+    if (!dragState) return;
+    const dx = e.clientX - dragState.startX;
+    const dy = e.clientY - dragState.startY;
+    if (!dragState.dragging && Math.hypot(dx, dy) > 6) {
+      dragState.dragging = true;
+      state.selectedHandIdx = dragState.handIdx;
+      const ghost = getGhost();
+      ghost.innerHTML = SVGS[dragState.piece] || "";
+      ghost.style.display = "block";
+    }
+    if (dragState.dragging) {
+      const ghost = getGhost();
+      ghost.style.left = e.clientX + "px";
+      ghost.style.top = e.clientY + "px";
+      highlightDragTarget(e.clientX, e.clientY);
+    }
+  });
+
+  window.addEventListener("pointerup", (e) => {
+    if (!dragState) return;
+    const ds = dragState;
+    dragState = null;
+    clearDragHover();
+    const ghost = getGhost();
+    ghost.style.display = "none";
+
+    if (!ds.dragging) return; // Let normal click handler handle tap/click
+
+    const sqEl = findSquareElAt(e.clientX, e.clientY);
+    if (sqEl) {
+      const targetSq = parseInt(sqEl.dataset.sq, 10);
+      if (targetSq !== ds.fromBoardSq) {
+        placeHandPiece(ds.handIdx, targetSq);
+      }
+    } else if (ds.fromBoardSq !== null) {
+      // Dropped outside board -> return piece to hand tray
+      removePlacedPiece(ds.handIdx);
+    }
+  });
+
+  function findSquareElAt(x, y) {
+    const el = document.elementFromPoint(x, y);
+    return el ? el.closest(".ca-sq") : null;
+  }
+
+  function clearDragHover() {
+    document.querySelectorAll(".ca-sq.drag-over").forEach(el => el.classList.remove("drag-over"));
+  }
+
+  function highlightDragTarget(x, y) {
+    clearDragHover();
+    const sqEl = findSquareElAt(x, y);
+    if (sqEl) {
+      const sq = parseInt(sqEl.dataset.sq, 10);
+      if (!isFixedSq(sq)) sqEl.classList.add("drag-over");
+    }
+  }
+
+  // =========================================================================
+  // RENDERING
+  // =========================================================================
+  function renderTexts() {
+    const tx = t();
+    const set = (id, val) => { const el = $(id); if (el) el.textContent = val; };
+
+    set("ca-brand-kicker", tx.brandKicker);
+    set("ca-brand-title", tx.brandTitle);
+    set("ca-brand-sub", tx.brandSub);
+
+    document.querySelectorAll('[data-ca-mode="checkmate"]').forEach(el => el.textContent = tx.modeCheckmate);
+    document.querySelectorAll('[data-ca-mode="stalemate"]').forEach(el => el.textContent = tx.modeStalemate);
+    document.querySelectorAll('[data-ca-mode="daily"]').forEach(el => el.textContent = tx.modeDaily);
+
+    document.querySelectorAll('[data-ca-diff="club"]').forEach(el => el.textContent = tx.diffClub);
+    document.querySelectorAll('[data-ca-diff="advanced"]').forEach(el => el.textContent = tx.diffAdv);
+    document.querySelectorAll('[data-ca-diff="master"]').forEach(el => el.textContent = tx.diffMaster);
+
+    set("ca-lbl-streak", tx.streak);
+    set("ca-lbl-best", tx.best);
+    set("ca-lbl-solved", tx.solved);
+    set("ca-lbl-timer", tx.timer);
+    set("ca-lbl-daily-status", tx.dailyStatusLabel);
+    set("ca-tray-title", tx.trayTitle);
+    set("ca-tray-hint", tx.trayHint);
+    set("ca-rules-heading", tx.rulesHeading);
+
+    set("ca-btn-check", tx.btnCheck);
+    set("ca-btn-next", tx.btnNext);
+    set("ca-btn-hint", tx.btnHint);
+    set("ca-btn-undo", tx.btnUndo);
+    set("ca-btn-clear", tx.btnClear);
+    set("ca-btn-reveal", tx.btnReveal);
+    set("ca-btn-copy-daily", tx.btnCopyDaily);
+
+    const linkMore = $("ca-link-more");
+    if (linkMore) { linkMore.textContent = tx.linkMoreGames; linkMore.href = tx.linkMoreUrl; }
+    set("ca-link-starter", tx.linkStarterPack);
+    set("ca-foot-right", tx.footRight);
+
+    document.querySelectorAll("[data-ca-lang]").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.caLang === lang);
+    });
+  }
+
+  function renderHeaderAndStats() {
+    const tx = t();
+    const p = state.puzzle;
+    if (!p) return;
+
+    const pill = $("ca-goal-pill");
+    if (pill) {
+      const mLabel = p.mode === "checkmate" ? tx.modeCheckmateFull : tx.modeStalemateFull;
+      pill.textContent = (p.isDaily ? tx.modeDaily + " · " : "") + mLabel;
+      pill.className = "ca-goal-pill" + (p.mode === "stalemate" ? " mode-stalemate" : "");
+    }
+    const diffBadge = $("ca-badge-diff");
+    if (diffBadge) {
+      diffBadge.textContent = p.difficulty === "club" ? tx.diffClubShort : (p.difficulty === "advanced" ? tx.diffAdvShort : tx.diffMasterShort);
+    }
+    const idBadge = $("ca-badge-id");
+    if (idBadge) idBadge.textContent = p.displayId;
+
+    const placedBadge = $("ca-badge-placed");
+    if (placedBadge) placedBadge.textContent = tx.placedCount(state.placed.length, p.hand.length);
+
+    const set = (id, v) => { const el = $(id); if (el) el.textContent = v; };
+    set("ca-val-streak", stats.streak);
+    set("ca-val-best", stats.best);
+    set("ca-val-solved", stats.solved);
+    set("ca-val-daily", stats.dailyDone[todayStr()] ? tx.dailyDone : tx.dailyPending);
+
+    const genEl = $("ca-foot-gen");
+    if (genEl) genEl.textContent = tx.footGenMs(p.elapsedMs || 1);
+
+    // Sync active buttons
+    document.querySelectorAll("[data-ca-mode]").forEach(b => {
+      b.classList.toggle("active", b.dataset.caMode === state.tabMode);
+    });
+    document.querySelectorAll("[data-ca-diff]").forEach(b => {
+      b.disabled = (state.tabMode === "daily");
+      const activeDiff = state.tabMode === "daily" ? p.difficulty : state.difficulty;
+      b.classList.toggle("active", b.dataset.caDiff === activeDiff);
+    });
+
+    // Rules list
+    const rList = $("ca-rules-list");
+    if (rList) {
+      const items = p.mode === "checkmate" ? tx.rulesCheckmate : tx.rulesStalemate;
+      rList.innerHTML = items.map(x => "<li>" + escapeHtml(x) + "</li>").join("");
+    }
+  }
+
+  function renderBoard() {
+    const boardEl = $("ca-board");
+    if (!boardEl || !state.puzzle) return;
+    const board = buildBoardArray();
+    boardEl.innerHTML = "";
+
+    for (let r = 7; r >= 0; r--) {
+      for (let f = 0; f < 8; f++) {
+        const sq = E.frToSq(f, r);
+        const piece = board[sq];
+        const fixed = isFixedSq(sq);
+        const placedObj = findPlacedBySq(sq);
+
+        const el = document.createElement("div");
+        el.dataset.sq = String(sq);
+        el.className = "ca-sq " + ((f + r) % 2 === 0 ? "dark" : "light");
+
+        if (fixed) el.classList.add("fixed-sq");
+        else if (placedObj) el.classList.add("placed-sq");
+        else if (state.selectedHandIdx !== null && !state.solved && !state.revealed) el.classList.add("can-drop");
+
+        if (placedObj && state.selectedHandIdx === placedObj.handIdx) el.classList.add("selected-sq");
+        if (sq === state.hintSq) el.classList.add("hint-sq");
+        if (sq === state.refFrom) el.classList.add("ref-from");
+        if (sq === state.refTo) el.classList.add("ref-to");
+        if (sq === state.winKingSq) el.classList.add("win-king");
+
+        if (f === 0) {
+          const cr = document.createElement("span");
+          cr.className = "ca-coord-r";
+          cr.textContent = String(r + 1);
+          el.appendChild(cr);
+        }
+        if (r === 0) {
+          const cf = document.createElement("span");
+          cf.className = "ca-coord-f";
+          cf.textContent = E.FILES[f];
+          el.appendChild(cf);
+        }
+
+        if (piece) {
+          const pDiv = document.createElement("div");
+          pDiv.className = "ca-piece";
+          pDiv.innerHTML = SVGS[piece] || "";
+          el.appendChild(pDiv);
+          if (placedObj) {
+            const dot = document.createElement("span");
+            dot.className = "ca-placed-dot";
+            el.appendChild(dot);
+          }
+        }
+
+        if (placedObj) {
+          el.addEventListener("pointerdown", (e) => {
+            startPointerDrag(e, placedObj.handIdx, placedObj.piece, sq);
+          });
+          el.addEventListener("contextmenu", (e) => {
+            e.preventDefault();
+            removePlacedPiece(placedObj.handIdx);
+          });
+        }
+
+        el.addEventListener("click", () => onSquareClick(sq));
+        boardEl.appendChild(el);
+      }
+    }
+  }
+
+  function onSquareClick(sq) {
+    if (state.solved || state.revealed) return;
+    if (isFixedSq(sq)) {
+      const tx = t();
+      setFeedback("warn", tx.msgFixedPiece.title, tx.msgFixedPiece.sub);
+      return;
+    }
+
+    const placedHere = findPlacedBySq(sq);
+    if (placedHere) {
+      if (state.selectedHandIdx === placedHere.handIdx) {
+        // Clicking the already-selected placed piece returns it to hand!
+        removePlacedPiece(placedHere.handIdx);
+      } else if (state.selectedHandIdx !== null) {
+        // Swap or replace with selected piece
+        placeHandPiece(state.selectedHandIdx, sq);
+      } else {
+        // Pick up this placed piece to relocate it
+        state.selectedHandIdx = placedHere.handIdx;
+        renderBoard();
+        renderTray();
+      }
+      return;
+    }
+
+    // Empty square
+    if (state.selectedHandIdx !== null) {
+      placeHandPiece(state.selectedHandIdx, sq);
+    }
+  }
+
+  function renderTray() {
+    const trayEl = $("ca-tray");
+    if (!trayEl || !state.puzzle) return;
+    const tx = t();
+    trayEl.innerHTML = "";
+
+    state.puzzle.hand.forEach((piece, idx) => {
+      const placedObj = findPlacedByHand(idx);
+      const isSelected = state.selectedHandIdx === idx;
+
+      const slot = document.createElement("div");
+      slot.className = "ca-hand-slot" + (isSelected ? " selected" : "") + (placedObj ? " placed" : "");
+      slot.innerHTML =
+        '<div class="ca-hand-svg">' + (SVGS[piece] || "") + '</div>' +
+        '<div class="ca-hand-label">' + escapeHtml(tx.piecesShort[piece]) + '</div>' +
+        '<div class="ca-hand-sub">' + escapeHtml(placedObj ? E.sqToName(placedObj.sq).toUpperCase() : (isSelected ? tx.slotSelected : tx.slotReady)) + '</div>';
+
+      slot.addEventListener("pointerdown", (e) => {
+        if (!placedObj) startPointerDrag(e, idx, piece, null);
+      });
+
+      slot.addEventListener("click", () => {
+        if (state.solved || state.revealed) return;
+        if (placedObj) {
+          // Clicking a placed slot in tray returns it to hand and selects it!
+          removePlacedPiece(idx);
+        } else {
+          state.selectedHandIdx = idx;
+          renderBoard();
+          renderTray();
+        }
+      });
+
+      trayEl.appendChild(slot);
+    });
+  }
+
+  function renderButtons() {
+    const chk = $("ca-btn-check");
+    const nxt = $("ca-btn-next");
+    const hnt = $("ca-btn-hint");
+    const und = $("ca-btn-undo");
+    const clr = $("ca-btn-clear");
+    const rev = $("ca-btn-reveal");
+    const winExtras = $("ca-win-extras");
+
+    const finished = state.solved || state.revealed;
+    if (chk) {
+      chk.disabled = finished;
+      chk.className = "ca-btn" + (!finished ? " ca-btn-primary" : "");
+    }
+    if (nxt) {
+      nxt.className = "ca-btn" + (finished ? " ca-btn-primary" : " ca-btn-dark");
+    }
+    if (hnt) hnt.disabled = finished;
+    if (und) und.disabled = finished || state.history.length === 0;
+    if (clr) clr.disabled = finished || state.placed.length === 0;
+    if (rev) rev.disabled = finished;
+    if (winExtras) {
+      winExtras.classList.toggle("visible", !!(state.solved && state.puzzle && state.puzzle.isDaily));
+    }
+  }
+
+  function renderAll() {
+    renderTexts();
+    renderHeaderAndStats();
+    renderBoard();
+    renderTray();
+    renderButtons();
+  }
+
+  // Bind UI events
+  function bindEvents() {
+    document.querySelectorAll("[data-ca-mode]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const m = btn.dataset.caMode;
+        if (m === state.tabMode && m !== "daily") return;
+        state.tabMode = m;
+        loadNewPuzzle();
+      });
+    });
+
+    document.querySelectorAll("[data-ca-diff]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (state.tabMode === "daily") return;
+        const d = btn.dataset.caDiff;
+        if (d === state.difficulty) return;
+        state.difficulty = d;
+        loadNewPuzzle();
+      });
+    });
+
+    document.querySelectorAll("[data-ca-lang]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        lang = btn.dataset.caLang;
+        renderAll();
+        if (!state.solved && !state.revealed && state.puzzle) {
+          const tx = t();
+          const pr = state.puzzle.mode === "checkmate"
+            ? tx.promptCheckmate(state.puzzle.hand.length)
+            : tx.promptStalemate(state.puzzle.hand.length);
+          setFeedback("", pr.title, pr.sub);
+        }
+      });
+    });
+
+    const on = (id, fn) => { const el = $(id); if (el) el.addEventListener("click", fn); };
+    on("ca-btn-check", () => checkCurrentPosition(false));
+    on("ca-btn-next", () => {
+      if (state.tabMode === "daily") {
+        // Pressing Next Puzzle from Daily switches smoothly to infinite mode on today's mode
+        state.tabMode = state.puzzle ? state.puzzle.mode : "checkmate";
+      }
+      loadNewPuzzle();
+    });
+    on("ca-btn-hint", giveHint);
+    on("ca-btn-undo", undoAction);
+    on("ca-btn-clear", clearBoard);
+    on("ca-btn-reveal", revealSolution);
+    on("ca-btn-copy-daily", copyDailyResult);
+  }
+
+  bindEvents();
+  loadNewPuzzle();
+})();
+
+    </script>
+</body>
+</html>

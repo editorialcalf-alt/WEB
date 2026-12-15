@@ -83,6 +83,24 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://editorialcalf-alt.github.io/WEB/en/knights-tour.html"/>
   </url>
   <url>
+    <loc>https://editorialcalf-alt.github.io/WEB/en/checkmate-architect.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://editorialcalf-alt.github.io/WEB/checkmate-architect.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://editorialcalf-alt.github.io/WEB/en/checkmate-architect.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://editorialcalf-alt.github.io/WEB/en/checkmate-architect.html"/>
+  </url>
+  <url>
+    <loc>https://editorialcalf-alt.github.io/WEB/checkmate-architect.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://editorialcalf-alt.github.io/WEB/checkmate-architect.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://editorialcalf-alt.github.io/WEB/en/checkmate-architect.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://editorialcalf-alt.github.io/WEB/en/checkmate-architect.html"/>
+  </url>
+  <url>
     <loc>https://editorialcalf-alt.github.io/WEB/en/openings/london-system.html</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
