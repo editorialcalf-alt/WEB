@@ -229,6 +229,157 @@
 .lks-sound-btn:hover { border-color: var(--gold, #b8956a); }
 .lks-sound-btn.muted { opacity: 0.62; color: var(--text-light, #666); }
 .lks-sound-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+.lks-music-btn, .lks-fullscreen-btn {
+  width: 34px;
+  height: 31px;
+  justify-content: center;
+  padding: 0;
+  font-size: 1rem;
+}
+.lks-music-btn.active {
+  background: #eaf2eb;
+  border-color: var(--gold, #b8956a);
+  color: var(--primary, #2a3f35);
+}
+.lks-fullscreen-btn { font-size: 1.15rem; }
+
+/* El modo inmersivo ocupa toda la ventana, sin modificar el tamaño normal. */
+.lks-card:fullscreen {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 12px 18px 22px;
+  overflow-y: auto;
+  background: var(--cream, #faf8f3);
+}
+
+.lks-card:fullscreen .lks-controls-bar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+.lks-fs-modes { display: none; }
+.lks-card:fullscreen .lks-fs-modes {
+  display: flex;
+  justify-content: center;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--cream, #faf8f3);
+  padding: 0.5rem 0 0.7rem;
+  margin-bottom: 0.4rem;
+}
+.lks-card:fullscreen .lks-fs-modes .lks-seg-group {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.lks-card:fullscreen .lks-board-frame {
+  width: min(100%, 66vh);
+  max-width: 700px !important;
+  margin: 0 auto;
+}
+.lks-card:fullscreen .lks-btn-grid {
+  max-width: min(100%, 66vh, 700px);
+  margin: 0 auto;
+}
+
+/* Pantalla completa: tablero a la izquierda y mejoras en una columna lateral */
+.lks-fs-body { display: block; }
+.lks-fs-side { display: block; }
+.lks-card:fullscreen .lks-fs-body {
+  display: grid;
+  grid-template-columns: auto minmax(260px, 340px);
+  justify-content: center;
+  gap: 1.1rem;
+  align-items: stretch;
+}
+.lks-card:fullscreen .lks-fs-main {
+  width: min(66vh, 700px);
+}
+.lks-card:fullscreen .lks-fs-side {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.lks-card:fullscreen .lks-fs-side .lks-build-box {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.lks-card:fullscreen .lks-fs-side .lks-build-grid {
+  flex: 1;
+  align-content: start;
+}
+
+/* Pantalla completa: selector de modo y barra de Jefes en la misma fila */
+.lks-card:fullscreen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 1rem;
+  overflow-x: hidden;
+}
+.lks-card:fullscreen > * {
+  flex: 0 0 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+.lks-card:fullscreen .lks-fs-modes {
+  order: -3;
+  flex: 0 1 auto;
+  width: auto;
+  margin-bottom: 0;
+}
+.lks-card:fullscreen .lks-board-top {
+  order: -2;
+  flex: 0 1 auto;
+  min-width: 0;
+  margin-bottom: 0;
+}
+.lks-card:fullscreen .lks-boss-hud {
+  order: -1;
+  flex: 1 1 280px;
+  min-width: 0;
+  margin-bottom: 0;
+}
+.lks-card:fullscreen:not(:has(.lks-boss-hud.show)) .lks-fs-modes {
+  flex: 0 1 auto;
+}
+.lks-card:fullscreen .lks-fs-side .lks-meter-box,
+.lks-card:fullscreen .lks-fs-side .lks-build-box {
+  margin-top: 0;
+}
+.lks-card:fullscreen .lks-fs-side .lks-build-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (max-width: 960px) {
+  .lks-card:fullscreen .lks-fs-body { grid-template-columns: 1fr; }
+}
+
+/* Pantalla completa: botones Empezar/Reiniciar a la izquierda del tablero */
+.lks-card:fullscreen .lks-fs-main {
+  width: min(calc(66vh + 170px), 880px);
+}
+.lks-card:fullscreen .lks-board-stage {
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 0.8rem;
+}
+.lks-card:fullscreen .lks-btn-grid {
+  grid-template-columns: 1fr;
+  flex: 0 0 150px;
+  width: 150px;
+  max-width: none;
+  margin: 0;
+}
+.lks-card:fullscreen .lks-board-frame {
+  flex: 0 0 auto;
+  width: min(66vh, 700px);
+  max-width: 700px !important;
+  margin: 0;
+}
 
 .lks-workspace {
   display: grid;
@@ -482,8 +633,10 @@
   position: relative;
   width: 100%;
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
+  gap: 0.6rem;
 }
 .lks-board-frame {
   position: relative;
@@ -1447,8 +1600,10 @@
 
 .lks-btn-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: 0.5rem;
+  width: 100%;
+  max-width: 570px;
 }
 .lks-btn {
   padding: 0.58rem 0.75rem;
@@ -1637,6 +1792,14 @@
 
 <div class="lks-workspace">
   <section class="lks-card">
+    <div class="lks-fs-modes">
+      <div class="lks-seg-group" role="tablist" aria-label="Modo de juego">
+        <button type="button" class="lks-seg-btn active" data-lks-mode="endless">Supervivencia Infinita</button>
+        <button type="button" class="lks-seg-btn boss-btn" data-lks-mode="boss">Modo Jefes · 3 Jefes</button>
+        <button type="button" class="lks-seg-btn" data-lks-mode="tight">Arena Estrecha (6x8)</button>
+        <button type="button" class="lks-seg-btn daily-btn" data-lks-mode="daily">Reto Diario</button>
+      </div>
+    </div>
     <div class="lks-board-top">
       <div class="lks-status-row">
         <span class="lks-pill pill-dark" id="lks-pill-arena">Arena: 8x8</span>
@@ -1650,7 +1813,11 @@
       </div>
       <div class="lks-status-row">
         <span class="lks-pill pill-seed" id="lks-pill-seed">#END-10001</span>
-        <button type="button" class="lks-sound-btn" id="lks-btn-sound" aria-label="Toggle sound"></button>
+        <button type="button" class="lks-sound-btn" id="lks-btn-sound" aria-label="Efectos de sonido" title="Activar/desactivar efectos de sonido"></button>
+        <button type="button" class="lks-sound-btn lks-music-btn" id="lks-btn-music"
+                aria-label="Música ambiental" aria-pressed="false" title="Activar música ambiental">♫</button>
+        <button type="button" class="lks-sound-btn lks-fullscreen-btn" id="lks-btn-fullscreen"
+                aria-label="Pantalla completa" title="Pantalla completa">⛶</button>
       </div>
     </div>
 
@@ -1668,7 +1835,15 @@
       </div>
     </div>
 
+    <div class="lks-fs-body">
+    <div class="lks-fs-main">
     <div class="lks-board-stage">
+
+      <div class="lks-btn-grid">
+        <button type="button" class="lks-btn lks-btn-primary" id="lks-btn-toggle">Start Run</button>
+        <button type="button" class="lks-btn" id="lks-btn-restart">Restart (R)</button>
+      </div>
+
       <div class="lks-board-frame cols-8" id="lks-board-frame">
         <div id="lks-board" class="lks-board" aria-label="Lone Knight Survivor Chessboard"></div>
         <svg id="lks-kill-svg" class="lks-kill-svg" aria-hidden="true"></svg>
@@ -1685,7 +1860,8 @@
         </div>
       </div>
     </div>
-
+    </div>
+    <div class="lks-fs-side">
     <div class="lks-meter-box">
       <div class="lks-meter-head">
         <strong id="lks-lbl-meter">Permanent Upgrade Meter</strong>
@@ -1700,6 +1876,9 @@
         <span id="lks-build-count">0 / 9 upgrades</span>
       </div>
       <div class="lks-build-grid" id="lks-build-grid"></div>
+    </div>
+
+    </div>
     </div>
 
     <div class="lks-meta-foot">
@@ -1726,10 +1905,7 @@
         <button type="button" class="lks-btn lks-btn-gold lks-btn-full" id="lks-btn-copy-daily">Copy Daily Result</button>
       </div>
 
-      <div class="lks-btn-grid">
-        <button type="button" class="lks-btn lks-btn-primary" id="lks-btn-toggle">Start Run</button>
-        <button type="button" class="lks-btn" id="lks-btn-restart">Restart (R)</button>
-      </div>
+      
     </div>
 
     <div class="lks-card lks-roster-card">
@@ -4628,6 +4804,113 @@
     };
   })();
 
+  
+  // Música ambiental: melodía suave, acompañamiento y bajo.
+  const AmbientMusic = (function () {
+    let ctx = null;
+    let master = null;
+    let timer = null;
+    let step = 0;
+
+    // Notas de una melodía en La menor.
+    const melody = [
+      440, 523.25, 659.25, 783.99,
+      659.25, 523.25, 587.33, 659.25,
+      440, 523.25, 659.25, 880,
+      783.99, 659.25, 587.33, 523.25
+    ];
+
+    // Acordes de acompañamiento.
+    const chords = [
+      [220, 261.63, 329.63],
+      [174.61, 220, 261.63],
+      [130.81, 164.81, 196],
+      [196, 246.94, 293.66]
+    ];
+
+    function note(freq, start, duration, volume, type) {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc.type = type || "sine";
+      osc.frequency.setValueAtTime(freq, start);
+
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.linearRampToValueAtTime(volume, start + 0.08);
+      gain.gain.setValueAtTime(volume, start + duration * 0.65);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+
+      osc.connect(gain);
+      gain.connect(master);
+
+      osc.start(start);
+      osc.stop(start + duration + 0.02);
+    }
+
+    function playStep() {
+      if (!ctx || !master || ctx.state !== "running") return;
+
+      const now = ctx.currentTime;
+      const position = step % 16;
+      const chord = chords[Math.floor(position / 4)];
+
+      // Melodía principal.
+      note(melody[position], now, 0.75, 0.055, "sine");
+
+      // Acompañamiento: notas suaves del acorde.
+      if (position % 2 === 0) {
+        note(chord[(position / 2) % 3], now, 1.1, 0.025, "triangle");
+      }
+
+      // Bajo al comienzo de cada compás.
+      if (position % 4 === 0) {
+        note(chord[0] / 2, now, 2.0, 0.045, "sine");
+      }
+
+      step++;
+    }
+
+    return {
+      start: function () {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+
+        if (!ctx) {
+          ctx = new AC();
+          master = ctx.createGain();
+          master.gain.value = 0;
+          master.connect(ctx.destination);
+        }
+
+        if (ctx.state === "suspended") {
+          ctx.resume();
+        }
+
+        master.gain.cancelScheduledValues(ctx.currentTime);
+        master.gain.setTargetAtTime(0.65, ctx.currentTime, 0.5);
+
+        if (timer !== null) return;
+
+        step = 0;
+        playStep();
+        timer = window.setInterval(playStep, 650);
+      },
+
+      stop: function () {
+        if (timer !== null) {
+          window.clearInterval(timer);
+          timer = null;
+        }
+
+        if (ctx && master) {
+          master.gain.cancelScheduledValues(ctx.currentTime);
+          master.gain.setTargetAtTime(0, ctx.currentTime, 0.2);
+        }
+      }
+    };
+  })();
+
+
   let lang = DEFAULT_LANG;
   let currentMode = "endless";
   let state = null;
@@ -4639,7 +4922,7 @@
   let hopHighlight = false;
   let transientAlert = null;
 
-  let store = { bestEndless: 0, bestBoss: 0, bestTight: 0, bestDaily: {}, sound: true };
+  let store = { bestEndless: 0, bestBoss: 0, bestTight: 0, bestDaily: {}, sound: true, music: false };
   try {
     const raw = localStorage.getItem(STORE_KEY);
     if (raw) {
@@ -4649,6 +4932,8 @@
     }
   } catch (_) {}
   SoundFX.setEnabled(store.sound !== false);
+  // La música no arranca automáticamente al recargar: el navegador exige interacción del usuario.
+  store.music = false;
 
   function saveStore() {
     try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (_) {}
@@ -5796,6 +6081,13 @@
       sBtn.classList.toggle("muted", !on);
       sBtn.innerHTML = (on ? ICON_SVGS.soundOn : ICON_SVGS.soundOff) + "<span>" + (on ? tx.soundOn : tx.soundOff) + "</span>";
     }
+    const musicBtn = $("lks-btn-music");
+    if (musicBtn) {
+      musicBtn.classList.toggle("active", store.music === true);
+      musicBtn.setAttribute("aria-pressed", store.music === true ? "true" : "false");
+      musicBtn.textContent = store.music === true ? "♫" : "♪";
+      musicBtn.title = store.music === true ? "Desactivar música ambiental" : "Activar música ambiental";
+    }
 
     // Roster list (switches dynamically to Boss Roster in Boss Gauntlet mode!)
     const isBossMode = currentMode === "boss" && EDITION === "full";
@@ -6007,6 +6299,42 @@
         renderStaticTexts();
         if (next) SoundFX.move(false);
       });
+    }
+
+    const musicBtn = $("lks-btn-music");
+    if (musicBtn) {
+      musicBtn.addEventListener("click", () => {
+        store.music = store.music !== true;
+        if (store.music) AmbientMusic.start();
+        else AmbientMusic.stop();
+        saveStore();
+        renderStaticTexts();
+      });
+    }
+
+    const fullscreenBtn = $("lks-btn-fullscreen");
+    const gameSection = document.querySelector(".lks-workspace > .lks-card");
+    function refreshFullscreenButton() {
+      const active = document.fullscreenElement === gameSection;
+      if (!fullscreenBtn) return;
+      fullscreenBtn.textContent = active ? "⤢" : "⛶";
+      fullscreenBtn.title = active ? "Salir de pantalla completa" : "Pantalla completa";
+      fullscreenBtn.setAttribute("aria-label", fullscreenBtn.title);
+    }
+    if (fullscreenBtn && gameSection) {
+      fullscreenBtn.addEventListener("click", async () => {
+        try {
+          if (document.fullscreenElement === gameSection) {
+            await document.exitFullscreen();
+          } else if (gameSection.requestFullscreen) {
+            await gameSection.requestFullscreen();
+          }
+        } catch (error) {
+          console.warn("No se pudo activar la pantalla completa:", error);
+        }
+        refreshFullscreenButton();
+      });
+      document.addEventListener("fullscreenchange", refreshFullscreenButton);
     }
 
     document.addEventListener("keydown", (ev) => {
