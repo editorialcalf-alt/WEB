@@ -1,0 +1,37 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="robots" content="noindex">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editorial CALF</title>
+</head>
+<body>
+    <p>Redirigiendo a Editorial CALF...</p>
+
+    <script>
+        const NEW_DOMAIN = "https://web-privada.editorialcalf.workers.dev";
+        const OLD_PREFIX = "/WEB";
+
+        let oldPath = window.location.pathname;
+        let newPath;
+
+        // Eliminar el prefijo /WEB de GitHub Pages
+        if (oldPath === OLD_PREFIX || oldPath === OLD_PREFIX + "/") {
+            newPath = "/";
+        } else if (oldPath.startsWith(OLD_PREFIX + "/")) {
+            newPath = oldPath.substring(OLD_PREFIX.length);
+        } else {
+            newPath = oldPath;
+        }
+
+        // Conservar parámetros y fragmentos de la URL
+        const destination = NEW_DOMAIN + newPath
+            + window.location.search
+            + window.location.hash;
+
+        window.location.replace(destination);
+    </script>
+</body>
+</html>

@@ -1,207 +1,37 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="robots" content="noindex">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="google-site-verification" content="CFI5uodVNbsAB1GYC4M1_-et30RhS4TPySeScZSckvc" />
-    <title>Editorial CALF | Libros de Puzles de Ajedrez por Apertura y Test de Nivel</title>
-    <meta name="description" content="Colecciones de puzles de ajedrez organizadas por apertura (Siciliana, Londres, Italiana, Caro-Kann, Gambito de Dama, Ruy López) y nivel ELO. Incluye Test de Nivel y problemas gratis.">
-    <link rel="canonical" href="https://editorialcalf-alt.github.io/WEB/">
-    <link rel="alternate" hreflang="es" href="https://editorialcalf-alt.github.io/WEB/">
-    <link rel="alternate" hreflang="en" href="https://editorialcalf-alt.github.io/WEB/en/">
-    <link rel="alternate" hreflang="x-default" href="https://editorialcalf-alt.github.io/WEB/en/">
-    <meta property="og:title" content="Editorial CALF | Libros de Puzles de Ajedrez por Apertura">
-    <meta property="og:description" content="Entrena los patrones tácticos de tu apertura con nuestras colecciones progresivas, Test de Nivel gratis y puzles interactivos.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://editorialcalf-alt.github.io/WEB/">
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "Editorial CALF",
-      "url": "https://editorialcalf-alt.github.io/WEB/",
-      "description": "Editorial de libros y colecciones de puzles tácticos de ajedrez organizados por apertura y nivel ELO."
-    }
-    </script>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/base.css?v=20261213f">
-    <link rel="stylesheet" href="css/inicio-catalogo.css?v=20261213f">
+    <title>Editorial CALF</title>
 </head>
 <body>
+    <p>Redirigiendo a Editorial CALF...</p>
 
-    <aside class="sidebar">
-        <div class="logo-container">
-            <a href="index.html" class="logo-link">
-                <div class="logo-text">CALF</div>
-                <div class="logo-subtitle">Editorial de Ajedrez</div>
-            </a>
-            <div class="lang-switch" aria-label="Idioma">
-                <a href="index.html" class="lang-pill active">ES</a>
-                <a href="en/index.html" class="lang-pill">EN</a>
-            </div>
-        </div>
+    <script>
+        const NEW_DOMAIN = "https://web-privada.editorialcalf.workers.dev";
+        const OLD_PREFIX = "/WEB";
 
-        <nav class="nav-tabs">
-            <button class="tab-btn" data-tab="inicio" onclick="cambiarPantalla('inicio', this)">Inicio</button>
-            <button class="tab-btn active" data-tab="catalogo" onclick="cambiarPantalla('catalogo', this)">Catálogo</button>
-            <a href="lone-knight-survivor.html" class="tab-btn">
-                <span>Lone Knight Survivor</span>
-                <span class="nav-badge">Recomendado</span>
-            </a>
-            <a href="test.html" class="tab-btn">
-                <span>Test de Nivel</span>
-                <span class="nav-badge">Nuevo</span>
-            </a>
-            <a href="problemas.html" class="tab-btn">
-                <span>Problemas Gratis</span>
-                <span class="nav-badge">Gratis</span>
-            </a>
-            <a href="juegos.html" class="tab-btn">
-                <span>Juegos y Cuadernos</span>
-                <span class="nav-badge">Nuevo</span>
-            </a>
-            <a href="https://editorialcalf.gumroad.com" target="_blank" rel="noopener" class="tab-btn">Tienda Digital</a>
-        </nav>
-    </aside>
+        let oldPath = window.location.pathname;
+        let newPath;
 
-    <div class="main-content">
-        <!-- PANTALLA INICIO -->
-        <main id="inicio" class="screen">
-            <div class="container2">
-                <!-- HERO -->
-                <section class="hero">
-                    <h1>Entrena la apertura que juegas.</h1>
-                    <p class="hero-text">
-                        Colecciones de entrenamiento organizadas por <strong>apertura</strong> y
-                        <strong>nivel de juego</strong>, diseñadas para ayudarte a reconocer los
-                        patrones tácticos que realmente aparecen en tus partidas.
-                    </p>
-                    <div class="hero-actions">
-                        <a href="test.html" class="btn-primary">Hacer Test de Nivel</a>
-                        <a href="problemas.html" class="btn-secondary">Practicar Problemas Gratis</a>
-                        <button class="btn-secondary" onclick="cambiarPantalla('catalogo')">Explorar Catálogo</button>
-                    </div>
-                </section>
+        // Eliminar el prefijo /WEB de GitHub Pages
+        if (oldPath === OLD_PREFIX || oldPath === OLD_PREFIX + "/") {
+            newPath = "/";
+        } else if (oldPath.startsWith(OLD_PREFIX + "/")) {
+            newPath = oldPath.substring(OLD_PREFIX.length);
+        } else {
+            newPath = oldPath;
+        }
 
-                <!-- BENEFICIOS -->
-                <section class="inicio-section">
-                    <h2>¿Qué encontrarás en cada colección?</h2>
-                    <p>
-                        Cada libro reúne cientos de ejercicios cuidadosamente organizados para ofrecer una experiencia de entrenamiento clara y progresiva. El objetivo no es únicamente resolver problemas, sino aprender a identificar los recursos tácticos característicos de cada apertura.
-                    </p>
-                    <ul>
-                        <li>Colecciones dedicadas a una única apertura.</li>
-                        <li>Dificultad adaptada al nivel del jugador.</li>
-                        <li>Tema táctico indicado en cada ejercicio.</li>
-                        <li>Referencia a la variante cuando corresponde.</li>
-                        <li>Soluciones completas.</li>
-                    </ul>
-                </section>
+        // Conservar parámetros y fragmentos de la URL
+        const destination = NEW_DOMAIN + newPath
+            + window.location.search
+            + window.location.hash;
 
-                <!-- FILOSOFÍA -->
-                <section class="inicio-section">
-                    <h2>¿Por qué entrenar por aperturas?</h2>
-                    <p>
-                        Muchos libros de táctica reúnen ejercicios de cualquier tipo de posición. Aunque son una excelente herramienta para desarrollar la visión táctica, con frecuencia presentan situaciones muy alejadas de las partidas que un jugador disputa habitualmente.
-                    </p>
-                    <p>
-                        En Editorial CALF creemos que el entrenamiento también debe estar relacionado con el repertorio de cada jugador. Resolver posiciones procedentes de una apertura concreta permite familiarizarse con sus ideas tácticas, reconocer patrones con mayor rapidez y desarrollar una comprensión más profunda de las posiciones que realmente aparecerán sobre el tablero.
-                    </p>
-                    <p>
-                        Cada colección está dedicada a una única apertura y organizada por nivel de juego, permitiendo avanzar de forma progresiva sin saltos bruscos de dificultad.
-                    </p>
-
-                    <h2 style="margin-top: 2rem;">Aprender es reconocer patrones</h2>
-                    <p>
-                        Conocer una apertura no consiste únicamente en memorizar variantes.
-                        Consiste en identificar las ideas y recursos tácticos que aparecen una y otra
-                        vez durante una partida.
-                    </p>
-                    <p>
-                        Nuestro objetivo es ayudarte a desarrollar esa intuición mediante
-                        entrenamiento específico, progresivo y centrado en el repertorio que
-                        realmente juegas.
-                    </p>
-                </section>
-
-                <!-- CTA -->
-                <section class="cta-final">
-                    <h2>Empieza hoy.</h2>
-                    <p>
-                        ¿No sabes qué nivel elegir? Descubre tu ELO táctico estimado o explora el catálogo directamente.
-                    </p>
-                    <div class="cta-actions">
-                        <a href="test.html" class="btn-primary">Descubrir mi nivel</a>
-                        <button class="btn-secondary" onclick="cambiarPantalla('catalogo')">Ver catálogo</button>
-                    </div>
-                </section>
-            </div>
-
-            <footer>
-                <p>&copy; 2026 Editorial CALF. Todos los derechos reservados.</p>
-            </footer>
-        </main>
-
-        <!-- CATÁLOGO -->
-        <main id="catalogo" class="screen active">
-            <div class="container">
-                <h2>Catálogo de Puzles</h2>
-                <p>Explora nuestras colecciones tácticas organizadas por apertura y nivel de dificultad.</p>
-
-                <div class="controles-catalogo">
-                    <div class="toggle-vista">
-                        <button class="btn-vista active" id="btn-vista-libros" onclick="cambiarModoVista('libros')">Libros Sueltos</button>
-                        <button class="btn-vista" id="btn-vista-series" onclick="cambiarModoVista('series')">Series Completas</button>
-                    </div>
-
-                    <div class="filtros-grid">
-                        <input type="text" id="buscador" class="input-busqueda" placeholder="Buscar por título, apertura, ELO..." oninput="filtrarResultados()">
-                        <select id="filtro-apertura" class="select-filtro" onchange="filtrarResultados()">
-                            <option value="todas">Todas las Colecciones</option>
-                        </select>
-                        <select id="filtro-nivel" class="select-filtro" onchange="filtrarResultados()">
-                            <option value="todos">Todos los Niveles</option>
-                            <option value="Principiante">Principiante</option>
-                            <option value="Intermedio">Intermedio</option>
-                            <option value="Avanzado">Avanzado</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div id="contenedor-libros" class="grid-libros"></div>
-
-                <section class="inicio-section" style="margin-top: 3rem;">
-                    <h2>Juegos y Cuadernos Interactivos</h2>
-                    <p>Más allá de los puzles por apertura: descubre nuestras colecciones de entrenamiento creativo (Laberintos de Ajedrez, Ajedrez Solitario, Visión a Ciegas y Recorridos del Caballo) con demostraciones jugables gratis.</p>
-                    <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.9rem;">
-                        <a href="lone-knight-survivor.html" class="btn-primary">Jugar Lone Knight Survivor (Recomendado)</a>
-                        <a href="juegos.html" class="btn-secondary">Explorar Juegos y Cuadernos</a>
-                    </div>
-                </section>
-
-                <section class="inicio-section" style="margin-top: 2rem;">
-                    <h2>Guías tácticas por apertura</h2>
-                    <p>Explora los patrones tácticos clave de cada colección y practica ejercicios reales en tablero interactivo:</p>
-                    <div style="display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 0.75rem;">
-                        <a href="aperturas/sistema-londres.html" class="btn-secondary">Sistema Londres</a>
-                        <a href="aperturas/cuatro-caballos.html" class="btn-secondary">Cuatro Caballos</a>
-                        <a href="aperturas/siciliana.html" class="btn-secondary">Siciliana</a>
-                        <a href="aperturas/defensa-caro-kann.html" class="btn-secondary">Defensa Caro-Kann</a>
-                        <a href="aperturas/gambito-de-dama.html" class="btn-secondary">Gambito de Dama</a>
-                        <a href="aperturas/italiana.html" class="btn-secondary">Italiana</a>
-                        <a href="aperturas/ruy-lopez.html" class="btn-secondary">Ruy López</a>
-                    </div>
-                </section>
-            </div>
-
-            <footer>
-                <p>&copy; 2026 Editorial CALF. Todos los derechos reservados.</p>
-            </footer>
-        </main>
-    </div>
-
-    <script src="base_de_datos.js?v=20261213f"></script>
-    <script src="js/utils.js?v=20261213f"></script>
-    <script src="js/catalogo.js?v=20261213f"></script>
+        window.location.replace(destination);
+    </script>
 </body>
 </html>
