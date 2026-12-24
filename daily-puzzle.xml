@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Editorial CALF — Daily Chess Puzzle</title>
+    <link>https://web-privada.editorialcalf.workers.dev/problemas?daily=1&amp;lang=en&amp;utm_source=rss&amp;utm_campaign=daily_puzzle</link>
+    <description>A curated daily tactical chess puzzle updated every morning at 08:00 UTC.</description>
+    <language>en</language>
+    <item>
+      <title>Daily Chess Puzzle (2026-12-24): Van Geet Opening — ELO 1645</title>
+      <link>https://web-privada.editorialcalf.workers.dev/problemas?id=489zP&amp;daily=1&amp;lang=en&amp;utm_source=github&amp;utm_campaign=daily_puzzle</link>
+      <guid isPermaLink="false">calf-daily-2026-12-24-489zP</guid>
+      <pubDate>Thu, 24 Dec 2026 08:00:00 +0000</pubDate>
+      <description>Black to move! Solve today's Van Geet Opening tactical puzzle (ELO 1645) interactively for free on Editorial CALF.</description>
+    </item>
+  </channel>
+</rss>
