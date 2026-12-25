@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -17,7 +16,6 @@
         let oldPath = window.location.pathname;
         let newPath;
 
-        // Eliminar el prefijo /WEB de GitHub Pages
         if (oldPath === OLD_PREFIX || oldPath === OLD_PREFIX + "/") {
             newPath = "/";
         } else if (oldPath.startsWith(OLD_PREFIX + "/")) {
@@ -26,12 +24,61 @@
             newPath = oldPath;
         }
 
-        // Conservar parámetros y fragmentos de la URL
-        const destination = NEW_DOMAIN + newPath
-            + window.location.search
-            + window.location.hash;
+        const dest = new URL(NEW_DOMAIN + newPath + window.location.search + window.location.hash);
 
-        window.location.replace(destination);
+        if (!dest.searchParams.get("utm_source")) {
+            const ref = (document.referrer || "").trim();
+            const slug = (newPath.replace(/^\/+|\/+$/g, "").replace(/\.html$/i, "").replace(/[^a-zA-Z0-9_-]+/g, "_") || "home").slice(0, 48);
+
+            if (!ref) {
+                // Sin referrer: típico de QR impreso en libro de Amazon o enlace directo
+                dest.searchParams.set("utm_source", "qr_o_directo");
+                dest.searchParams.set("utm_campaign", "via_gh_" + slug);
+            } else {
+                try {
+                    const host = new URL(ref).hostname.toLowerCase().replace(/^www\./, "");
+                    if (host.includes("itch.io") || host.includes("itch.zone") || host.includes("hwcdn.net")) {
+                        dest.searchParams.set("utm_source", "itchio_juego");
+                        dest.searchParams.set("utm_campaign", "embed_" + slug);
+                    } else if (host.includes("gamejolt.")) {
+                        dest.searchParams.set("utm_source", "gamejolt_juego");
+                        dest.searchParams.set("utm_campaign", "embed_" + slug);
+                    } else if (host.includes("newgrounds.") || host.includes("ungrounded.net")) {
+                        dest.searchParams.set("utm_source", "newgrounds_juego");
+                        dest.searchParams.set("utm_campaign", "embed_" + slug);
+                    } else if (host.includes("lichess.org")) {
+                        dest.searchParams.set("utm_source", "lichess");
+                        dest.searchParams.set("utm_campaign", "via_gh_" + slug);
+                    } else if (host.includes("google.") || host.includes("bing.") || host.includes("duckduckgo.") || host.includes("yahoo.")) {
+                        dest.searchParams.set("utm_source", "buscador");
+                        dest.searchParams.set("utm_campaign", host.split(".")[0]);
+                    } else if (host.includes("youtube.") || host.includes("youtu.be")) {
+                        dest.searchParams.set("utm_source", "youtube");
+                        dest.searchParams.set("utm_campaign", "via_gh_" + slug);
+                    } else if (host.includes("reddit.")) {
+                        dest.searchParams.set("utm_source", "reddit");
+                        dest.searchParams.set("utm_campaign", "via_gh_" + slug);
+                    } else if (host.includes("pinterest.")) {
+                        dest.searchParams.set("utm_source", "pinterest");
+                        dest.searchParams.set("utm_campaign", "via_gh_" + slug);
+                    } else if (host.includes("gumroad.")) {
+                        dest.searchParams.set("utm_source", "gumroad");
+                        dest.searchParams.set("utm_campaign", "via_gh_" + slug);
+                    } else if (host.includes("amazon.")) {
+                        dest.searchParams.set("utm_source", "amazon");
+                        dest.searchParams.set("utm_campaign", "via_gh_" + slug);
+                    } else {
+                        dest.searchParams.set("utm_source", host.slice(0, 48));
+                        dest.searchParams.set("utm_campaign", "via_gh_" + slug);
+                    }
+                } catch (_) {
+                    dest.searchParams.set("utm_source", "qr_o_directo");
+                    dest.searchParams.set("utm_campaign", "via_gh_" + slug);
+                }
+            }
+        }
+
+        window.location.replace(dest.toString());
     </script>
 </body>
 </html>
